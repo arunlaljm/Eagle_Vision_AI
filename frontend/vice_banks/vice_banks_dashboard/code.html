@@ -1,0 +1,874 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vice Banks — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'neon-pink': '#FF2E93',
+        'neon-cyan': '#00E5FF',
+        'sunset-gold': '#FFB703',
+        'success': '#00E676',
+        'light-primary': '#B40063',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E1037D',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006875',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#00E3FD',
+        'light-on-secondary-container': '#00616D',
+        'light-tertiary': '#7A5500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#996C00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FDF7FF',
+        'light-on-background': '#1D1830',
+        'light-surface': '#FDF7FF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F2EBFF',
+        'light-surface-container-high': '#ECE4FF',
+        'light-surface-container-highest': '#E7DEFF',
+        'light-on-surface': '#1D1830',
+        'light-on-surface-variant': '#5A3F48',
+        'light-outline': '#8E6F78',
+        'light-outline-variant': '#E2BDC7',
+        'dark-primary': '#FFB0C9',
+        'dark-on-primary': '#640034',
+        'dark-primary-container': '#FF4799',
+        'dark-on-primary-container': '#4C0026',
+        'dark-secondary': '#BDF4FF',
+        'dark-on-secondary': '#00363D',
+        'dark-secondary-container': '#00E3FD',
+        'dark-on-secondary-container': '#00616D',
+        'dark-tertiary': '#FFBA27',
+        'dark-on-tertiary': '#422C00',
+        'dark-tertiary-container': '#BD8700',
+        'dark-on-tertiary-container': '#302000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#151028',
+        'dark-on-background': '#E7DEFF',
+        'dark-surface': '#151028',
+        'dark-surface-container-lowest': '#0F0A22',
+        'dark-surface-container-low': '#1D1830',
+        'dark-surface-container': '#211C35',
+        'dark-surface-container-high': '#2C2640',
+        'dark-surface-container-highest': '#36314B',
+        'dark-on-surface': '#E7DEFF',
+        'dark-on-surface-variant': '#E2BDC7',
+        'dark-outline': '#A98891',
+        'dark-outline-variant': '#5A3F48',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '450ms',
+        'card-tilt': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-tilt': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    #quick-actions {
+      gap: 0.5rem;
+      padding: 0.75rem;
+    }
+    #quick-actions > div {
+      gap: 0.375rem;
+    }
+    #quick-actions > div > a {
+      min-height: 4.25rem;
+      padding: 0.5rem;
+      gap: 0.25rem;
+    }
+    #quick-actions > div > a .material-symbols-outlined {
+      font-size: 1.375rem;
+    }
+    #overview section article svg[aria-label="Completed account activity for the last seven days"] {
+      height: 7rem;
+    }
+    [hidden] { display: none !important; }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    @keyframes bgLiveMotion {
+      0% { transform: scale(1.03) translate3d(0px, 0px, 0); }
+      50% { transform: scale(1.09) translate3d(-10px, -6px, 0); }
+      100% { transform: scale(1.03) translate3d(0px, 0px, 0); }
+    }
+    .bg-live-scene {
+      animation: bgLiveMotion 36s ease-in-out infinite;
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-live-scene, .tilt-card { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-neon-pink selection:text-dark-on-primary-container overflow-x-hidden relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- FULL-SCREEN LANDING-STYLE ANIMATED BACKGROUND -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+    <img id="dashParallaxBg" src="images/image_1.png" alt="Vice City neon skyline backdrop" class="bg-live-scene w-full h-full object-cover object-center opacity-75 transition-transform duration-card-tilt will-change-transform">
+    <canvas id="synthBgCanvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+    <div class="absolute inset-0 bg-dark-surface/40"></div>
+  </div>
+
+  <!-- AUTH GATE OVERLAY (Shown if unauthenticated) -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-dark-surface-container-lowest flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-neon-pink/60 p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+      <img src="images/image_2.png" alt="Vice Banks Logo" class="w-24 h-24 object-contain">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Sign In Required</h2>
+        <p id="dashboardAuthMessage" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Checking your Vice Banks session...
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-gutter-sm w-full">
+        <a href="#/auth" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg">
+          <span data-design-text-token="label-lg">Go to Sign In</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button id="dashboardRetry" type="button" hidden class="flex-1 items-center justify-center px-6 py-3 rounded-full border border-neon-cyan/50 text-neon-cyan font-label text-label-md">
+          Retry
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN DASHBOARD SHELL -->
+  <div id="dashboardApp" class="relative z-10 min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-dark-surface-container-lowest/75 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-dark-outline-variant/70 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Emblem -->
+        <a href="../vice-banks-landing/ViceBanksLanding.html" class="flex items-center gap-gutter-sm">
+          <img src="images/image_2.png" alt="Vice Banks Logo" class="w-12 h-12 object-contain">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-neon-pink leading-none">Vice</span>
+            <span data-design-text-token="title-md" class="font-display text-title-md text-neon-cyan leading-none">Banks</span>
+          </div>
+        </a>
+
+        <!-- 9-Item Sidebar Navigation -->
+        <nav aria-label="Dashboard Navigation" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
+          <a href="../vice-banks-dashboard/ViceBanksDashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md bg-dark-surface-container-high border border-neon-pink/50 text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../vice-banks-transfer/ViceBanksTransfer.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-md">Transfer Money</span>
+          </a>
+          <a href="#/deposit" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_card</span>
+            <span data-design-text-token="label-md">Deposit</span>
+          </a>
+          <a href="../vice-banks-transactions/ViceBanksTransactions.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Transactions</span>
+          </a>
+          <a href="../vice-banks-account/ViceBanksAccount.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="label-md">Account Details</span>
+          </a>
+          <a href="../vice-banks-profile/ViceBanksProfile.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile</span>
+          </a>
+          <a href="../vice-banks-notifications/ViceBanksNotifications.html" class="flex items-center justify-between px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-md">Notifications</span>
+            </span>
+            <span id="navUnreadBadge" hidden data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-label="Unread notifications" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm tabular-nums">
+            </span>
+          </a>
+          <a href="../vice-banks-security/ViceBanksSecurity.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md">Security</span>
+          </a>
+          <a href="../vice-banks-support/ViceBanksSupport.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-md">Help &amp; Support</span>
+          </a>
+          <a href="../vice-banks-landing/ViceBanksLanding.html" onclick="clearAuthSession()" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-neon-pink font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Logout</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Tagline -->
+      <div class="hidden lg:flex flex-col pt-gutter-md border-t border-dark-outline-variant/50">
+        <p data-design-text-token="label-md" class="font-display text-label-md text-neon-cyan leading-snug">
+          Vice Banks
+        </p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-snug">
+          — Your Money, Your City, Your Rules.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main id="overview" class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md max-w-7xl w-full mx-auto">
+
+      <!-- HERO SKYLINE BANNER -->
+      <section id="profile" class="relative rounded-xl overflow-hidden border border-dark-outline-variant min-h-[210px] flex flex-col justify-between p-gutter-lg">
+        <img src="images/image_3.png" alt="Vice City neon sunset skyline with helicopter and sports car" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest/95 via-dark-surface-container-lowest/80 to-dark-surface/35"></div>
+
+        <!-- Top-Right User Pill -->
+        <div class="relative z-10 flex justify-end">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-dark-surface-container-lowest/85 border border-dark-outline-variant backdrop-blur-md">
+            <div id="userInitials" class="w-7 h-7 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center font-label text-label-sm">—</div>
+            <span id="userGreetingName" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Loading profile...</span>
+            <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+
+        <!-- Left Greeting -->
+        <div class="relative z-10 flex flex-col gap-1 max-w-lg pt-gutter-sm">
+          <p data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Welcome back,</p>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface leading-tight">
+            Loading profile...
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">
+            Experience the next generation of banking
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 KPI CARDS ROW -->
+      <section id="kpis" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <article class="tilt-card p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-cyan/40 flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-dark-surface-container-high border border-neon-cyan/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Available Balance</p>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span id="availableBalance" data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface tabular-nums">—</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Virtual funds</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tilt-card p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-cyan/40 flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-dark-surface-container-high border border-neon-cyan/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">call_received</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Total Incoming</p>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span id="incomingTotal" data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface tabular-nums">—</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Completed</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tilt-card p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-pink/40 flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-dark-surface-container-high border border-neon-pink/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-pink text-headline-md" aria-hidden="true">call_made</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Total Outgoing</p>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span id="outgoingTotal" data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface tabular-nums">—</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Completed</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tilt-card p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-cyan/40 flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-dark-surface-container-high border border-neon-cyan/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Account Status</p>
+            <div class="flex items-center gap-2">
+              <span id="accountStatusValue" data-design-text-token="headline-md" class="font-display text-headline-md text-dark-on-surface">—</span>
+              <span id="accountStatusIndicator" class="w-2.5 h-2.5 rounded-full bg-dark-on-surface-variant"></span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- MIDDLE 3-COLUMN ROW: ACCOUNT ACTIVITY + QUICK ACTIONS + RECENT TRANSACTIONS -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <!-- Account Activity Area Chart -->
+        <article class="lg:col-span-5 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">equalizer</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Account Activity</h2>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Last 7 days</span>
+          </div>
+
+          <div class="relative">
+            <div id="chartPeakLabel" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-highest border border-neon-cyan/50 font-mono text-label-sm text-dark-on-surface tabular-nums mb-2">
+              Loading account activity...
+            </div>
+            <svg viewBox="0 0 420 140" class="w-full h-36 overflow-visible" aria-label="Completed account activity for the last seven days">
+              <defs>
+                <linearGradient id="activityStroke" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF2E93"></stop>
+                  <stop offset="55%" stop-color="#FF2E93"></stop>
+                  <stop offset="70%" stop-color="#00E5FF"></stop>
+                  <stop offset="100%" stop-color="#00E5FF"></stop>
+                </linearGradient>
+              </defs>
+              <path id="activityDataPath" d="" fill="none" stroke="url(#activityStroke)" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+            <div id="activityDayLabels" class="grid grid-cols-7 text-center font-label text-label-sm text-dark-on-surface-variant pt-1">
+              <span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span><span>—</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Quick Actions 2x2 Grid -->
+        <article id="quick-actions" class="lg:col-span-3 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-neon-pink text-title-md" aria-hidden="true">bolt</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Quick Actions</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm flex-1">
+            <a href="../vice-banks-transfer/ViceBanksTransfer.html" class="p-gutter-md rounded-md bg-dark-surface-container-high border border-neon-pink/40 hover:border-neon-pink flex flex-col items-center justify-center gap-2 text-center transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-neon-pink text-headline-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Send Money</span>
+            </a>
+            <a href="../vice-banks-account-details/ViceBanksAccountDetails.html" class="p-gutter-md rounded-md bg-dark-surface-container-high border border-neon-cyan/40 hover:border-neon-cyan flex flex-col items-center justify-center gap-2 text-center transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">account_balance</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Account Details</span>
+            </a>
+            <a href="../vice-banks-transactions/ViceBanksTransactions.html" class="p-gutter-md rounded-md bg-dark-surface-container-high border border-neon-pink/40 hover:border-neon-pink flex flex-col items-center justify-center gap-2 text-center transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-neon-pink text-headline-md" aria-hidden="true">list_alt</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">View Transactions</span>
+            </a>
+            <a href="../vice-banks-profile/ViceBanksProfile.html" class="p-gutter-md rounded-md bg-dark-surface-container-high border border-neon-cyan/40 hover:border-neon-cyan flex flex-col items-center justify-center gap-2 text-center transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Update Profile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Recent Transactions -->
+        <article id="transactions" class="lg:col-span-4 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Recent Transactions</h2>
+            <a href="../vice-banks-transactions/ViceBanksTransactions.html" data-design-text-token="label-sm" class="font-label text-label-sm text-neon-pink hover:underline">View All →</a>
+          </div>
+          <div id="recentTransactionStatus" hidden role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-dark-error/50 bg-dark-surface-container-high p-2.5 text-label-sm text-dark-error">
+            <span id="recentTransactionStatusText"></span>
+            <button id="recentTransactionRetry" type="button" class="rounded border border-neon-cyan/50 px-3 py-2 text-neon-cyan">Retry</button>
+          </div>
+
+          <div id="recentTransactionList" role="region" aria-label="Recent transactions" tabindex="0" class="recent-transaction-list flex flex-col divide-y divide-dark-outline-variant/40">
+            <p class="py-2.5 text-body-sm text-dark-on-surface-variant" role="status">Loading recent transactions...</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- BOTTOM 3-COLUMN ROW: PROMO BANNER + BANKING INSIGHTS + SECURITY CENTER -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <!-- Vice Banks Promo Banner -->
+        <article id="promo" class="lg:col-span-4 relative rounded-lg overflow-hidden border border-dark-outline-variant p-gutter-lg flex flex-col justify-between min-h-[140px]">
+          <img src="images/image_4.png" alt="Vice City night skyline" class="absolute inset-0 w-full h-full object-cover object-center opacity-50">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest/90 via-dark-surface/65 to-dark-surface-container-lowest/85"></div>
+          <div class="relative z-10 flex items-end justify-between gap-4 h-full">
+            <div>
+              <p data-design-text-token="headline-md" class="font-display text-headline-md text-neon-pink leading-none">Vice Banks</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface mt-1">Bank Smart. Live Better.</p>
+            </div>
+            <a href="../vice-banks-landing/ViceBanksLanding.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md shrink-0 hover:scale-105 transition-transform">
+              <span data-design-text-token="label-md">Explore More</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Banking Insights -->
+        <article id="insights" class="lg:col-span-4 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-sunset-gold text-title-md" aria-hidden="true">lightbulb</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Banking Insights</h2>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+              Backend transfer assessment combines XGBoost, LSTM anomaly detection, graph analysis, and hybrid risk decisions. Results appear in recent activity after a transfer.
+            </p>
+            <span class="material-symbols-outlined text-neon-cyan text-display-md shrink-0" aria-hidden="true">trending_up</span>
+          </div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+            Keep up the great financial habits!
+          </p>
+        </article>
+
+        <!-- Security Center -->
+        <article id="security" class="lg:col-span-4 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">verified_user</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Security Center</h2>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-1">Your account is secure</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Authenticated by the Vice Banks backend</p>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-dark-surface-container-high border-2 border-neon-cyan flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">lock</span>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    async function checkAuth() {
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      if (!token) {
+        window.location.hash = '/auth';
+        return;
+      }
+
+      const gate = document.getElementById('authGate');
+      const message = document.getElementById('dashboardAuthMessage');
+      const retryButton = document.getElementById('dashboardRetry');
+      if (retryButton) {
+        retryButton.hidden = true;
+        retryButton.disabled = true;
+      }
+      const apiBaseUrl = window.VICE_BANKS_API_BASE_URL || '/api/v1';
+      const headers = { Authorization: `Bearer ${token}` };
+
+      try {
+        const [profileResponse, accountResponse, transactionsResponse] = await Promise.all([
+          fetch(`${apiBaseUrl}/auth/me`, { headers }),
+          fetch(`${apiBaseUrl}/accounts/me`, { headers }),
+          fetch(`${apiBaseUrl}/transactions/me`, { headers })
+        ]);
+        const responses = [profileResponse, accountResponse, transactionsResponse];
+        if (responses.some((response) => response.status === 401)) {
+          clearAuthSession();
+          window.location.hash = '/auth';
+          return;
+        }
+        if (responses.some((response) => !response.ok)) {
+          throw new Error('The account dashboard could not be loaded from the backend.');
+        }
+
+        const [profile, account, transactions] = await Promise.all(
+          responses.map((response) => response.json())
+        );
+        const formatCurrency = (amount) => new Intl.NumberFormat('en-IN', {
+          style: 'currency',
+          currency: 'INR'
+        }).format(Number(amount));
+        const completedTransactions = transactions.filter(
+          (transaction) => transaction.status === 'COMPLETED'
+        );
+        const incoming = completedTransactions
+          .filter((transaction) => transaction.receiver_account_number === account.account_number)
+          .reduce((total, transaction) => total + Number(transaction.amount), 0);
+        const outgoing = completedTransactions
+          .filter((transaction) => transaction.sender_account_number === account.account_number)
+          .reduce((total, transaction) => total + Number(transaction.amount), 0);
+
+        const dayKey = (date) => [
+          date.getFullYear(),
+          String(date.getMonth() + 1).padStart(2, '0'),
+          String(date.getDate()).padStart(2, '0')
+        ].join('-');
+        const dailyNet = {};
+        completedTransactions.forEach((transaction) => {
+          const date = new Date(transaction.created_at);
+          if (Number.isNaN(date.getTime())) return;
+          const key = dayKey(date);
+          const signedAmount = transaction.sender_account_number === account.account_number
+            ? -Number(transaction.amount)
+            : Number(transaction.amount);
+          dailyNet[key] = (dailyNet[key] || 0) + signedAmount;
+        });
+        const recentDays = Array.from({ length: 7 }, (_, index) => {
+          const date = new Date();
+          date.setHours(0, 0, 0, 0);
+          date.setDate(date.getDate() - (6 - index));
+          const key = dayKey(date);
+          return dailyNet[key] || 0;
+        });
+        const maxNet = Math.max(...recentDays.map((value) => Math.abs(value)), 1);
+        const points = recentDays.map((value, index) => {
+          const x = 10 + index * (405 / 6);
+          const y = 72 - (value / maxNet) * 38;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const activityPath = document.getElementById('activityDataPath');
+        if (activityPath) {
+          activityPath.setAttribute('d', `M${points.replaceAll(' ', ' L')}`);
+        }
+        const dayLabels = document.getElementById('activityDayLabels');
+        if (dayLabels) {
+          dayLabels.replaceChildren(...Array.from({ length: 7 }, (_, index) => {
+            const date = new Date();
+            date.setHours(0, 0, 0, 0);
+            date.setDate(date.getDate() - (6 - index));
+            const label = document.createElement('span');
+            label.textContent = date.toLocaleDateString(undefined, { weekday: 'short' });
+            return label;
+          }));
+        }
+        document.getElementById('chartPeakLabel').textContent =
+          recentDays.some((value) => value !== 0) ? formatCurrency(Math.max(...recentDays)) : 'No completed activity';
+
+        const customerName = profile.display_name || profile.username;
+        document.getElementById('userGreetingName').textContent = customerName;
+        document.querySelector('#profile h1').textContent = `${customerName}!`;
+        document.getElementById('userInitials').textContent = customerName
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((part) => part[0].toUpperCase())
+          .join('') || '—';
+        document.getElementById('availableBalance').textContent = formatCurrency(account.available_balance ?? account.balance);
+        document.getElementById('incomingTotal').textContent = formatCurrency(incoming);
+        document.getElementById('outgoingTotal').textContent = formatCurrency(outgoing);
+        document.getElementById('accountStatusValue').textContent = account.status;
+        const statusIndicator = document.getElementById('accountStatusIndicator');
+        statusIndicator.className = `w-2.5 h-2.5 rounded-full ${
+          account.status === 'ACTIVE' ? 'bg-success' : 'bg-dark-error'
+        }`;
+        const existingRestrictionNotice = document.getElementById('account-restriction-alert');
+        if (account.status !== 'ACTIVE' && !existingRestrictionNotice) {
+          const restrictionNotice = document.createElement('section');
+          restrictionNotice.id = 'account-restriction-alert';
+          restrictionNotice.setAttribute('role', 'alert');
+          restrictionNotice.className = 'p-4 rounded-lg border border-dark-error/60 bg-dark-surface-container text-dark-error';
+          restrictionNotice.textContent =
+            'Account restricted. New transfers are unavailable. Please contact Vice Banks support.';
+          const dashboardMain = document.querySelector('main');
+          if (dashboardMain) dashboardMain.prepend(restrictionNotice);
+        } else if (account.status === 'ACTIVE' && existingRestrictionNotice) {
+          existingRestrictionNotice.remove();
+        }
+
+        const transactionList = document.getElementById('recentTransactionList');
+        transactionList.replaceChildren();
+        if (transactions.length === 0) {
+          const emptyState = document.createElement('p');
+          emptyState.className = 'py-2.5 font-body text-body-sm text-dark-on-surface-variant';
+          emptyState.textContent = 'No transactions yet.';
+          transactionList.appendChild(emptyState);
+        } else {
+          transactions.slice(0, 20).forEach((transaction) => {
+            const outgoingTransfer = transaction.sender_account_number === account.account_number;
+            const row = document.createElement('div');
+            row.className = 'py-2.5 flex items-center justify-between gap-3';
+            const details = document.createElement('div');
+            details.className = 'min-w-0';
+            const title = document.createElement('p');
+            title.className = 'font-label text-label-md text-dark-on-surface truncate';
+            const counterparty = transaction.transaction_type === 'DEPOSIT'
+              ? 'Virtual funding'
+              : outgoingTransfer
+              ? transaction.receiver_display_name
+              : transaction.sender_display_name;
+            const incomingTransfer = transaction.transaction_type !== 'DEPOSIT' && !outgoingTransfer;
+            const transactionStatus = transaction.status.replace(/_/g, ' ');
+            title.textContent = transaction.transaction_type === 'DEPOSIT'
+              ? `Virtual funds added · ${transactionStatus}`
+              : incomingTransfer && transaction.status !== 'COMPLETED'
+                ? transaction.status === 'UNDER_REVIEW'
+                  ? `Incoming transfer pending approval · ${transactionStatus}`
+                  : `Incoming transfer not received · ${transactionStatus}`
+                : `${outgoingTransfer ? 'Sent to' : 'Received from'} ${
+                  counterparty || 'Vice Banks customer'
+                } · ${transactionStatus}`;
+            const meta = document.createElement('p');
+            meta.className = 'font-label text-label-sm text-dark-on-surface-variant';
+            const createdAt = new Date(transaction.created_at);
+            meta.textContent = `${transaction.reference} · ${
+              Number.isNaN(createdAt.getTime()) ? 'Date unavailable' : createdAt.toLocaleString()
+            }`;
+            details.append(title, meta);
+            const amount = document.createElement('span');
+            const pendingIncoming = incomingTransfer && transaction.status === 'UNDER_REVIEW';
+            amount.className = `font-mono text-mono-md tabular-nums shrink-0 ${
+              outgoingTransfer
+                ? 'text-dark-on-surface'
+                : pendingIncoming
+                  ? 'text-sunset-gold'
+                  : incomingTransfer && transaction.status !== 'COMPLETED'
+                    ? 'text-dark-error'
+                    : 'text-success'
+            }`;
+            amount.textContent = outgoingTransfer
+              ? `− ${formatCurrency(transaction.amount)}`
+              : pendingIncoming
+                ? `Pending · ${formatCurrency(transaction.amount)}`
+                : incomingTransfer && transaction.status !== 'COMPLETED'
+                  ? `Not received · ${formatCurrency(transaction.amount)}`
+                  : `+ ${formatCurrency(transaction.amount)}`;
+            row.append(details, amount);
+            transactionList.appendChild(row);
+          });
+        }
+
+        gate.hidden = true;
+        if (retryButton) retryButton.hidden = true;
+      } catch (error) {
+        message.textContent = error instanceof TypeError && error.message === 'Failed to fetch'
+          ? 'Cannot reach Vice Banks. Double-click Open Vice Banks.bat in frontend\\vice_banks to start the app.'
+          : error.message;
+        gate.hidden = false;
+        if (retryButton) {
+          retryButton.hidden = false;
+          retryButton.disabled = false;
+        }
+      }
+    }
+
+    function clearAuthSession() {
+      sessionStorage.removeItem('vb_authed');
+      sessionStorage.removeItem('eagle-vision.access-token');
+      sessionStorage.removeItem('vb_user');
+    }
+
+    // 3D Card Tilt
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Live Dynamic 3D Neon Grid & Falling Snow Particles (matching Landing & Auth)
+    (function initLiveCanvas() {
+      const canvas = document.getElementById('synthBgCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, offset = 0, tick = 0;
+
+      const snowColors = [
+        'rgba(0, 229, 255, 0.7)',
+        'rgba(255, 46, 147, 0.68)',
+        'rgba(255, 183, 3, 0.62)',
+        'rgba(231, 222, 255, 0.65)'
+      ];
+      const particles = Array.from({ length: 85 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.6 + Math.random() * 1.1,
+        speed: 0.00025 + Math.random() * 0.00045,
+        drift: (Math.random() - 0.5) * 0.00018,
+        phase: Math.random() * Math.PI * 2,
+        hue: snowColors[i % snowColors.length]
+      }));
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || window.innerWidth;
+        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        const horizon = h * 0.56;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.24)';
+        ctx.lineWidth = 1;
+
+        const cols = 16;
+        for (let i = -cols; i <= cols; i++) {
+          const xTop = w * 0.5 + i * (w * 0.025);
+          const xBot = w * 0.5 + i * (w * 0.12);
+          ctx.beginPath();
+          ctx.moveTo(xTop, horizon);
+          ctx.lineTo(xBot, h);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(255, 46, 147, 0.28)';
+        const rows = 10;
+        for (let r = 0; r < rows; r++) {
+          const t = ((r / rows) + offset) % 1;
+          const y = horizon + Math.pow(t, 1.85) * (h - horizon);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        tick += 0.015;
+        for (const p of particles) {
+          if (!prefersReduced) {
+            p.y += p.speed;
+            p.x += p.drift + Math.sin(tick + p.phase) * 0.00012;
+            if (p.y > 1) { p.y = 0; p.x = Math.random(); }
+            if (p.x < 0) p.x = 1;
+            if (p.x > 1) p.x = 0;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.hue;
+          ctx.fill();
+        }
+
+        if (!prefersReduced) {
+          offset = (offset + 0.0012) % 1;
+          requestAnimationFrame(draw);
+        }
+      }
+      draw();
+    })();
+
+    const dashBg = document.getElementById('dashParallaxBg');
+    document.addEventListener('pointermove', (e) => {
+      if (!dashBg) return;
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      dashBg.style.transform = `scale(1.06) translate3d(${(nx * -12).toFixed(1)}px, ${(ny * -8).toFixed(1)}px, 0)`;
+    });
+
+    document.getElementById('dashboardRetry')?.addEventListener('click', checkAuth);
+    const recentTransactionStatus = document.getElementById('recentTransactionStatus');
+    const recentTransactionStatusText = document.getElementById('recentTransactionStatusText');
+    document.getElementById('recentTransactionRetry')?.addEventListener('click', () => {
+      checkAuth();
+      window.dispatchEvent(new CustomEvent('vice-banks:retry-events'));
+    });
+    if (window.vbDashboardEventErrorHandler) {
+      window.removeEventListener(
+        'vice-banks:event-reconciliation-error',
+        window.vbDashboardEventErrorHandler
+      );
+    }
+    window.vbDashboardEventErrorHandler = (event) => {
+      if (!recentTransactionStatus || !recentTransactionStatusText) return;
+      recentTransactionStatusText.textContent =
+        `Live transaction updates could not be reconciled: ${event.detail?.message || 'Connection interrupted.'}`;
+      recentTransactionStatus.hidden = false;
+    };
+    window.addEventListener(
+      'vice-banks:event-reconciliation-error',
+      window.vbDashboardEventErrorHandler
+    );
+    if (window.vbDashboardEventSuccessHandler) {
+      window.removeEventListener(
+        'vice-banks:event-reconciled',
+        window.vbDashboardEventSuccessHandler
+      );
+    }
+    window.vbDashboardEventSuccessHandler = () => {
+      if (recentTransactionStatus) recentTransactionStatus.hidden = true;
+    };
+    window.addEventListener(
+      'vice-banks:event-reconciled',
+      window.vbDashboardEventSuccessHandler
+    );
+    checkAuth();
+    window.addEventListener('vice-banks:account-status', () => {
+      if (window.location.hash === '#/dashboard') checkAuth();
+    });
+    if (window.vbDashboardTransactionHandler) {
+      window.removeEventListener(
+        'vice-banks:transaction-update',
+        window.vbDashboardTransactionHandler
+      );
+    }
+    window.vbDashboardTransactionHandler = () => {
+      if (window.location.hash === '#/dashboard') checkAuth();
+    };
+    window.addEventListener(
+      'vice-banks:transaction-update',
+      window.vbDashboardTransactionHandler
+    );
+    if (window.vbDashboardPollTimer) window.clearInterval(window.vbDashboardPollTimer);
+    window.vbDashboardPollTimer = window.setInterval(() => {
+      if (window.location.hash === '#/dashboard') checkAuth();
+    }, 10000);
+  </script>
+
+
+</body></html>

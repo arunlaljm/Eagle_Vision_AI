@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Transaction Monitoring — Eagle Vision AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#08090B',
+        'deep-charcoal': '#101113',
+        'aged-parchment': '#D6C7A5',
+        'antique-bronze': '#A88B5A',
+        'muted-teal': '#527D7A',
+        'ivory': '#E8E0CF',
+        'alert-red': '#B94B45',
+        'success-green': '#6E987B',
+        'surface': '#08090B',
+        'on-surface': '#E8E0CF',
+        'on-surface-variant': '#B8AD96',
+        'surface-container-low': '#101113',
+        'surface-container': '#16181C',
+        'surface-container-high': '#1E2127',
+        'surface-container-highest': '#262A31',
+        'primary': '#A88B5A',
+        'on-primary': '#08090B',
+        'primary-container': '#2D2518',
+        'on-primary-container': '#E8E0CF',
+        'secondary': '#527D7A',
+        'on-secondary': '#020203',
+        'secondary-container': '#162625',
+        'on-secondary-container': '#BEEBE7',
+        'outline': '#3A352C',
+        'outline-variant': '#25231F',
+        'error': '#B94B45',
+        'on-error': '#F1F2F2',
+        'error-container': '#2E1514',
+        'on-error-container': '#F2B8B5',
+        'success': '#6E987B',
+        'on-success': '#08090B',
+        'success-container': '#16241B',
+        'on-success-container': '#B9DEC4',
+        'warning': '#C6A773',
+        'on-warning': '#08090B',
+        'warning-container': '#2B2416',
+        'on-warning-container': '#F0DEC0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', '"Playfair"', 'serif'],
+        'headline': ['"Cinzel"', '"Playfair"', 'serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .ac-logo { font-family: "AssassinCustom", "Cinzel", serif; text-transform: uppercase; letter-spacing: 0.15em; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    #app-sidebar, #app-topbar {
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+    }
+    [class*="bg-surface-container"] {
+      backdrop-filter: blur(14px) saturate(125%);
+      -webkit-backdrop-filter: blur(14px) saturate(125%);
+      box-shadow: inset 0 1px 0 0 rgba(214, 199, 165, 0.08), 0 8px 32px 0 rgba(0, 0, 0, 0.34);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] w-full flex bg-surface overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle Atmospheric Architectural Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <img src="images/image_1.png" alt class="w-full h-full object-cover object-center opacity-35">
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/75 via-surface/65 to-surface/85"></div>
+    </div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-60 bg-surface-container-low/40 border-r border-aged-parchment/15 flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-md py-gutter-lg flex flex-col items-center text-center border-b border-outline relative">
+          <button id="btn-sidebar-close" type="button" aria-label="Close navigation" class="lg:hidden absolute top-3 right-3 text-on-surface-variant hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+          <a href="../executive-dashboard/ExecutiveDashboard.html" class="flex flex-col items-center gap-gutter-xs">
+            <img src="images/image_2.png" alt="Eagle Vision AI" class="w-16 h-16 object-contain">
+            <span class="font-headline text-title-md text-aged-parchment tracking-widest uppercase" data-design-text-token="title-md">EAGLE VISION</span>
+            <span class="font-mono text-mono-sm text-primary tracking-widest uppercase" data-design-text-token="mono-sm">AI</span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="py-gutter-sm flex flex-col gap-0.5 overflow-y-auto">
+          <a href="../executive-dashboard/ExecutiveDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../live-transactions/LiveTransactions.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 bg-primary-container/80 text-aged-parchment border-l-2 border-primary">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Live Monitoring</span>
+          </a>
+          <a href="../live-transactions/LiveTransactions.html?status=UNDER_REVIEW" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Fraud Alerts</span>
+            </span>
+          </a>
+          <a href="../investigation-center/InvestigationCenter.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_managed</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Investigation Centre</span>
+          </a>
+          <a href="../account-intelligence/AccountIntelligence.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_search</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Account Intelligence</span>
+          </a>
+          <a href="../network-graph/NetworkGraph.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Network Graph</span>
+          </a>
+          <a href="../ai-fraud-detection/AiFraudDetection.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">radar</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Scanner</span>
+          </a>
+          <a href="../ai-assistant/AiAssistant.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">RAG Intelligence</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="../model-health/ModelHealth.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">query_stats</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Model Performance</span>
+          </a>
+          <a href="../system-admin/SystemAdmin.html?tab=notifications" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Notifications</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-outline">
+        <a href="../investigator-login/InvestigatorLogin.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-aged-parchment transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="relative z-10 flex-1 flex flex-col min-w-0">
+      <header id="app-topbar" class="sticky top-0 z-30 h-16 px-gutter-lg bg-surface-container-low/40 border-b border-aged-parchment/15 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+          <button id="btn-mobile-menu" type="button" aria-label="Open navigation" class="lg:hidden p-gutter-xs rounded border border-outline text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div class="relative max-w-md w-full hidden sm:block">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="tx-search" type="search" placeholder="Filter by TX ID, sender, or receiver..." class="w-full pl-10 pr-gutter-md py-2 bg-surface-container border border-outline rounded text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="hidden md:flex items-center gap-gutter-xs">
+            <span id="streamStatusDot" class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span id="streamStatusLabel" class="font-label text-label-sm text-warning" data-design-text-token="label-sm">Connecting to event stream</span>
+          </div>
+          <a href="../system-admin/SystemAdmin.html?tab=notifications" class="relative p-gutter-xs rounded border border-outline bg-surface-container text-on-surface-variant hover:border-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          </a>
+          <a href="../investigator-login/InvestigatorLogin.html" class="flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded bg-surface-container border border-outline hover:border-primary">
+            <span class="w-7 h-7 rounded-full bg-primary-container border border-primary/50 flex items-center justify-center font-mono text-mono-sm text-aged-parchment">EV</span>
+            <span class="hidden sm:inline font-label text-label-sm text-on-surface">Staff</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 flex flex-col gap-gutter-md p-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- Page Header + Interactive Stream Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-surface-container/45 border border-aged-parchment/15 rounded-lg p-gutter-lg">
+          <div>
+            <h1 class="font-headline text-headline-md text-aged-parchment" data-design-text-token="headline-md">Live Transaction Monitoring</h1>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Authenticated polling of recorded transactions and investigation alerts. Select a row to inspect its evidence.</p>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar flex flex-wrap items-center gap-gutter-sm bg-surface-container/45 border border-aged-parchment/15 rounded-lg p-gutter-md">
+          <select id="filter-status" aria-label="Filter by status" class="bg-surface-container-low/45 border border-aged-parchment/15 rounded px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="ALL">All Decisions</option>
+            <option value="BLOCKED">Blocked</option>
+            <option value="REJECTED">Rejected</option>
+            <option value="DECLINED">Declined</option>
+            <option value="UNDER_REVIEW">Under Review</option>
+            <option value="COMPLETED">Approved</option>
+          </select>
+          <select id="filter-risk" aria-label="Filter by risk" class="bg-surface-container-low/45 border border-aged-parchment/15 rounded px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="ALL">All Risk Tiers</option>
+            <option value="HIGH">High risk</option>
+            <option value="MEDIUM">Medium risk</option>
+            <option value="LOW">Low risk</option>
+          </select>
+          <label class="sr-only" for="filter-source">Filter by transaction source</label>
+          <select id="filter-source" class="bg-surface-container-low/45 border border-aged-parchment/15 rounded px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <option value="PRODUCTION">Production workflow</option>
+            <option value="ALL">All sources</option>
+          </select>
+          <label class="sr-only" for="tx-sort">Sort transactions</label>
+          <select id="tx-sort" class="bg-surface-container-low/45 border border-aged-parchment/15 rounded px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:outline-none cursor-pointer">
+            <option value="created_at:desc">Newest first</option>
+            <option value="created_at:asc">Oldest first</option>
+            <option value="amount:desc">Amount: high to low</option>
+            <option value="amount:asc">Amount: low to high</option>
+          </select>
+          <span id="tx-count-badge" class="ml-auto font-mono text-mono-sm text-aged-parchment tabular-nums">Loading transactions...</span>
+          <div class="flex items-center gap-2">
+            <button id="tx-page-prev" type="button" class="px-2 py-1 rounded border border-outline text-on-surface disabled:opacity-40">Previous</button>
+            <span id="tx-page-label" class="font-mono text-mono-sm text-on-surface-variant">Page 1</span>
+            <button id="tx-page-next" type="button" class="px-2 py-1 rounded border border-outline text-on-surface disabled:opacity-40">Next</button>
+          </div>
+        </div>
+
+        <!-- Transactions Table + Slide-over Inspector -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-start">
+          <div class="xl:col-span-8 bg-surface-container/45 border border-aged-parchment/15 rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface-container-low font-label text-label-sm text-on-surface-variant uppercase">
+                    <th class="px-gutter-md py-3">Transaction ID</th>
+                    <th class="px-gutter-md py-3">Sender</th>
+                    <th class="px-gutter-md py-3">Receiver</th>
+                    <th class="px-gutter-md py-3">Amount (INR)</th>
+                    <th class="px-gutter-md py-3">Type</th>
+                    <th class="px-gutter-md py-3">Date / Time</th>
+                    <th class="px-gutter-md py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-tbody" class="divide-y divide-outline-variant font-body text-body-sm">
+                  <tr><td colspan="7" class="px-gutter-md py-6 text-center text-on-surface-variant">Loading live transactions...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Side Inspection Panel -->
+          <aside class="xl:col-span-4 bg-surface-container/45 border border-aged-parchment/15 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <p class="font-mono text-mono-sm text-on-surface-variant">SELECTED TRANSACTION</p>
+                <h2 id="insp-id" class="font-headline text-headline-sm text-aged-parchment">No transaction selected</h2>
+              </div>
+              <span id="insp-badge" class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-sm">Loading</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm text-body-sm">
+              <div class="p-gutter-sm rounded bg-surface-container-low/45 border border-aged-parchment/15">
+                <p class="text-on-surface-variant font-label text-label-sm">Amount</p>
+                <p id="insp-amount" class="font-mono text-title-sm text-aged-parchment tabular-nums">—</p>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-container-low/45 border border-aged-parchment/15">
+                <p class="text-on-surface-variant font-label text-label-sm">Corridor</p>
+                <p id="insp-corridor" class="font-mono text-mono-sm text-on-surface">Waiting for database record</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-sm text-aged-parchment uppercase">Ensemble Breakdown</p>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">XGBoost Fraud Prob</span><span id="insp-ml" class="font-mono text-on-surface tabular-nums">Unavailable</span></div>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">LSTM Anomaly Score</span><span id="insp-dl" class="font-mono text-on-surface tabular-nums">Unavailable</span></div>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">Graph Risk</span><span id="insp-graph" class="font-mono text-on-surface tabular-nums">Unavailable</span></div>
+              <div class="flex justify-between gap-2 text-body-sm"><span class="text-on-surface-variant">Amount Deviation</span><span id="insp-behavior" class="font-mono text-on-surface tabular-nums text-right">Unavailable</span></div>
+            </div>
+
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => sidebar.classList.remove('-translate-x-full'));
+      document.getElementById('btn-sidebar-close').addEventListener('click', () => sidebar.classList.add('-translate-x-full'));
+
+      let selectedRow = document.querySelector('.tx-row');
+      function selectRow(row) {
+        document.querySelectorAll('.tx-row').forEach(r => r.classList.remove('bg-surface-container-high/50'));
+        row.classList.add('bg-surface-container-high/50');
+        selectedRow = row;
+        document.getElementById('insp-id').textContent = row.dataset.id;
+        document.getElementById('insp-amount').textContent = row.dataset.amount;
+        document.getElementById('insp-corridor').textContent = row.dataset.sender + ' → ' + row.dataset.receiver;
+        document.getElementById('insp-ml').textContent = row.dataset.ml;
+        document.getElementById('insp-dl').textContent = row.dataset.dl;
+        document.getElementById('insp-graph').textContent = row.dataset.graph;
+        const badge = document.getElementById('insp-badge');
+        badge.textContent = row.dataset.status;
+      }
+
+      document.getElementById('tx-tbody').addEventListener('click', (e) => {
+        const row = e.target.closest('.tx-row');
+        if (row) selectRow(row);
+      });
+
+    })();
+  </script>
+
+
+</body></html>

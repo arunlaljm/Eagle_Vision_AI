@@ -1,0 +1,16 @@
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+node_modules/
+**/node_modules/
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+backend/storage/simulated_customer_credentials.csv
+backend/storage/simulated_customer_credentials.tmp

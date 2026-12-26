@@ -1,0 +1,5 @@
+.env
+.venv/
+__pycache__/
+storage/simulated_customer_credentials.csv
+storage/simulated_customer_credentials.tmp

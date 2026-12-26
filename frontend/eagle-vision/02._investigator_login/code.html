@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investigator Login — Eagle Vision AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#08090B',
+        'deep-charcoal': '#101113',
+        'aged-parchment': '#D6C7A5',
+        'antique-bronze': '#A88B5A',
+        'muted-teal': '#527D7A',
+        'ivory': '#E8E0CF',
+        'alert-red': '#B94B45',
+        'success-green': '#6E987B',
+        'surface': '#08090B',
+        'on-surface': '#E8E0CF',
+        'on-surface-variant': '#B8AD96',
+        'surface-container-low': '#101113',
+        'surface-container': '#16181C',
+        'surface-container-high': '#1E2127',
+        'surface-container-highest': '#262A31',
+        'primary': '#A88B5A',
+        'on-primary': '#08090B',
+        'primary-container': '#2D2518',
+        'on-primary-container': '#E8E0CF',
+        'secondary': '#527D7A',
+        'on-secondary': '#020203',
+        'secondary-container': '#162625',
+        'on-secondary-container': '#BEEBE7',
+        'outline': '#3A352C',
+        'outline-variant': '#25231F',
+        'error': '#B94B45',
+        'on-error': '#F1F2F2',
+        'error-container': '#2E1514',
+        'on-error-container': '#F2B8B5',
+        'success': '#6E987B',
+        'on-success': '#08090B',
+        'success-container': '#16241B',
+        'on-success-container': '#B9DEC4',
+        'warning': '#C6A773',
+        'on-warning': '#08090B',
+        'warning-container': '#2B2416',
+        'on-warning-container': '#F0DEC0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', '"Playfair"', 'serif'],
+        'headline': ['"Cinzel"', '"Playfair"', 'serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .ac-logo { font-family: "AssassinCustom", "Cinzel", serif; text-transform: uppercase; letter-spacing: 0.15em; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    #login-root { height: 100%; min-height: 0; }
+    #login-root > main { min-height: 0; }
+    #login-card { max-height: calc(100% - 24px); overflow-y: auto; }
+    @media (max-height: 520px) {
+      #login-root > header { padding-top: 8px; padding-bottom: 8px; }
+      #login-root > footer { display: none; }
+      #login-root > main { padding-top: 8px; padding-bottom: 8px; }
+      #login-card { gap: 4px; padding: 12px; }
+      #login-card > div:first-child { gap: 4px; padding-bottom: 8px; }
+      #login-card > div:first-child img, #login-card > div:first-child > div { display: none; }
+      #login-card > div:first-child > p, #login-message:empty { display: none; }
+      #login-form { gap: 4px; }
+      #login-form input { padding-top: 4px; padding-bottom: 4px; }
+      #btn-signin { padding-top: 6px; padding-bottom: 6px; }
+    }
+    @media (max-width: 640px) {
+      #login-root > footer { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="login-root" class="relative h-full min-h-0 w-full flex flex-col justify-between bg-surface overflow-hidden">
+    <!-- Historical Renaissance Bank Building Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <img src="images/image_1.png" alt class="w-full h-full object-cover object-center opacity-30">
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/85 via-surface/60 to-surface/90"></div>
+    </div>
+
+    <!-- Blended Ezio Side Compositions (Desktop / Tablet) -->
+    <img src="images/image_2.png" alt aria-hidden="true" class="hidden absolute bottom-0 left-0 h-[778px] max-h-[800px] w-auto object-contain pointer-events-none select-none opacity-60 mix-blend-lighten [mask-image:linear-gradient(to_right,black_35%,transparent_95%)]">
+    <img src="images/image_3.png" alt aria-hidden="true" class="hidden absolute bottom-0 right-0 h-[778px] max-h-[800px] w-auto object-contain pointer-events-none select-none opacity-60 mix-blend-lighten [mask-image:linear-gradient(to_left,black_35%,transparent_95%)]">
+
+    <!-- Subtle Historical Cartographic Background -->
+    <div class="absolute inset-0 pointer-events-none opacity-25" aria-hidden="true">
+      <svg class="w-full h-full text-primary/30" viewBox="0 0 1280 900" fill="none" preserveAspectRatio="xMidYMid slice">
+        <circle cx="640" cy="450" r="380" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 8"></circle>
+        <circle cx="640" cy="450" r="260" stroke="currentColor" stroke-width="0.75"></circle>
+        <path d="M0 450 H1280 M640 0 V900" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 6"></path>
+        <polygon points="640,90 1000,450 640,810 280,450" stroke="currentColor" stroke-width="0.6"></polygon>
+      </svg>
+    </div>
+
+    <!-- Top Return Bar -->
+    <header class="relative z-10 flex shrink-0 items-center justify-between px-gutter-lg py-gutter-sm border-b border-outline-variant bg-surface/90">
+      <a href="../cinematic-landing/CinematicLanding.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-aged-parchment transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Back to home</span>
+      </a>
+      <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="mono-sm">
+        INVESTIGATOR ACCESS
+      </span>
+    </header>
+
+    <!-- Central Login Card -->
+    <main class="relative z-10 flex min-h-0 flex-1 items-center justify-center px-gutter-md py-gutter-md">
+      <div id="login-card" class="w-full max-w-md bg-surface-container/95 border border-outline rounded-lg p-5 sm:p-7 flex flex-col gap-gutter-md shadow-2xl">
+        <!-- Brand Header -->
+        <div class="flex flex-col items-center text-center gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+          <img src="images/image_4.png" alt="Eagle Vision AI logo" class="w-16 sm:w-20 h-auto object-contain">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-primary-container border border-primary/50 text-aged-parchment">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">
+              Authorized Staff Access
+            </span>
+          </div>
+          <h1 class="font-headline text-headline-md text-aged-parchment" data-design-text-token="headline-md">
+            Investigator Sign In
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Sign in with an authorized investigator account to continue.
+          </p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-gutter-md">
+          <!-- Email Input -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-aged-parchment" data-design-text-token="label-lg">Username or email</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">mail</span>
+              <input id="login-email" type="text" autocomplete="username" placeholder="Username or email" required class="w-full pl-10 pr-gutter-md py-gutter-sm bg-surface-container-low border border-outline rounded text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <!-- Password Input -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-aged-parchment" data-design-text-token="label-lg">Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter password" required class="w-full pl-10 pr-10 py-gutter-sm bg-surface-container-low border border-outline rounded text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+              <button id="toggle-pw" type="button" aria-label="Show passphrase" class="absolute right-3 text-on-surface-variant hover:text-on-surface cursor-pointer">
+                <span id="pw-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Sign In Button -->
+          <p id="login-message" role="status" aria-live="polite" class="text-body-sm text-on-surface-variant"></p>
+          <button id="btn-signin" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded border border-primary hover:bg-aged-parchment transition-colors duration-state-change cursor-pointer mt-gutter-xs">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">login</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign in</span>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low">
+      <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+        EAGLE VISION AI · INVESTIGATOR CONSOLE
+      </span>
+      <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+        Authorized staff only
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('login-password');
+      const togglePw = document.getElementById('toggle-pw');
+      const pwIcon = document.getElementById('pw-icon');
+
+      togglePw.addEventListener('click', function () {
+        const isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        pwIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePw.setAttribute('aria-label', isHidden ? 'Hide passphrase' : 'Show passphrase');
+      });
+
+    })();
+  </script>
+
+
+</body></html>

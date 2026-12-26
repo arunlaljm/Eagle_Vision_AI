@@ -1,0 +1,64 @@
+
+from ai_engine.ml.preprocessing import load_dataset, clean_dataset
+from ai_engine.ml.feature_engineering import (
+    create_features,
+    prepare_features
+)
+from ai_engine.ml.dataset_split import (
+    split_dataset,
+    display_split_summary
+)
+from ai_engine.ml.train_model import (
+    train_logistic_regression,
+    evaluate_baseline,
+    save_model
+)
+from pathlib import Path
+DATA_PATH = Path(__file__).resolve().parents[1] / "datasets" / "raw" / "paysim.csv"
+
+
+
+def main():
+
+    # Step 1: Load and clean dataset
+    df = load_dataset(DATA_PATH)
+    df = clean_dataset(df)
+
+    # Step 2: Feature engineering
+    df = create_features(df)
+
+    # Step 3: Prepare input features and target
+    X, y = prepare_features(df)
+
+    # Step 4: Split dataset chronologically
+    (
+        X_train, X_val, X_test,
+        y_train, y_val, y_test
+    ) = split_dataset(X, y)
+
+    display_split_summary(
+        X_train, X_val, X_test,
+        y_train, y_val, y_test
+    )
+
+    # Step 5: Train Logistic Regression
+    model = train_logistic_regression(
+        X_train, y_train
+    )
+
+    # Step 6: Validate model
+    predictions, probabilities = evaluate_baseline(
+        model, X_val, y_val
+    )
+
+    # Step 7: Save model
+    save_model(
+        model,
+        "saved_models/logistic_regression_pipeline.pkl"
+    )
+
+    print("\nTask 2 completed successfully!")
+
+
+if __name__ == "__main__":
+    main()

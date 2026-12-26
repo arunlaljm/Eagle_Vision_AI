@@ -1,0 +1,878 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vice Banks — Transfer Money</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'neon-pink': '#FF2E93',
+        'neon-cyan': '#00E5FF',
+        'sunset-gold': '#FFB703',
+        'success': '#00E676',
+        'light-primary': '#B40063',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E1037D',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006875',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#00E3FD',
+        'light-on-secondary-container': '#00616D',
+        'light-tertiary': '#7A5500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#996C00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FDF7FF',
+        'light-on-background': '#1D1830',
+        'light-surface': '#FDF7FF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F2EBFF',
+        'light-surface-container-high': '#ECE4FF',
+        'light-surface-container-highest': '#E7DEFF',
+        'light-on-surface': '#1D1830',
+        'light-on-surface-variant': '#5A3F48',
+        'light-outline': '#8E6F78',
+        'light-outline-variant': '#E2BDC7',
+        'dark-primary': '#FFB0C9',
+        'dark-on-primary': '#640034',
+        'dark-primary-container': '#FF4799',
+        'dark-on-primary-container': '#4C0026',
+        'dark-secondary': '#BDF4FF',
+        'dark-on-secondary': '#00363D',
+        'dark-secondary-container': '#00E3FD',
+        'dark-on-secondary-container': '#00616D',
+        'dark-tertiary': '#FFBA27',
+        'dark-on-tertiary': '#422C00',
+        'dark-tertiary-container': '#BD8700',
+        'dark-on-tertiary-container': '#302000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#151028',
+        'dark-on-background': '#E7DEFF',
+        'dark-surface': '#151028',
+        'dark-surface-container-lowest': '#0F0A22',
+        'dark-surface-container-low': '#1D1830',
+        'dark-surface-container': '#211C35',
+        'dark-surface-container-high': '#2C2640',
+        'dark-surface-container-highest': '#36314B',
+        'dark-on-surface': '#E7DEFF',
+        'dark-on-surface-variant': '#E2BDC7',
+        'dark-outline': '#A98891',
+        'dark-outline-variant': '#5A3F48',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '450ms',
+        'card-tilt': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-tilt': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    @keyframes bgLiveMotion {
+      0% { transform: scale(1.03) translate3d(0px, 0px, 0); }
+      50% { transform: scale(1.09) translate3d(-10px, -6px, 0); }
+      100% { transform: scale(1.03) translate3d(0px, 0px, 0); }
+    }
+    .bg-live-scene {
+      animation: bgLiveMotion 36s ease-in-out infinite;
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-live-scene, .tilt-card { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-neon-pink selection:text-dark-on-primary-container overflow-x-hidden relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- FULL-SCREEN LANDING-STYLE ANIMATED BACKGROUND -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+    <img id="dashParallaxBg" src="images/image_1.png" alt="Vice City neon skyline backdrop" class="bg-live-scene w-full h-full object-cover object-center opacity-75 transition-transform duration-card-tilt will-change-transform">
+    <canvas id="synthBgCanvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+    <div class="absolute inset-0 bg-dark-surface/40"></div>
+  </div>
+
+  <!-- MAIN SHELL -->
+  <div class="relative z-10 min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-dark-surface-container-lowest/75 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-dark-outline-variant/70 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../vice-banks-landing/ViceBanksLanding.html" class="flex items-center gap-gutter-sm">
+          <img src="images/image_2.png" alt="Vice Banks Logo" class="w-12 h-12 object-contain">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-neon-pink leading-none">Vice</span>
+            <span data-design-text-token="title-md" class="font-display text-title-md text-neon-cyan leading-none">Banks</span>
+          </div>
+        </a>
+
+        <nav aria-label="Dashboard Navigation" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
+          <a href="../vice-banks-dashboard/ViceBanksDashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../vice-banks-transfer/ViceBanksTransfer.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md bg-dark-surface-container-high border border-neon-pink/50 text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md text-neon-pink" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-md">Transfer Money</span>
+          </a>
+          <a href="#/deposit" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_card</span>
+            <span data-design-text-token="label-md">Deposit</span>
+          </a>
+          <a href="../vice-banks-transactions/ViceBanksTransactions.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Transactions</span>
+          </a>
+          <a href="../vice-banks-account/ViceBanksAccount.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="label-md">Account Details</span>
+          </a>
+          <a href="../vice-banks-profile/ViceBanksProfile.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile</span>
+          </a>
+          <a href="../vice-banks-notifications/ViceBanksNotifications.html" class="flex items-center justify-between px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-md">Notifications</span>
+            </span>
+            <span id="navUnreadBadge" hidden data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-label="Unread notifications" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm tabular-nums">
+            </span>
+          </a>
+          <a href="../vice-banks-security/ViceBanksSecurity.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md">Security</span>
+          </a>
+          <a href="../vice-banks-support/ViceBanksSupport.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-md">Help &amp; Support</span>
+          </a>
+          <a href="../vice-banks-landing/ViceBanksLanding.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-neon-pink font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Logout</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col pt-gutter-md border-t border-dark-outline-variant/50">
+        <p data-design-text-token="label-md" class="font-display text-label-md text-neon-cyan leading-snug">Vice Banks</p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-snug">— Your Money, Your City, Your Rules.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md max-w-7xl w-full mx-auto">
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-lg rounded-xl bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant">
+        <div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-neon-cyan uppercase tracking-wider">Instant Neon Wire</p>
+          <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-dark-on-surface">Transfer &amp; Request Money</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Transfers update virtual balances within Vice Banks. External payment services and real bank settlement are not connected.</p>
+        </div>
+        <div class="flex items-center gap-2 p-1 rounded-full bg-dark-surface-container-lowest/70 border border-dark-outline-variant">
+          <button type="button" id="modeSendBtn" onclick="setTransferMode(&#39;send&#39;)" class="px-5 py-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md">Send Money</button>
+          <button type="button" id="modeRequestBtn" onclick="setTransferMode(&#39;request&#39;)" class="px-5 py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md">Request Money</button>
+        </div>
+      </header>
+
+      <div id="transferContent" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <!-- Transfer Form -->
+        <section class="lg:col-span-7 p-gutter-lg rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-cyan/40 flex flex-col gap-gutter-lg">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+            Enter your recipient and amount, then confirm your transfer.
+          </p>
+
+          <form onsubmit="submitTransfer(event)" class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="recipientUpiId" class="font-label text-label-sm text-dark-on-surface-variant">Recipient UPI ID</label>
+                <input id="recipientUpiId" type="text" required maxlength="80" placeholder="name@vicebanks" autocomplete="off" class="px-4 py-3 rounded-md bg-dark-surface-container-lowest/80 border border-dark-outline-variant text-dark-on-surface focus:border-neon-cyan focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">From your account</span>
+                <span id="sourceAccount" class="px-4 py-3 rounded-md bg-dark-surface-container-lowest/80 border border-dark-outline-variant text-dark-on-surface">Loading account...</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="transferAmount" class="font-label text-label-sm text-dark-on-surface-variant">Amount (INR)</label>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="transferAmount" type="number" min="1" max="500000" step="0.01" placeholder="0.00" oninput="updateSummary()" class="flex-1 min-w-[160px] px-4 py-3 rounded-md bg-dark-surface-container-lowest/80 border border-neon-pink/50 font-mono text-title-md text-dark-on-surface tabular-nums focus:border-neon-pink focus:ring-0">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="setAmount(100)" class="px-3 py-2 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface hover:border-neon-cyan">₹100</button>
+                  <button type="button" onclick="setAmount(500)" class="px-3 py-2 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface hover:border-neon-cyan">₹500</button>
+                  <button type="button" onclick="setAmount(1000)" class="px-3 py-2 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface hover:border-neon-cyan">₹1,000</button>
+                  <button type="button" onclick="setAmount(2500)" class="px-3 py-2 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface hover:border-neon-cyan">₹2,500</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="transferMemo" class="font-label text-label-sm text-dark-on-surface-variant">Note / Reference</label>
+              <input id="transferMemo" type="text" placeholder="Optional transfer reference" class="px-4 py-3 rounded-md bg-dark-surface-container-lowest/80 border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-on-surface-variant/60 focus:border-neon-cyan focus:ring-0">
+            </div>
+
+            <button type="submit" id="transferSubmitBtn" disabled data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:scale-[1.01] transition-transform">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span id="transferSubmitLabel" data-design-text-token="label-lg">Send ₹500.00</span>
+            </button>
+
+            <div id="transferToast" role="status" hidden class="p-3.5 rounded-md bg-dark-surface-container-high border border-success/60 flex items-center gap-2.5 text-success font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span id="transferToastText">Transfer completed! Receipt saved to Transactions.</span>
+              <button id="transferRetry" type="button" hidden class="ml-auto shrink-0 rounded border border-neon-cyan/50 px-3 py-2 text-neon-cyan">Retry status check</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Transfer Summary & Limits -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <article class="tilt-card p-gutter-lg rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-pink/40 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Transfer Summary</h2>
+              <span class="px-2.5 py-1 rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface-variant">Ready</span>
+            </div>
+            <div class="flex flex-col gap-2.5 pt-2 border-t border-dark-outline-variant/50">
+              <div class="flex justify-between font-body text-body-sm">
+                <span class="text-dark-on-surface-variant">Recipient</span>
+                <span id="summaryRecipient" class="text-dark-on-surface font-semibold">Not selected</span>
+              </div>
+              <div class="flex justify-between font-body text-body-sm">
+                <span class="text-dark-on-surface-variant">Delivery Speed</span>
+                <span class="text-neon-cyan font-semibold">Timing depends on transaction review.</span>
+              </div>
+              <div class="flex justify-between font-body text-body-sm">
+                <span class="text-dark-on-surface-variant">Network Fee</span>
+                <span class="font-mono text-success">₹0.00</span>
+              </div>
+              <div class="flex justify-between font-title text-title-md pt-2 border-t border-dark-outline-variant/50">
+                <span class="text-dark-on-surface">Total</span>
+                <span id="summaryTotal" class="font-mono text-neon-pink">₹0.00</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Daily Neon Wire Limit</h2>
+            <div class="flex justify-between font-mono text-label-sm text-dark-on-surface-variant">
+              <span id="dailyLimitUsed">Used: Loading...</span>
+              <span id="dailyLimitAmount">Limit: Loading...</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-dark-surface-container-lowest overflow-hidden">
+              <div id="dailyLimitProgress" class="h-full w-0 rounded-full bg-dark-primary-container"></div>
+            </div>
+            <p class="font-label text-label-sm text-dark-on-surface-variant">Transfer status and receipts are available in Transactions.</p>
+          </article>
+        </aside>
+      </div>
+      <section id="depositPanel" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <article class="lg:col-span-7 p-gutter-lg rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-cyan/40 flex flex-col gap-gutter-md">
+          <div>
+            <p class="font-label text-label-sm text-neon-cyan uppercase tracking-wider">Vice Banks virtual account</p>
+            <h2 class="font-title text-title-lg text-dark-on-surface">Add virtual funds</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant mt-2">
+              Funding is recorded in your account ledger. External payment services are not connected.
+            </p>
+          </div>
+          <form id="depositForm" onsubmit="submitDeposit(event)" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Deposit to</span>
+              <span id="depositAccount" class="px-4 py-3 rounded-md bg-dark-surface-container-lowest/80 border border-dark-outline-variant text-dark-on-surface">Loading account...</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="depositAmount" class="font-label text-label-sm text-dark-on-surface-variant">Amount (INR)</label>
+                <input id="depositAmount" type="number" min="0.01" max="9999999999999999.99" step="0.01" required inputmode="decimal" class="px-4 py-3 rounded-md bg-dark-surface-container-lowest/80 border border-dark-outline-variant text-dark-on-surface focus:border-neon-cyan focus:ring-0" placeholder="0.00">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">Funding method</span>
+                <span class="px-4 py-3 rounded-md bg-dark-surface-container-lowest/80 border border-dark-outline-variant text-neon-cyan">Virtual ledger</span>
+              </div>
+            </div>
+            <button type="submit" id="depositSubmit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:scale-[1.01] transition-transform">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              <span>Add funds</span>
+            </button>
+            <p id="depositMessage" role="status" aria-live="polite" class="text-body-sm" hidden></p>
+          </form>
+        </article>
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <article class="p-gutter-lg rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-pink/40 flex flex-col gap-2">
+            <h2 class="font-title text-title-md text-dark-on-surface">Account balance</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Ledger balance</p>
+            <p id="depositLedgerBalance" class="font-display text-headline-md text-dark-on-surface">Loading...</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Available balance</p>
+            <p id="depositAvailableBalance" class="font-mono text-title-lg text-neon-cyan">Loading...</p>
+          </article>
+          <article class="p-gutter-lg rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant">
+            <h2 class="font-title text-title-md text-dark-on-surface mb-3">Funding history</h2>
+            <div id="depositHistory" class="flex flex-col gap-3" aria-live="polite">
+              <p class="text-body-sm text-dark-on-surface-variant">Loading deposit history...</p>
+            </div>
+          </article>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let viceBanksTransferConfirmed = false;
+    let currentMode = 'send';
+    let depositAccountActive = true;
+    let depositRequestKey = crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    let transferRequest = null;
+    function setTransferMode(mode) {
+      currentMode = mode;
+      const sendBtn = document.getElementById('modeSendBtn');
+      const reqBtn = document.getElementById('modeRequestBtn');
+      if (mode === 'send') {
+        sendBtn.className = 'px-5 py-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md';
+        reqBtn.className = 'px-5 py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md';
+      } else {
+        reqBtn.className = 'px-5 py-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md';
+        sendBtn.className = 'px-5 py-2 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md';
+      }
+      updateSummary();
+    }
+
+    function setAmount(val) {
+      document.getElementById('transferAmount').value = val.toFixed(2);
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const val = parseFloat(document.getElementById('transferAmount').value || '0') || 0;
+      const fmt = new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(val);
+      document.getElementById('summaryTotal').textContent = fmt;
+      const recipient = document.getElementById('recipientUpiId').value.trim();
+      document.getElementById('summaryRecipient').textContent = recipient || 'Not selected';
+      document.getElementById('transferSubmitLabel').textContent = currentMode === 'send'
+        ? `Send ${fmt}`
+        : `Request ${fmt}`;
+    }
+
+    async function readApiResponse(response) {
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        const detail = data && (data.detail || (data.error && data.error.message));
+        throw new Error(typeof detail === 'string' ? detail : 'The backend could not process this request.');
+      }
+      return data;
+    }
+
+    async function loadTransferAccount() {
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      const retryButton = document.getElementById('transferRetry');
+      const toast = document.getElementById('transferToast');
+      const hadLoadError = retryButton && !retryButton.hidden;
+      if (retryButton) {
+        retryButton.hidden = true;
+        retryButton.disabled = true;
+      }
+      if (!token) {
+        window.location.hash = '/auth';
+        return;
+      }
+
+      const apiBaseUrl = window.VICE_BANKS_API_BASE_URL || '/api/v1';
+      const headers = { Authorization: `Bearer ${token}` };
+      try {
+        const [accountResponse, transactionsResponse] = await Promise.all([
+          fetch(`${apiBaseUrl}/accounts/me`, { headers }),
+          fetch(`${apiBaseUrl}/transactions/me`, { headers })
+        ]);
+        if (accountResponse.status === 401 || transactionsResponse.status === 401) {
+          window.location.hash = '/auth';
+          return;
+        }
+        const [account, transactions] = await Promise.all([
+          readApiResponse(accountResponse),
+          readApiResponse(transactionsResponse)
+        ]);
+        document.getElementById('sourceAccount').textContent =
+          `${account.upi_id || account.account_number} · ${new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR'
+          }).format(Number(account.available_balance ?? account.balance))}`;
+        const restricted = account.status !== 'ACTIVE';
+        document.getElementById('transferSubmitBtn').disabled = restricted;
+        if (restricted) {
+          const toast = document.getElementById('transferToast');
+          toast.className = 'p-3.5 rounded-md bg-dark-surface-container-high border border-dark-error/60 flex items-center gap-2.5 text-dark-error font-label text-label-md';
+          document.getElementById('transferToastText').textContent =
+            'Account restricted. New transfers are unavailable. Please contact Vice Banks support.';
+          toast.hidden = false;
+        }
+
+        const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+        const usedToday = transactions
+          .filter((transaction) =>
+            transaction.status === 'COMPLETED' &&
+            transaction.sender_account_number === account.account_number &&
+            new Date(transaction.created_at).getTime() >= dayAgo
+          )
+          .reduce((total, transaction) => total + Number(transaction.amount), 0);
+        const limit = Number(account.daily_transfer_limit);
+        if (!Number.isFinite(limit) || limit <= 0) {
+          throw new Error('The transfer limit is unavailable for this account.');
+        }
+        const limitRatio = limit > 0 ? Math.min(100, (usedToday / limit) * 100) : 0;
+        document.getElementById('dailyLimitUsed').textContent =
+          `Used: ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(usedToday)}`;
+        document.getElementById('dailyLimitAmount').textContent =
+          `Limit: ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(limit)}`;
+        document.getElementById('dailyLimitProgress').style.width = `${limitRatio}%`;
+        const remainingLimit = Math.max(0, limit - usedToday);
+        document.getElementById('transferAmount').max = String(remainingLimit);
+        if (retryButton) retryButton.hidden = true;
+        if (hadLoadError) toast.hidden = true;
+        if (window.latestTransferReference) {
+          const latest = transactions.find((item) => item.reference === window.latestTransferReference);
+          if (latest && latest.status !== window.latestTransferStatus) {
+            window.latestTransferStatus = latest.status;
+            const toast = document.getElementById('transferToast');
+            const failed = ['BLOCKED', 'REJECTED', 'DECLINED'].includes(latest.status);
+            toast.className = `p-3.5 rounded-md bg-dark-surface-container-high border flex items-center gap-2.5 font-label text-label-md ${
+              latest.status === 'COMPLETED'
+                ? 'border-success/60 text-success'
+                : failed
+                  ? 'border-dark-error/60 text-dark-error'
+                  : 'border-sunset-gold/60 text-sunset-gold'
+            }`;
+            document.getElementById('transferToastText').textContent =
+              latest.status === 'COMPLETED'
+                ? `Transfer successful. Reference: ${latest.reference}.`
+                : failed
+                  ? `Transfer ${latest.status.toLowerCase()}. No money was moved. Reference: ${latest.reference}.`
+                  : `Your transfer is temporarily pending verification. Reference: ${latest.reference}.`;
+            toast.hidden = false;
+          }
+        }
+      } catch (error) {
+        document.getElementById('sourceAccount').textContent = 'Account unavailable';
+        document.getElementById('dailyLimitUsed').textContent = 'Used: unavailable';
+        document.getElementById('dailyLimitAmount').textContent = 'Limit: unavailable';
+        document.getElementById('transferSubmitBtn').disabled = true;
+        toast.className = 'p-3.5 rounded-md bg-dark-surface-container-high border border-dark-error/60 flex items-center gap-2.5 text-dark-error font-label text-label-md';
+        document.getElementById('transferToastText').textContent =
+          error instanceof TypeError && error.message === 'Failed to fetch'
+            ? 'Cannot reach Vice Banks. Double-click Open Vice Banks.bat in frontend\\vice_banks to start the app.'
+            : error.message;
+        toast.hidden = false;
+        if (retryButton) {
+          retryButton.hidden = false;
+          retryButton.disabled = false;
+        }
+        if (window.showViceBanksDialogue) {
+          const message = error.message || '';
+          const dialogueId =
+            /recipient account (?:is )?(?:blocked|unavailable)/i.test(message) ? 'VB28'
+            : /insufficient|balance/i.test(message) ? 'VB09'
+            : /recipient|receiver|UPI/i.test(message) ? 'VB10'
+            : /duplicate|idempotency/i.test(message) ? 'VB16'
+            : 'VB15';
+          window.showViceBanksDialogue(dialogueId, message);
+        }
+      }
+    }
+
+    function formatINR(amount) {
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(Number(amount));
+    }
+
+    function showDepositMessage(message, isError) {
+      const element = document.getElementById('depositMessage');
+      element.textContent = message;
+      element.className = isError
+        ? 'text-body-sm text-dark-error'
+        : 'text-body-sm text-success';
+      element.hidden = false;
+    }
+
+    async function loadDepositData() {
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      if (!token) {
+        window.location.hash = '/auth';
+        return;
+      }
+      const apiBaseUrl = window.VICE_BANKS_API_BASE_URL || '/api/v1';
+      const headers = { Authorization: `Bearer ${token}` };
+      const history = document.getElementById('depositHistory');
+      history.replaceChildren();
+      const loading = document.createElement('p');
+      loading.className = 'text-body-sm text-dark-on-surface-variant';
+      loading.textContent = 'Loading deposit history...';
+      history.appendChild(loading);
+      let accountLoaded = false;
+      try {
+        const [accountResponse, historyResponse] = await Promise.all([
+          fetch(`${apiBaseUrl}/accounts/me`, { headers }),
+          fetch(`${apiBaseUrl}/banking/deposits?limit=50`, { headers })
+        ]);
+        if (accountResponse.status === 401 || historyResponse.status === 401) {
+          window.location.hash = '/auth';
+          return;
+        }
+        const account = await readApiResponse(accountResponse);
+        document.getElementById('depositAccount').textContent =
+          `${account.account_number} · ${account.status}`;
+        document.getElementById('depositLedgerBalance').textContent =
+          formatINR(account.balance);
+        document.getElementById('depositAvailableBalance').textContent =
+          formatINR(account.available_balance ?? account.balance);
+        depositAccountActive = account.status === 'ACTIVE';
+        document.getElementById('depositSubmit').disabled = !depositAccountActive;
+        accountLoaded = true;
+        const deposits = await readApiResponse(historyResponse);
+        history.replaceChildren();
+        if (!deposits.length) {
+          const empty = document.createElement('p');
+          empty.className = 'text-body-sm text-dark-on-surface-variant';
+          empty.textContent = 'No virtual funds have been added.';
+          history.appendChild(empty);
+          return;
+        }
+        deposits.forEach((deposit) => {
+          const row = document.createElement('article');
+          row.className = 'flex flex-wrap justify-between gap-2 border-b border-dark-outline-variant/50 pb-2';
+          const reference = document.createElement('p');
+          reference.className = 'font-mono text-label-sm text-dark-on-surface';
+          reference.textContent = deposit.reference;
+          const amount = document.createElement('p');
+          amount.className = 'font-mono text-label-md text-success';
+          amount.textContent = formatINR(deposit.amount);
+          const date = document.createElement('p');
+          date.className = 'w-full text-label-sm text-dark-on-surface-variant';
+          date.textContent = new Date(deposit.created_at).toLocaleString();
+          row.append(reference, amount, date);
+          history.appendChild(row);
+        });
+      } catch (error) {
+        history.replaceChildren();
+        const failed = document.createElement('p');
+        failed.className = 'text-body-sm text-dark-error';
+        failed.setAttribute('role', 'alert');
+        failed.textContent = error.message || 'Deposit history is unavailable.';
+        history.appendChild(failed);
+        const retry = document.createElement('button');
+        retry.id = 'depositRetry';
+        retry.type = 'button';
+        retry.className = 'self-start rounded border border-neon-cyan/50 px-4 py-2 text-neon-cyan';
+        retry.textContent = 'Retry';
+        retry.addEventListener('click', loadDepositData);
+        history.appendChild(retry);
+        if (!accountLoaded) {
+          document.getElementById('depositAccount').textContent = 'Account unavailable';
+          document.getElementById('depositLedgerBalance').textContent = 'Unavailable';
+          document.getElementById('depositAvailableBalance').textContent = 'Unavailable';
+          depositAccountActive = false;
+          document.getElementById('depositSubmit').disabled = true;
+        }
+      }
+    }
+
+    async function submitDeposit(event) {
+      event.preventDefault();
+      const submit = document.getElementById('depositSubmit');
+      const amount = document.getElementById('depositAmount').value;
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      if (!token) {
+        window.location.hash = '/auth';
+        return;
+      }
+      submit.disabled = true;
+      try {
+        const result = await readApiResponse(await fetch(
+          `${window.VICE_BANKS_API_BASE_URL || '/api/v1'}/banking/deposits`,
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ amount, idempotency_key: depositRequestKey })
+          }
+        ));
+        showDepositMessage(
+          `Virtual funds added. Reference: ${result.reference}. External payment services are not connected.`,
+          false
+        );
+        document.getElementById('depositAmount').value = '';
+        depositRequestKey = crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        await loadDepositData();
+      } catch (error) {
+        showDepositMessage(error.message || 'The funding request could not be recorded.', true);
+      } finally {
+        submit.disabled = !depositAccountActive;
+      }
+    }
+
+    async function submitTransfer(e) {
+      e.preventDefault();
+      const toast = document.getElementById('transferToast');
+      const submit = document.getElementById('transferSubmitBtn');
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      toast.hidden = true;
+      if (!token) {
+        window.location.hash = '/auth';
+        return;
+      }
+      if (currentMode !== 'send') {
+        toast.className = 'p-3.5 rounded-md bg-dark-surface-container-high border border-dark-error/60 flex items-center gap-2.5 text-dark-error font-label text-label-md';
+        document.getElementById('transferToastText').textContent =
+          'Payment requests are not supported by the backend yet.';
+        toast.hidden = false;
+        return;
+      }
+
+      const apiBaseUrl = window.VICE_BANKS_API_BASE_URL || '/api/v1';
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+      const recipientUpiId = document.getElementById('recipientUpiId').value.trim();
+      const amount = Number(document.getElementById('transferAmount').value);
+      submit.disabled = true;
+      try {
+        const recipient = await readApiResponse(await fetch(
+          `${apiBaseUrl}/accounts/recipients/${encodeURIComponent(recipientUpiId)}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        ));
+        if (!viceBanksTransferConfirmed) {
+          if (window.confirmViceBanksDialogue) {
+            window.confirmViceBanksDialogue(
+              'VB08',
+              () => {
+                viceBanksTransferConfirmed = true;
+                submitTransfer({ preventDefault() {} });
+              },
+              `₹${amount.toFixed(2)} to ${recipient.display_name || recipient.owner_username}`
+            );
+            submit.disabled = false;
+            return;
+          }
+        }
+        const requestFingerprint = `${recipientUpiId.toLowerCase()}|${amount.toFixed(2)}`;
+        if (!transferRequest || transferRequest.fingerprint !== requestFingerprint) {
+          transferRequest = {
+            fingerprint: requestFingerprint,
+            key: crypto.randomUUID
+              ? crypto.randomUUID()
+              : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+          };
+        }
+        const transaction = await readApiResponse(await fetch(`${apiBaseUrl}/transactions`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            receiver_upi_id: recipientUpiId,
+            amount: amount.toFixed(2),
+            idempotency_key: transferRequest.key
+          })
+        }));
+        transferRequest = null;
+        window.latestTransferReference = transaction.reference;
+        window.latestTransferStatus = transaction.status;
+        const failed = ['BLOCKED', 'REJECTED', 'DECLINED'].includes(transaction.status);
+        const statusText = transaction.status === 'COMPLETED'
+          ? `Transfer successful. ₹${amount.toFixed(2)} sent to ${recipient.display_name || recipient.owner_username}.`
+          : failed
+            ? `Transfer ${transaction.status.toLowerCase()}. No money was moved.`
+            : 'Your transfer is temporarily pending verification. The amount is held temporarily.';
+        document.getElementById('summaryRecipient').textContent =
+          `${recipient.display_name || recipient.owner_username} · ${recipient.upi_id || recipientUpiId}`;
+        toast.className = `p-3.5 rounded-md bg-dark-surface-container-high border flex items-center gap-2.5 font-label text-label-md ${
+          transaction.status === 'COMPLETED'
+            ? 'border-success/60 text-success'
+            : failed
+              ? 'border-dark-error/60 text-dark-error'
+              : 'border-sunset-gold/60 text-sunset-gold'
+        }`;
+        document.getElementById('transferToastText').textContent =
+          `${statusText} Reference: ${transaction.reference}.`;
+        toast.hidden = false;
+        if (window.showViceBanksDialogue) {
+          const dialogueId =
+            transaction.status === 'COMPLETED' ? 'VB12'
+            : failed ? 'VB14'
+            : 'VB13';
+          window.showViceBanksDialogue(dialogueId, `Reference: ${transaction.reference}`);
+        }
+        viceBanksTransferConfirmed = false;
+        await loadTransferAccount();
+      } catch (error) {
+        toast.className = 'p-3.5 rounded-md bg-dark-surface-container-high border border-dark-error/60 flex items-center gap-2.5 text-dark-error font-label text-label-md';
+        document.getElementById('transferToastText').textContent =
+          error instanceof TypeError && error.message === 'Failed to fetch'
+            ? 'Cannot reach Vice Banks. Double-click Open Vice Banks.bat in frontend\\vice_banks to start the app.'
+            : error.message;
+        toast.hidden = false;
+        if (window.showViceBanksDialogue) {
+          const message = error.message || '';
+          const dialogueId =
+            /recipient account (?:is )?(?:blocked|unavailable)/i.test(message) ? 'VB28'
+            : /insufficient|balance/i.test(message) ? 'VB09'
+            : /recipient|receiver|UPI/i.test(message) ? 'VB10'
+            : /duplicate|idempotency/i.test(message) ? 'VB16'
+            : 'VB15';
+          window.showViceBanksDialogue(dialogueId, message);
+        }
+        viceBanksTransferConfirmed = false;
+      } finally {
+        submit.disabled = false;
+      }
+    }
+
+    document.getElementById('recipientUpiId').addEventListener('input', updateSummary);
+    document.getElementById('transferRetry')?.addEventListener('click', loadTransferAccount);
+    updateSummary();
+    loadTransferAccount();
+    if (window.location.hash.split('?')[0] === '#/deposit') {
+      document.getElementById('transferContent').hidden = true;
+      document.getElementById('depositPanel').hidden = false;
+      document.querySelector('main h1').textContent = 'Deposit Funds';
+      document.querySelector('main header p:last-child').textContent =
+        'Add virtual funds to your account and review persisted funding history.';
+      loadDepositData();
+    }
+    window.addEventListener('vice-banks:deposit-completed', () => {
+      if (window.location.hash.split('?')[0] === '#/deposit') loadDepositData();
+    });
+    if (window.vbTransferPollTimer) window.clearInterval(window.vbTransferPollTimer);
+    window.vbTransferPollTimer = window.setInterval(() => {
+      if (window.location.hash === '#/transfer') loadTransferAccount();
+    }, 10000);
+
+    (function initLiveCanvas() {
+      const canvas = document.getElementById('synthBgCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, offset = 0, tick = 0;
+      const snowColors = ['rgba(0, 229, 255, 0.7)', 'rgba(255, 46, 147, 0.68)', 'rgba(255, 183, 3, 0.62)', 'rgba(231, 222, 255, 0.65)'];
+      const particles = Array.from({ length: 85 }, (_, i) => ({
+        x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.1,
+        speed: 0.00025 + Math.random() * 0.00045, drift: (Math.random() - 0.5) * 0.00018,
+        phase: Math.random() * Math.PI * 2, hue: snowColors[i % snowColors.length]
+      }));
+      function resize() { w = canvas.width = canvas.offsetWidth || window.innerWidth; h = canvas.height = canvas.offsetHeight || window.innerHeight; }
+      window.addEventListener('resize', resize); resize();
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const horizon = h * 0.56;
+        ctx.save(); ctx.strokeStyle = 'rgba(0, 229, 255, 0.24)'; ctx.lineWidth = 1;
+        for (let i = -16; i <= 16; i++) {
+          ctx.beginPath(); ctx.moveTo(w * 0.5 + i * (w * 0.025), horizon); ctx.lineTo(w * 0.5 + i * (w * 0.12), h); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(255, 46, 147, 0.28)';
+        for (let r = 0; r < 10; r++) {
+          const t = ((r / 10) + offset) % 1;
+          const y = horizon + Math.pow(t, 1.85) * (h - horizon);
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        ctx.restore();
+        tick += 0.015;
+        for (const p of particles) {
+          if (!prefersReduced) {
+            p.y += p.speed; p.x += p.drift + Math.sin(tick + p.phase) * 0.00012;
+            if (p.y > 1) { p.y = 0; p.x = Math.random(); }
+            if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0;
+          }
+          ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fillStyle = p.hue; ctx.fill();
+        }
+        if (!prefersReduced) { offset = (offset + 0.0012) % 1; requestAnimationFrame(draw); }
+      }
+      draw();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,2680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eagle Vision AI</title>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'obsidian-black': '#08090B', 'deep-charcoal': '#101113',
+            'aged-parchment': '#D6C7A5', 'antique-bronze': '#A88B5A',
+            'muted-teal': '#527D7A', 'ivory': '#E8E0CF',
+            'alert-red': '#B94B45', 'success-green': '#6E987B',
+            surface: '#08090B', 'on-surface': '#E8E0CF',
+            'on-surface-variant': '#B8AD96', 'surface-container-low': '#101113',
+            'surface-container': '#16181C', 'surface-container-high': '#1E2127',
+            'surface-container-highest': '#262A31', primary: '#A88B5A',
+            'on-primary': '#08090B', 'primary-container': '#2D2518',
+            'on-primary-container': '#E8E0CF', secondary: '#527D7A',
+            'on-secondary': '#020203', 'secondary-container': '#162625',
+            'on-secondary-container': '#BEEBE7', outline: '#3A352C',
+            'outline-variant': '#25231F', error: '#B94B45',
+            'on-error': '#F1F2F2', 'error-container': '#2E1514',
+            'on-error-container': '#F2B8B5', success: '#6E987B',
+            'on-success': '#08090B', 'success-container': '#16241B',
+            'on-success-container': '#B9DEC4', warning: '#C6A773',
+            'on-warning': '#08090B', 'warning-container': '#2B2416',
+            'on-warning-container': '#F0DEC0'
+          },
+          borderRadius: { none: '0px', sm: '2px', DEFAULT: '4px', md: '6px', lg: '8px', full: '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', section: '48px', 'page-margin': '24px' },
+          fontFamily: {
+            display: ['"Cinzel"', '"Playfair"', 'serif'],
+            headline: ['"Cinzel"', '"Playfair"', 'serif'],
+            title: ['"Poppins"', 'sans-serif'],
+            body: ['"Poppins"', 'sans-serif'],
+            label: ['"Poppins"', 'sans-serif'],
+            mono: ['"Source Code Pro"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #08090B;
+      scrollbar-width: thin;
+      scrollbar-color: #8E744C #101113;
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #8E744C #101113;
+    }
+    *::-webkit-scrollbar { width: 9px; height: 9px; }
+    *::-webkit-scrollbar-track {
+      background: #101113;
+      border: 1px solid #25231F;
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb {
+      min-height: 32px;
+      background: linear-gradient(180deg, #A88B5A 0%, #527D7A 100%);
+      border: 2px solid #101113;
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #D6C7A5 0%, #6D9B96 100%);
+    }
+    *::-webkit-scrollbar-corner { background: #101113; }
+    body { overflow-x: hidden; }
+    #eagle-vision-app { width: 100%; min-height: 100vh; }
+    .eagle-live-status {
+      box-sizing: border-box;
+      width: max-content;
+      max-width: min(440px, calc(100vw - 32px));
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: "Poppins", sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .account-directory-toolbar,
+    .account-profile-banner,
+    .account-overview-card,
+    .account-history-panel,
+    .account-transaction-panel {
+      box-sizing: border-box;
+      min-width: 0;
+      border: 1px solid rgba(214, 199, 165, 0.16);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(30, 33, 39, 0.92), rgba(16, 17, 19, 0.94));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+    .account-directory-toolbar { padding: 18px; }
+    .account-directory-heading { margin-bottom: 14px; }
+    .account-directory-controls {
+      display: grid;
+      grid-template-columns: minmax(200px, 1.4fr) minmax(140px, 0.8fr)
+        minmax(130px, 0.7fr) minmax(220px, 1.4fr) auto;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .account-directory-controls > input,
+    .account-directory-controls > select {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid #3A352C;
+      border-radius: 8px;
+      background: #101113;
+      color: #E8E0CF;
+      font: 500 13px/1.35 "Poppins", sans-serif;
+    }
+    .account-directory-controls > select { text-overflow: ellipsis; }
+    .account-directory-controls > input::placeholder { color: #B8AD96; opacity: 0.85; }
+    .account-directory-controls > input:focus,
+    .account-directory-controls > select:focus {
+      border-color: #A88B5A;
+      outline: 2px solid rgba(214, 199, 165, 0.2);
+      outline-offset: 1px;
+    }
+    .account-directory-pager { display: flex; justify-content: flex-end; gap: 8px; }
+    .account-directory-pager button {
+      min-width: 84px;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid #3A352C;
+      border-radius: 8px;
+      background: #16181C;
+      color: #E8E0CF;
+      font: 500 12px/1.35 "Poppins", sans-serif;
+    }
+    .account-profile-banner { display: flex; flex-direction: column; gap: 18px; padding: 20px; }
+    .account-profile-identity {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+      min-width: 0;
+    }
+    .account-profile-copy { min-width: 0; }
+    .account-profile-name { margin: 0 0 12px; overflow-wrap: anywhere; }
+    .account-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 16px;
+      min-width: 0;
+    }
+    .account-detail-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .account-detail-label {
+      color: #B8AD96;
+      font: 500 10px/1.4 "Poppins", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .account-detail-value {
+      min-width: 0;
+      color: #E8E0CF;
+      font: 500 12px/1.5 "Source Code Pro", monospace;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .account-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+    .account-status-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 12px;
+      border: 1px solid #3A352C;
+      border-radius: 999px;
+      background: #16181C;
+      color: #E8E0CF;
+      font: 600 11px/1.2 "Poppins", sans-serif;
+      letter-spacing: 0.06em;
+    }
+    .account-status-pill[data-status="active"] { border-color: rgba(82, 125, 122, 0.65); background: #162625; color: #BEEBE7; }
+    .account-status-pill[data-status="blocked"],
+    .account-status-pill[data-status="frozen"] { border-color: rgba(185, 75, 69, 0.65); background: #2E1514; color: #F2B8B5; }
+    .account-status-pill[data-status="under_review"],
+    .account-status-pill[data-status="pending_approval"] { border-color: rgba(198, 167, 115, 0.65); background: #2B2416; color: #F0DEC0; }
+    .account-action-panel { display: flex; flex: 1 1 480px; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .account-action-button,
+    .account-profile-network {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border: 1px solid #8E744C;
+      border-radius: 8px;
+      background: #2D2518;
+      color: #F0DEC0;
+      font: 600 12px/1.35 "Poppins", sans-serif;
+      text-align: center;
+      text-decoration: none;
+    }
+    .account-action-button.account-action-approve,
+    .account-action-button.account-action-unblock,
+    .account-action-button.account-action-unfreeze {
+      border-color: rgba(82, 125, 122, 0.8);
+      background: #162625;
+      color: #BEEBE7;
+    }
+    .account-action-button.account-action-block {
+      border-color: rgba(185, 75, 69, 0.8);
+      background: #2E1514;
+      color: #F2B8B5;
+    }
+    .account-action-button.account-action-freeze {
+      border-color: rgba(198, 167, 115, 0.8);
+      background: #2B2416;
+      color: #F0DEC0;
+    }
+    .account-overview-card { padding: 20px; }
+    .account-history-panel,
+    .account-transaction-panel { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+    .account-record-list { display: grid; gap: 10px; min-width: 0; }
+    .account-record-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid rgba(214, 199, 165, 0.12);
+      border-radius: 10px;
+      background: rgba(8, 9, 11, 0.45);
+    }
+    .account-record-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .account-record-title { min-width: 0; margin: 0; color: #D6C7A5; font: 600 13px/1.5 "Poppins", sans-serif; overflow-wrap: anywhere; }
+    .account-record-details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px; min-width: 0; }
+    .account-empty-state {
+      margin: 0;
+      padding: 16px;
+      border: 1px dashed rgba(214, 199, 165, 0.24);
+      border-radius: 10px;
+      color: #B8AD96;
+      font: 400 13px/1.6 "Poppins", sans-serif;
+    }
+    @media (max-width: 1100px) {
+      .account-directory-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .account-directory-search { grid-column: span 2; }
+      .account-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .account-record-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .account-directory-toolbar,
+      .account-profile-banner,
+      .account-overview-card,
+      .account-history-panel,
+      .account-transaction-panel { padding: 14px; }
+      .account-directory-controls,
+      .account-meta,
+      .account-record-details { grid-template-columns: minmax(0, 1fr); }
+      .account-directory-search { grid-column: auto; }
+      .account-directory-pager button { flex: 1; }
+      .account-action-panel { flex-basis: 100%; }
+      .account-action-button,
+      .account-profile-network { flex: 1 1 100%; }
+    }
+    #eagle-vision-app button,
+    #eagle-vision-app a[data-component-type="button"] {
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease,
+        box-shadow 160ms ease, filter 160ms ease, transform 160ms ease;
+    }
+    #eagle-vision-app button:not(:disabled):hover,
+    #eagle-vision-app a[data-component-type="button"]:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+    }
+    #eagle-vision-app button:not(:disabled):active,
+    #eagle-vision-app a[data-component-type="button"]:active {
+      transform: translateY(1px);
+    }
+    #eagle-vision-app button:focus-visible,
+    #eagle-vision-app a:focus-visible,
+    #eagle-vision-app input:focus-visible,
+    #eagle-vision-app select:focus-visible,
+    #eagle-vision-app textarea:focus-visible {
+      outline: 2px solid #D6C7A5;
+      outline-offset: 2px;
+    }
+    #eagle-vision-app button:disabled {
+      cursor: not-allowed;
+      filter: saturate(0.55);
+      opacity: 0.62;
+    }
+    #eagle-vision-app {
+      min-width: 0;
+      overflow-x: hidden;
+    }
+    #eagle-vision-app main,
+    #eagle-vision-app section,
+    #eagle-vision-app article,
+    #eagle-vision-app aside,
+    #eagle-vision-app .overflow-x-auto {
+      min-width: 0;
+      max-width: 100%;
+    }
+    #eagle-vision-app main {
+      gap: 16px;
+      padding: clamp(12px, 1.5vw, 20px);
+    }
+    #eagle-vision-app form button[type="submit"] {
+      width: auto;
+      max-width: 280px;
+      min-height: 44px;
+      align-self: flex-start;
+    }
+    #eagle-vision-app .filter-bar {
+      gap: 8px;
+    }
+    #eagle-vision-app .filter-bar select {
+      max-width: 100%;
+      min-width: 0;
+    }
+    #eagle-vision-app button,
+    #eagle-vision-app a[data-component-type="button"] {
+      min-height: 44px;
+    }
+    #eagle-vision-app #app-sidebar {
+      z-index: 40;
+    }
+    @media (max-width: 640px) {
+      #eagle-vision-app form button[type="submit"] {
+        width: 100%;
+        max-width: none;
+        align-self: stretch;
+      }
+      #eagle-vision-app main {
+        padding: 12px;
+      }
+    }
+    #eagle-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(8, 9, 11, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+    #eagle-popup-overlay.open { display: flex; }
+    #eagle-popup-overlay .popup-frame {
+      width: min(960px, calc(100vw - 48px));
+      max-height: calc(100svh - 48px);
+      overflow: hidden;
+    }
+    @media (min-width: 1024px) {
+      #eagle-vision-app #app-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+      }
+      #eagle-vision-app #app-sidebar > div:first-child {
+        min-height: 0;
+        flex: 1 1 auto;
+      }
+      #eagle-vision-app #app-sidebar nav {
+        min-height: 0;
+        flex: 1 1 auto;
+      }
+      #eagle-vision-app #app-sidebar + div {
+        width: calc(100% - 15rem);
+        margin-left: 15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="eagle-vision-app">
+    <div id="eagle-loader">Loading Eagle Vision AI...</div>
+  </main>
+
+  <div id="eagle-popup-overlay" role="presentation">
+    <div class="popup-frame">
+      <section id="eagle-alert-modal" role="dialog" aria-modal="true" aria-labelledby="eagle-dialogue-speaker"
+        style="display:flex; align-items:center; justify-content:center; gap:0; width:100%; max-height:calc(100svh - 48px);">
+        <div style="position:relative; flex:0 0 auto; display:flex; align-items:flex-end; justify-content:center; margin-right:-32px; z-index:2;">
+          <img id="eagle-dialogue-character" src="./13._pop_up_alert_dialogue/images/image_1.png" alt="Sentinel Advisor"
+            fetchpriority="low" decoding="async"
+            style="width:min(390px,32vw); max-height:calc(100svh - 48px); height:auto; object-fit:contain; object-position:bottom; pointer-events:none;">
+        </div>
+        <div style="position:relative; z-index:3; width:min(560px,52vw); max-height:calc(100svh - 48px); overflow-y:auto; background:rgba(22,24,28,.94); border:1px solid rgba(214,199,165,.28); border-radius:8px; padding:32px; box-shadow:0 24px 64px rgba(0,0,0,.65); backdrop-filter:blur(22px);">
+          <button id="eagle-popup-close" type="button" aria-label="Close alert"
+            style="position:absolute; top:16px; right:16px; color:#B8AD96; background:transparent; border:0; cursor:pointer; font-size:24px;">&times;</button>
+          <p style="color:#A88B5A; font-family:'Source Code Pro',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase;">Eagle Vision Intelligence Advisory</p>
+          <h1 id="eagle-dialogue-speaker" style="margin:8px 0 16px; color:#D6C7A5; font-family:'Cinzel','Playfair',serif; font-size:24px;">Sentinel Alert</h1>
+          <div style="border:1px solid rgba(214,199,165,.16); border-radius:6px; padding:20px; background:rgba(16,17,19,.72);">
+            <p id="eagle-dialogue-status" style="margin:0 0 8px; color:#A88B5A; font-family:'Poppins',sans-serif; font-size:12px;"></p>
+            <p id="eagle-dialogue-body" style="margin:0; color:#E8E0CF; font-family:'Cinzel','Playfair',serif; font-size:18px; line-height:1.6;"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const eagleRoutes = {
+      landing: '01._cinematic_landing_loading',
+      login: '02._investigator_login',
+      dashboard: '03._executive_dashboard',
+      transactions: '04._live_transaction_monitoring',
+      ai: '05._ai_fraud_detection_center',
+      graph: '06._network_graph_analysis',
+      accounts: '07._account_intelligence',
+      investigations: '08._investigation_center',
+      rag: '09._ai_investigation_assistant',
+      reports: '10._reports_analytics',
+      health: '11._model_performance_ai_health',
+      notifications: '12._notifications_administration'
+    };
+
+    const eagleDialogues = Object.freeze({
+      EV01: "Ah, back in the thick of it. Welcome aboard.",
+      EV02: "Wrong credentials? Seems someone has misplaced their keys.",
+      EV03: "Not your territory. You'll need the proper clearance.",
+      EV04: "Time's up. Even the finest captains must return to port.",
+      EV05: "Leaving already? Very well. Keep your wits about you.",
+      EV07: "A new transaction has entered the waters. Let's take a look.",
+      EV08: "Well, well. We've got trouble brewing.",
+      EV09: "Not this time. That little scheme ends here.",
+      EV10: "Something doesn't sit right. Let's investigate.",
+      EV11: "Let's see what this transaction is hiding.",
+      EV12: "Nothing in the records. Seems this trail has gone cold.",
+      EV13: "A new mystery. Just the sort of trouble I enjoy.",
+      EV14: "The case is yours now. Make every clue count.",
+      EV15: "Consider it done. The investigation has a new captain.",
+      EV16: "Another clue secured. Keep the evidence close.",
+      EV17: "Case closed. Another mystery laid to rest.",
+      EV18: "This one's growing teeth. Time to bring in a higher authority.",
+      EV22: "Clear waters ahead. The transaction has been approved.",
+      EV23: "Denied. Some ships simply aren't welcome in these waters.",
+      EV24: "A slight complication. The decision didn't go through.",
+      EV25: "Every decision needs a reason. Put the evidence on the table.",
+      EV26: "The analysis is complete. Let's see what the machines have uncovered.",
+      EV27: "Our clever machinery has gone quiet. How inconvenient.",
+      EV28: "The records have spoken. Here's what the evidence tells us.",
+      EV29: "Nothing useful in the archives. We won't invent a story.",
+      EV30: "There you are. Evidence, neatly gathered.",
+      EV31: "The report didn't make it aboard. Let's try that again.",
+      EV32: "Connections uncovered. It seems these accounts know one another rather well.",
+      EV33: "The operation's status has changed. Keep your eyes on the horizon.",
+      EV34: "We've lost our connection. Looks like we're sailing blind... Ah, there it is. Back on course."
+    });
+
+    function routeName() {
+      const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+      return eagleRoutes[hash] ? hash : 'landing';
+    }
+
+    function eagleHeaders() {
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      return token ? { Authorization: `Bearer ${token}` } : {};
+    }
+
+    async function eagleApi(path, options = {}) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 30000);
+      try {
+        const response = await fetch('/api/v1' + path, {
+          ...options,
+          signal: controller.signal,
+          headers: { ...eagleHeaders(), ...(options.headers || {}) }
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.detail || data.error?.message || 'Eagle Vision API request failed.');
+        return data;
+      } catch (error) {
+        if (error.name === 'AbortError') {
+          throw new Error('Eagle Vision request timed out. Retry when the service is responsive.');
+        }
+        throw error;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    let eagleEventController = null;
+    const storedEagleEventSequence = Number(sessionStorage.getItem('eagle-vision.event-sequence') || 0);
+    let eagleEventSequence = Number.isSafeInteger(storedEagleEventSequence) && storedEagleEventSequence >= 0
+      ? storedEagleEventSequence
+      : 0;
+    sessionStorage.setItem('eagle-vision.event-sequence', String(eagleEventSequence));
+    const eagleDeliveredEvents = new Set(
+      JSON.parse(sessionStorage.getItem('eagle-vision.delivered-event-ids') || '[]')
+    );
+
+    function updateEagleConnectionStatus(status, detail) {
+      let indicator = document.getElementById('eagle-live-status');
+      if (!indicator) {
+        indicator = document.createElement('div');
+        indicator.id = 'eagle-live-status';
+        indicator.setAttribute('role', 'status');
+        indicator.setAttribute('aria-live', 'polite');
+        indicator.setAttribute('aria-atomic', 'true');
+        document.body.appendChild(indicator);
+      }
+      indicator.textContent = `${status}${detail ? ` · ${detail}` : ''}`;
+      indicator.className = `eagle-live-status fixed bottom-4 right-4 z-[80] border text-label-sm ${
+        status === 'LIVE' || status === 'CONNECTED'
+          ? 'border-success/50 bg-success-container text-on-success-container'
+          : status === 'RECONNECTING'
+            ? 'border-warning/50 bg-warning-container text-on-warning-container'
+            : 'border-error/50 bg-error-container text-on-error-container'
+      }`;
+      const streamLabel = document.getElementById('streamStatusLabel');
+      const streamDot = document.getElementById('streamStatusDot');
+      if (streamLabel) {
+       streamLabel.textContent = status;
+       streamLabel.className = `font-label text-label-sm ${
+         status === 'CONNECTED' || status === 'LIVE' ? 'text-success' :
+           status === 'RECONNECTING' ? 'text-warning' : 'text-error'
+       }`;
+      }
+      if (streamDot) {
+       streamDot.className = `w-2 h-2 rounded-full ${
+         status === 'CONNECTED' || status === 'LIVE' ? 'bg-success' :
+           status === 'RECONNECTING' ? 'bg-warning' : 'bg-error'
+       }`;
+      }
+    }
+
+    function handleEagleLiveEvent(event) {
+      let data = {};
+      try {
+        data = JSON.parse(event.data);
+      } catch (_error) {
+        return;
+      }
+      const sequenceId = Number(data.sequence_id);
+      if (Number.isSafeInteger(sequenceId) && sequenceId >= 0) {
+        eagleEventSequence = Math.max(eagleEventSequence, sequenceId);
+        sessionStorage.setItem('eagle-vision.event-sequence', String(eagleEventSequence));
+      }
+      updateEagleConnectionStatus('LIVE', 'Persisted event received');
+      if (data.event_id && eagleDeliveredEvents.has(data.event_id)) return;
+      if (data.event_id) {
+        eagleDeliveredEvents.add(data.event_id);
+        sessionStorage.setItem(
+          'eagle-vision.delivered-event-ids',
+          JSON.stringify(Array.from(eagleDeliveredEvents).slice(-300))
+        );
+      }
+      const route = routeName();
+      if (route === 'transactions') loadTransactions();
+      if (route === 'investigations') loadInvestigations();
+      if (route === 'accounts') loadAccounts();
+      if (route === 'dashboard') loadDashboard();
+      if (route === 'ai') loadAi();
+      if (route === 'graph') loadGraph();
+      if (route === 'notifications') loadNotifications();
+    }
+
+    async function reconcileEagleEvents(signal) {
+      try {
+        const response = await fetch(
+          `/api/v1/events/recent?since_id=${eagleEventSequence}&limit=500`,
+          { headers: eagleHeaders(), signal }
+        );
+        if (!response.ok) throw new Error(`Live event reconciliation failed (${response.status}).`);
+        const events = await response.json();
+        events.forEach((event) => handleEagleLiveEvent({
+          data: JSON.stringify(event)
+        }));
+        if (events.length === 0) {
+          updateEagleConnectionStatus('CONNECTED', 'Database reconciled; awaiting events');
+        }
+      } catch (error) {
+        if (signal.aborted) return;
+        updateEagleConnectionStatus('OFFLINE', error.message);
+      }
+    }
+
+    function stopEagleLiveEvents() {
+      if (eagleEventController) {
+        eagleEventController.abort();
+        eagleEventController = null;
+      }
+    }
+
+    async function startEagleLiveEvents() {
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      if (!token) return;
+      if (eagleEventController) eagleEventController.abort();
+      const controller = new AbortController();
+      eagleEventController = controller;
+      reconcileEagleEvents(controller.signal);
+      let retryDelay = 1000;
+      while (!controller.signal.aborted) {
+        try {
+          const response = await fetch(
+            `/api/v1/events/stream?since_id=${eagleEventSequence}`,
+            { headers: eagleHeaders(), signal: controller.signal }
+          );
+          if (response.status === 401) {
+            sessionStorage.removeItem('eagle-vision.access-token');
+            window.location.hash = '/login';
+            return;
+          }
+          if (!response.ok || !response.body) {
+            throw new Error(`Event stream unavailable (${response.status}).`);
+          }
+          updateEagleConnectionStatus('CONNECTED', 'Awaiting persisted events');
+          retryDelay = 1000;
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+          while (!controller.signal.aborted) {
+            const chunk = await reader.read();
+            if (chunk.done) throw new Error('Event stream ended.');
+            buffer += decoder.decode(chunk.value, { stream: true });
+            let boundary = buffer.indexOf('\n\n');
+            while (boundary >= 0) {
+              const frame = buffer.slice(0, boundary);
+              buffer = buffer.slice(boundary + 2);
+              const dataLines = frame.split(/\r?\n/)
+                .filter((line) => line.startsWith('data:'))
+                .map((line) => line.slice(5).trim());
+              if (dataLines.length) {
+                handleEagleLiveEvent({ data: dataLines.join('\n') });
+              }
+              boundary = buffer.indexOf('\n\n');
+            }
+          }
+        } catch (error) {
+          if (controller.signal.aborted) return;
+          updateEagleConnectionStatus('RECONNECTING', `Retrying in ${retryDelay / 1000}s`);
+          await reconcileEagleEvents(controller.signal);
+          await new Promise((resolve) => setTimeout(resolve, retryDelay));
+          retryDelay = Math.min(retryDelay * 2, 30000);
+        }
+      }
+    }
+
+    function showEagleDialogue(id, statusText) {
+      if (window._eagleDialogueId === id) return;
+      window._eagleDialogueId = id;
+      document.getElementById('eagle-dialogue-body').textContent = eagleDialogues[id] || '';
+      document.getElementById('eagle-dialogue-status').textContent = statusText || '';
+      document.getElementById('eagle-popup-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEagleDialogue() {
+      document.getElementById('eagle-popup-overlay').classList.remove('open');
+      window._eagleDialogueId = null;
+      document.body.style.overflow = '';
+    }
+    document.getElementById('eagle-popup-close').addEventListener('click', closeEagleDialogue);
+    document.getElementById('eagle-popup-overlay').addEventListener('click', (event) => {
+      if (event.target === event.currentTarget) closeEagleDialogue();
+    });
+
+    function rewriteLinks(container, route) {
+      container.querySelectorAll('[src]').forEach((element) => {
+        const value = element.getAttribute('src');
+        if (value && value.startsWith('images/')) {
+          element.setAttribute('src', './' + eagleRoutes[route] + '/' + value);
+        }
+      });
+      container.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        if (/investigator-login/i.test(href)) link.setAttribute('href', '#/login');
+        else if (/cinematic-landing/i.test(href)) link.setAttribute('href', '#/landing');
+        else if (/executive-dashboard/i.test(href)) link.setAttribute('href', '#/dashboard');
+        else if (/live-transactions/i.test(href)) {
+          const sourceParams = new URL(href, window.location.href).searchParams;
+          const routeParams = new URLSearchParams();
+          ['status', 'source', 'q'].forEach((key) => {
+            const value = sourceParams.get(key);
+            if (value) routeParams.set(key, value);
+          });
+          link.setAttribute(
+            'href',
+            `#/transactions${routeParams.toString() ? `?${routeParams.toString()}` : ''}`
+          );
+        }
+        else if (/ai-fraud-detection/i.test(href)) link.setAttribute('href', '#/ai');
+        else if (/network-graph/i.test(href)) {
+          const source = new URL(href, window.location.href).searchParams.get('source');
+          link.setAttribute('href', `#/graph${source ? `?source=${encodeURIComponent(source)}` : ''}`);
+        }
+        else if (/account-intelligence/i.test(href)) link.setAttribute('href', '#/accounts');
+        else if (/investigation-center/i.test(href)) link.setAttribute('href', '#/investigations');
+        else if (/ai-assistant/i.test(href)) link.setAttribute('href', '#/rag');
+        else if (/reports-analytics/i.test(href)) link.setAttribute('href', '#/reports');
+        else if (/model-health/i.test(href)) link.setAttribute('href', '#/health');
+        else if (/system-admin/i.test(href)) link.setAttribute('href', '#/notifications');
+      });
+    }
+
+    function executeScripts(container) {
+      container.querySelectorAll('script').forEach((oldScript) => {
+        const script = document.createElement('script');
+        Array.from(oldScript.attributes).forEach((attribute) => script.setAttribute(attribute.name, attribute.value));
+        script.textContent = oldScript.textContent;
+        oldScript.replaceWith(script);
+      });
+    }
+
+    function installLogin() {
+      const form = document.getElementById('login-form');
+      const email = document.getElementById('login-email');
+      const password = document.getElementById('login-password');
+      const submitButton = document.getElementById('btn-signin');
+      const message = document.getElementById('login-message');
+      if (email) email.value = '';
+      if (password) password.value = '';
+      if (!form || !email || !password || !submitButton || !message) return;
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        submitButton.disabled = true;
+        message.textContent = 'Signing in…';
+        message.className = 'text-body-sm text-on-surface-variant';
+        try {
+          const data = await eagleApi('/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: email.value.trim(), password: password.value })
+          });
+          const profile = await eagleApi('/auth/me', {
+            headers: eagleHeadersWithToken(data.access_token)
+          });
+          if (!profileResponseRole(profile)) throw new Error('This account does not have investigator clearance.');
+          sessionStorage.setItem('eagle-vision.access-token', data.access_token);
+          message.textContent = 'Access verified. Opening the investigator workspace…';
+          showEagleDialogue('EV01', 'Login successful.');
+          startEagleLiveEvents();
+          setTimeout(() => { window.location.hash = '/dashboard'; }, 650);
+        } catch (error) {
+          message.textContent = error.message;
+          message.className = 'text-body-sm text-on-error-container';
+          submitButton.disabled = false;
+        }
+      }, true);
+    }
+
+    function eagleHeadersWithToken(token) {
+      return { Authorization: `Bearer ${token}` };
+    }
+
+    function profileResponseRole(profile) {
+      return profile && ['ADMIN', 'INVESTIGATOR'].includes(profile.role);
+    }
+
+    let dashboardLoadSequence = 0;
+
+    function setDashboardText(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+
+    function drawDashboardActivity(transactions) {
+      const now = Date.now();
+      const bins = {
+        COMPLETED: Array(6).fill(0),
+        UNDER_REVIEW: Array(6).fill(0),
+        BLOCKED: Array(6).fill(0),
+        REJECTED: Array(6).fill(0)
+      };
+      transactions.forEach((transaction) => {
+        const time = Date.parse(transaction.created_at);
+        const hoursAgo = (now - time) / 3600000;
+        if (!Number.isFinite(time) || hoursAgo < 0 || hoursAgo >= 24) return;
+        const index = Math.min(5, Math.floor((24 - hoursAgo) / 4));
+        if (transaction.status === 'COMPLETED') bins.COMPLETED[index] += 1;
+        else if (transaction.status === 'UNDER_REVIEW') bins.UNDER_REVIEW[index] += 1;
+        else if (transaction.status === 'BLOCKED') bins.BLOCKED[index] += 1;
+        else if (['REJECTED', 'DECLINED'].includes(transaction.status)) bins.REJECTED[index] += 1;
+      });
+
+      const maximum = Math.max(1, ...Object.values(bins).flat());
+      const linePath = (values) => values.map((value, index) => {
+        const x = 36 + index * 82.8;
+        const y = 140 - (value / maximum) * 112;
+        return `${index ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const fillPath = (values) => `${linePath(values)} L450,140 L36,140 Z`;
+      const setPath = (id, value) => document.getElementById(id)?.setAttribute('d', value);
+      setPath('path-approved-line', linePath(bins.COMPLETED));
+      setPath('path-approved-area', fillPath(bins.COMPLETED));
+      setPath('path-review-line', linePath(bins.UNDER_REVIEW));
+      setPath('path-blocked-line', linePath(bins.BLOCKED));
+      setPath('path-blocked-area', fillPath(bins.BLOCKED));
+      setPath('path-rejected-line', linePath(bins.REJECTED));
+      setDashboardText('chart-y-max', String(maximum));
+      setDashboardText('chart-y-mid', String(Math.ceil(maximum / 2)));
+      setDashboardText('chart-y-quarter', String(Math.ceil(maximum / 4)));
+      for (let index = 0; index < 6; index += 1) {
+        const labelTime = new Date(now - (5 - index) * 4 * 3600000);
+        setDashboardText(`chart-time-${index}`, `${String(labelTime.getHours()).padStart(2, '0')}:00`);
+      }
+    }
+
+    function renderDashboardAlerts(transactions, statusCounts) {
+      const alerts = transactions.filter((transaction) =>
+        ['UNDER_REVIEW', 'BLOCKED', 'REJECTED', 'DECLINED'].includes(transaction.status)
+      ).slice(0, 3);
+      const target = document.getElementById('dashboardAlerts');
+      const notificationTarget = document.getElementById('dashboardNotificationAlerts');
+      const badge = document.getElementById('dashboard-alert-badge');
+      const activeAlertCount = Number(statusCounts.UNDER_REVIEW || 0)
+        + Number(statusCounts.BLOCKED || 0);
+      if (badge) badge.textContent = activeAlertCount.toLocaleString('en-IN');
+      [target, notificationTarget].forEach((container) => {
+        if (!container) return;
+        container.replaceChildren();
+        if (!alerts.length) {
+          const empty = document.createElement('p');
+          empty.className = 'p-gutter-sm text-body-sm text-on-surface-variant';
+          empty.textContent = 'No recent held, blocked, or rejected transactions.';
+          container.appendChild(empty);
+          return;
+        }
+        alerts.forEach((transaction) => {
+          const link = document.createElement('a');
+          const review = transaction.status === 'UNDER_REVIEW';
+          const statusFilter = transaction.status;
+          link.href = `#/transactions?status=${statusFilter}&q=${encodeURIComponent(transaction.reference || transaction.id)}`;
+          link.className = 'block p-gutter-sm rounded bg-surface-container-low/45 border border-aged-parchment/15 hover:border-warning/60 transition-colors';
+          const title = document.createElement('span');
+          title.className = 'block font-label text-label-sm text-on-surface';
+          const statusLabel = review
+            ? 'Under review'
+            : transaction.status === 'BLOCKED'
+              ? transaction.risk_level === 'HIGH' ? 'High-priority blocked' : 'Blocked'
+              : transaction.status === 'REJECTED' ? 'Rejected' : 'Declined';
+          title.textContent = `${statusLabel} · ${transaction.reference || transaction.id}`;
+          const detail = document.createElement('span');
+          detail.className = 'block font-body text-body-sm text-on-surface-variant';
+          detail.textContent = `${transaction.sender_display_name || 'Customer'} · ${transaction.created_at ? new Date(transaction.created_at).toLocaleString() : 'Time unavailable'}`;
+          link.append(title, detail);
+          container.appendChild(link);
+        });
+      });
+    }
+
+    function renderDashboardRisk(riskCounts) {
+      const categories = [
+        { key: 'LOW', label: 'risk-low-value', arc: 'risk-arc-low' },
+        { key: 'MEDIUM', label: 'risk-medium-value', arc: 'risk-arc-medium' },
+        { key: 'HIGH', label: 'risk-high-value', arc: 'risk-arc-high' }
+      ];
+      const total = Object.values(riskCounts).reduce((sum, count) => sum + Number(count || 0), 0);
+      const known = categories.reduce((sum, category) => sum + Number(riskCounts[category.key] || 0), 0);
+      const values = categories.map((category) => Number(riskCounts[category.key] || 0));
+      values.push(Math.max(0, total - known));
+      const arcs = [...categories.map((category) => category.arc), 'risk-arc-other'];
+      const labels = [...categories.map((category) => category.label), 'risk-other-value'];
+      const circumference = 289;
+      let offset = 0;
+      values.forEach((value, index) => {
+        const length = total ? (value / total) * circumference : 0;
+        const arc = document.getElementById(arcs[index]);
+        if (arc) {
+          arc.setAttribute('stroke-dasharray', `${length} ${circumference - length}`);
+          arc.setAttribute('stroke-dashoffset', String(-offset));
+        }
+        setDashboardText(labels[index], total ? `${Math.round((value / total) * 100)}% · ${value}` : '0% · 0');
+        offset += length;
+      });
+      setDashboardText('donut-pct', total.toLocaleString('en-IN'));
+      setDashboardText('donut-label', 'Transactions');
+    }
+
+    async function loadDashboard() {
+      const sequence = ++dashboardLoadSequence;
+      const cardRoutes = {
+        accounts: '/accounts',
+        transactions: '/transactions?status=ALL',
+        approved: '/transactions?status=COMPLETED',
+        review: '/transactions?status=UNDER_REVIEW',
+        blocked: '/transactions?status=BLOCKED'
+      };
+      Object.entries(cardRoutes).forEach(([key, target]) => {
+        const card = document.querySelector(`[data-kpi="${key}"]`);
+        if (!card) return;
+        card.setAttribute(
+          'aria-label',
+          `${card.querySelector('p')?.textContent || key}. Open matching records`
+        );
+        card.onclick = () => {
+          window.location.hash = target;
+        };
+      });
+      try {
+        const [dashboardResult, transactionResult, modelResult, profileResult, healthResult] = await Promise.allSettled([
+          eagleApi('/admin/dashboard'),
+          eagleApi('/transactions?limit=500&sort_by=created_at&sort_order=desc'),
+          eagleApi('/admin/model-health'),
+          eagleApi('/auth/me'),
+          fetch('/health').then(async (response) => {
+            if (!response.ok) throw new Error(`Backend health check failed (${response.status}).`);
+            return response.json();
+          })
+        ]);
+        if (sequence !== dashboardLoadSequence) return;
+        if (dashboardResult.status === 'rejected') throw dashboardResult.reason;
+        const data = dashboardResult.value;
+        const transactions = transactionResult.status === 'fulfilled' ? transactionResult.value : [];
+        const totals = data.totals || {};
+        const status = data.transactions_by_status || {};
+        const values = {
+          'Total Accounts': totals.accounts,
+          'Total Transactions': totals.transactions,
+          'Approved': status.COMPLETED,
+          'Under Review': status.UNDER_REVIEW,
+          'Blocked': status.BLOCKED
+        };
+        Object.entries({ accounts: values['Total Accounts'], transactions: values['Total Transactions'], approved: values.Approved, review: values['Under Review'], blocked: values.Blocked })
+          .forEach(([key, value]) => {
+            const card = document.querySelector(`[data-kpi="${key}"]`);
+            const count = card?.querySelector('.font-headline');
+            if (count) count.textContent = Number(value || 0).toLocaleString('en-IN');
+          });
+        const completedValue = Number(
+          data.transaction_value?.completed_transfers || 0
+        ).toLocaleString('en-IN', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        const approvedDetail = document.querySelector('[data-kpi="approved"] .font-mono');
+        if (approvedDetail) approvedDetail.textContent = `Completed value ₹${completedValue}`;
+        const blockedDetail = document.querySelector('[data-kpi="blocked"] .font-mono');
+        if (blockedDetail) {
+          blockedDetail.textContent =
+            `Rejected ${Number(status.REJECTED || 0).toLocaleString('en-IN')} · Declined ${Number(status.DECLINED || 0).toLocaleString('en-IN')}`;
+        }
+        renderDashboardRisk(data.transactions_by_risk || {});
+        renderDashboardAlerts(transactions, status);
+        drawDashboardActivity(transactions);
+
+        if (transactionResult.status === 'rejected') {
+          [document.getElementById('dashboardAlerts'), document.getElementById('dashboardNotificationAlerts')]
+            .filter(Boolean)
+            .forEach((container) => {
+              container.textContent = `Unable to load transaction alerts: ${transactionResult.reason.message}`;
+            });
+        }
+        if (modelResult.status === 'fulfilled') {
+          const models = modelResult.value.models || {};
+          setDashboardText('dashboard-model-xgboost', models.xgboost?.status || 'Unavailable');
+          setDashboardText('dashboard-model-lstm', models.lstm?.status || 'Unavailable');
+          setDashboardText('dashboard-model-graph', models.graph?.status || 'Unavailable');
+        } else {
+          ['dashboard-model-xgboost', 'dashboard-model-lstm', 'dashboard-model-graph']
+            .forEach((id) => setDashboardText(id, 'Unavailable'));
+        }
+        if (profileResult.status === 'fulfilled') {
+          const profile = profileResult.value;
+          const name = profile.display_name || profile.username || 'Staff';
+          setDashboardText('dashboard-staff-name', name);
+          setDashboardText('dashboard-staff-initials', name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase());
+        }
+        const healthDetail = document.getElementById('dashboardHealthDetails');
+        const healthOk = healthResult.status === 'fulfilled' && healthResult.value.status === 'ok';
+        const modelsOk = modelResult.status === 'fulfilled' && Object.values(modelResult.value.models || {}).some((model) => model.status === 'READY');
+        setDashboardText('health-summary', healthOk ? (modelsOk ? 'Backend and model services available' : 'Backend available; model services unavailable') : 'Backend health unavailable');
+        setDashboardText('dashboard-health-label', healthOk ? 'Backend Connected' : 'Backend Unavailable');
+        const healthDot = document.getElementById('dashboard-health-dot');
+        if (healthDot) healthDot.className = `w-2 h-2 rounded-full ${healthOk ? 'bg-success' : 'bg-error'}`;
+        if (healthDetail) {
+          healthDetail.replaceChildren();
+          [
+            `API and database: ${healthOk ? 'Available' : 'Unavailable'}`,
+            `Model artifacts: ${modelResult.status === 'fulfilled' ? Object.values(modelResult.value.models || {}).filter((model) => model.status === 'READY').length + ' available' : 'Status unavailable'}`,
+            `Transaction records loaded: ${transactionResult.status === 'fulfilled' ? transactions.length : 'Unavailable'}`
+          ].forEach((message) => {
+            const item = document.createElement('li');
+            item.textContent = message;
+            healthDetail.appendChild(item);
+          });
+        }
+      } catch (error) {
+        if (sequence !== dashboardLoadSequence) return;
+        ['accounts', 'transactions', 'approved', 'review', 'blocked'].forEach((key) => {
+          const value = document.querySelector(`[data-kpi="${key}"] .font-headline`);
+          if (value) value.textContent = 'Unavailable';
+        });
+        setDashboardText('health-summary', 'Dashboard data unavailable');
+        setDashboardText('dashboard-health-label', 'Backend Unavailable');
+        ['dashboardAlerts', 'dashboardNotificationAlerts'].forEach((id) => {
+          const container = document.getElementById(id);
+          if (container) container.textContent = `Dashboard data unavailable: ${error.message}`;
+        });
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+    window.loadDashboard = loadDashboard;
+
+    let transactionOffset = 0;
+    let transactionLoadSequence = 0;
+    let transactionSearchTimer = null;
+
+    function transactionListParams() {
+      const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
+      const status = params.get('status') || 'ALL';
+      const page = Math.max(1, Number(params.get('page') || 1));
+      transactionOffset = (page - 1) * 50;
+      const statusControl = document.getElementById('filter-status');
+      const queryControl = document.getElementById('tx-search');
+      const riskControl = document.getElementById('filter-risk');
+      const sourceControl = document.getElementById('filter-source');
+      const sortControl = document.getElementById('tx-sort');
+      const source = ['PRODUCTION', 'ALL'].includes(params.get('source'))
+        ? params.get('source')
+        : 'PRODUCTION';
+      if (source === 'PRODUCTION') params.delete('source');
+      else params.set('source', source);
+      if (statusControl) statusControl.value = status;
+      if (queryControl) queryControl.value = params.get('q') || '';
+      if (riskControl) riskControl.value = params.get('risk') || 'ALL';
+      if (sourceControl) sourceControl.value = source;
+      if (sortControl) sortControl.value = `${params.get('sort_by') || 'created_at'}:${params.get('sort_order') || 'desc'}`;
+      return { params, status, page };
+    }
+
+    function persistTransactionFilters() {
+      const current = new URLSearchParams(window.location.hash.split('?')[1] || '');
+      const status = document.getElementById('filter-status')?.value || 'ALL';
+      const query = document.getElementById('tx-search')?.value.trim() || '';
+      const risk = document.getElementById('filter-risk')?.value || 'ALL';
+      const source = document.getElementById('filter-source')?.value || 'PRODUCTION';
+      const sortParts = (document.getElementById('tx-sort')?.value || 'created_at:desc').split(':');
+      if (status === 'ALL') current.delete('status');
+      else current.set('status', status);
+      if (query) current.set('q', query);
+      else current.delete('q');
+      if (risk === 'ALL') current.delete('risk');
+      else current.set('risk', risk);
+      if (source === 'PRODUCTION') current.delete('source');
+      else current.set('source', source);
+      current.set('sort_by', sortParts[0]);
+      current.set('sort_order', sortParts[1]);
+      current.set('page', String(Math.floor(transactionOffset / 50) + 1));
+      window.history.replaceState(null, '', `#/transactions?${current.toString()}`);
+    }
+
+    async function loadTransactions() {
+      const tbody = document.getElementById('tx-tbody');
+      if (!tbody) return;
+      const requestSequence = ++transactionLoadSequence;
+      const loading = document.createElement('tr');
+      const loadingCell = document.createElement('td');
+      loadingCell.colSpan = 7;
+      loadingCell.className = 'px-gutter-md py-6 text-center text-on-surface-variant';
+      loadingCell.textContent = 'Loading transactions from the database...';
+      loading.appendChild(loadingCell);
+      tbody.replaceChildren(loading);
+      try {
+        const { params, status: selectedStatus, page } = transactionListParams();
+        const requestParams = new URLSearchParams({
+          limit: '50',
+          offset: String(transactionOffset),
+          sort_by: params.get('sort_by') || 'created_at',
+          sort_order: params.get('sort_order') || 'desc',
+          source: params.get('source') || 'PRODUCTION'
+        });
+        if (params.get('q')) requestParams.set('query', params.get('q'));
+        if (params.get('risk') && params.get('risk') !== 'ALL') {
+          requestParams.set('risk_level', params.get('risk'));
+        }
+        if (selectedStatus !== 'ALL') {
+          requestParams.set('status', selectedStatus);
+        }
+        const token = sessionStorage.getItem('eagle-vision.access-token');
+        const response = await fetch(`/api/v1/transactions?${requestParams}`, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        });
+        const transactions = await response.json().catch(() => []);
+        if (requestSequence !== transactionLoadSequence) return;
+        if (!response.ok) throw new Error(transactions.detail || 'Transactions could not be loaded.');
+        const total = Number(response.headers.get('X-Total-Count') || 0);
+        tbody.replaceChildren();
+        if (!transactions.length) {
+          const row = document.createElement('tr');
+          const cell = document.createElement('td');
+          cell.colSpan = 7;
+          cell.className = 'px-gutter-md py-6 text-center text-on-surface-variant';
+          cell.textContent = 'No transactions match these filters.';
+          row.appendChild(cell);
+          tbody.appendChild(row);
+          window.selectedTransactionId = null;
+          document.getElementById('insp-id').textContent = 'No matching transactions';
+          document.getElementById('insp-badge').textContent = 'Empty';
+          document.getElementById('insp-amount').textContent = '—';
+          document.getElementById('insp-corridor').textContent = 'No record selected';
+          ['insp-ml', 'insp-dl', 'insp-graph', 'insp-behavior'].forEach((id) => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = 'Unavailable';
+          });
+          ['insp-evidence', 'insp-shap', 'transaction-actions'].forEach((id) => {
+            document.getElementById(id)?.replaceChildren();
+          });
+        }
+        transactions.forEach((tx) => {
+          const row = document.createElement('tr');
+          row.className = 'tx-row hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-aged-parchment cursor-pointer';
+          row.tabIndex = 0;
+          row.dataset.id = tx.id;
+          row.dataset.status = tx.status;
+          row.dataset.risk = tx.risk_level;
+          const senderIdentity = tx.sender_account_number
+            ? `${tx.sender_display_name || 'Unknown Customer'} — ${tx.sender_account_number}`
+            : 'Virtual funding source';
+          const receiverIdentity = `${tx.receiver_display_name || 'Unknown Customer'} — ${tx.receiver_account_number}`;
+          row.dataset.sender = senderIdentity;
+          row.dataset.receiver = receiverIdentity;
+          row.setAttribute(
+            'aria-label',
+            `Open transaction ${tx.reference}, ${senderIdentity} to ${receiverIdentity}, ${tx.status}`
+          );
+          row.dataset.amount = `₹${Number(tx.amount).toLocaleString('en-IN')}`;
+          row.dataset.ml = 'Unavailable';
+          row.dataset.dl = 'Unavailable';
+          row.dataset.graph = 'Unavailable';
+          const createdAt = tx.created_at ? new Date(tx.created_at).toLocaleString() : 'Date unavailable';
+          const values = [
+            tx.reference,
+            senderIdentity,
+            receiverIdentity,
+            `₹${Number(tx.amount).toLocaleString('en-IN')}`,
+            tx.source === 'PRODUCTION'
+              ? tx.transaction_type
+              : `${tx.source} · ${tx.transaction_type}`,
+            createdAt,
+            tx.status
+          ];
+          values.forEach((value, index) => {
+            const cell = document.createElement('td');
+            cell.className = 'px-gutter-md py-3 text-on-surface';
+            cell.textContent = value;
+            if ([0, 3, 5].includes(index)) cell.classList.add('font-mono', 'tabular-nums');
+            if (index === 6) {
+              const badge = document.createElement('span');
+              badge.className = 'status-pill px-2 py-0.5 rounded font-label text-label-sm';
+              badge.textContent = tx.status;
+              cell.replaceChildren(badge);
+            }
+            row.appendChild(cell);
+          });
+          row.addEventListener('click', () => loadTransactionDetail(tx.id));
+          row.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              loadTransactionDetail(tx.id);
+            }
+          });
+          tbody.appendChild(row);
+        });
+        const count = document.getElementById('tx-count-badge');
+        if (count) count.textContent = `Showing ${transactions.length} of ${total} transactions`;
+        const pageLabel = document.getElementById('tx-page-label');
+        if (pageLabel) pageLabel.textContent = `Page ${page}`;
+        const previous = document.getElementById('tx-page-prev');
+        const next = document.getElementById('tx-page-next');
+        if (previous) previous.disabled = transactionOffset === 0;
+        if (next) next.disabled = transactionOffset + transactions.length >= total;
+        if (previous && !previous.dataset.bound) {
+          previous.dataset.bound = 'true';
+          previous.addEventListener('click', () => {
+            transactionOffset = Math.max(0, transactionOffset - 50);
+            persistTransactionFilters();
+            loadTransactions();
+          });
+        }
+        if (next && !next.dataset.bound) {
+          next.dataset.bound = 'true';
+          next.addEventListener('click', () => {
+            transactionOffset += 50;
+            persistTransactionFilters();
+            loadTransactions();
+          });
+        }
+        if (transactions.length && !transactions.some((tx) => tx.id === window.selectedTransactionId)) {
+          loadTransactionDetail(transactions[0].id);
+        }
+        ['filter-status', 'filter-risk', 'filter-source', 'tx-sort'].forEach((id) => {
+          const control = document.getElementById(id);
+          if (!control || control.dataset.serverBound) return;
+          control.dataset.serverBound = 'true';
+          control.addEventListener('change', () => {
+            transactionOffset = 0;
+            persistTransactionFilters();
+            loadTransactions();
+          });
+        });
+        const searchControl = document.getElementById('tx-search');
+        if (searchControl && !searchControl.dataset.serverBound) {
+          searchControl.dataset.serverBound = 'true';
+          searchControl.addEventListener('input', () => {
+            window.clearTimeout(transactionSearchTimer);
+            transactionSearchTimer = window.setTimeout(() => {
+              transactionOffset = 0;
+              persistTransactionFilters();
+              loadTransactions();
+            }, 300);
+          });
+        }
+        loadOpenInvestigationAlerts();
+      } catch (error) {
+        if (requestSequence !== transactionLoadSequence) return;
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 7;
+        cell.className = 'px-gutter-md py-4 text-center text-error';
+        const status = document.createElement('p');
+        status.className = 'mb-2';
+        status.setAttribute('role', 'alert');
+        status.textContent = `Unable to load transactions: ${error.message}`;
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'rounded border border-primary px-4 py-2 text-aged-parchment';
+        retry.textContent = 'Retry';
+        retry.addEventListener('click', loadTransactions);
+        cell.append(status, retry);
+        row.appendChild(cell);
+        tbody.replaceChildren(row);
+        const count = document.getElementById('tx-count-badge');
+        if (count) count.textContent = 'Transaction data unavailable';
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    async function loadOpenInvestigationAlerts() {
+      try {
+        const source = new URLSearchParams(window.location.hash.split('?')[1] || '')
+          .get('source') || 'PRODUCTION';
+        const investigations = await eagleApi(
+          `/investigations?status=OPEN&source=${encodeURIComponent(source)}`
+        );
+        const count = document.getElementById('tx-count-badge');
+        if (!count) return;
+        let panel = document.getElementById('open-investigation-alerts');
+        if (!panel) {
+          panel = document.createElement('section');
+          panel.id = 'open-investigation-alerts';
+          panel.className = 'p-gutter-md rounded-lg border border-warning/40 bg-warning-container/30 text-body-sm';
+          count.parentElement.insertAdjacentElement('afterend', panel);
+        }
+        panel.replaceChildren();
+        const heading = document.createElement('p');
+        heading.className = 'font-label text-label-sm text-aged-parchment';
+        heading.textContent = `Open investigation alerts: ${investigations.length}`;
+        panel.appendChild(heading);
+        investigations.forEach((investigation) => {
+          const alert = document.createElement('button');
+          alert.type = 'button';
+          alert.className = 'block mt-1 text-left text-on-surface-variant hover:text-aged-parchment';
+          alert.textContent = `Investigation ${investigation.id} · Transaction ${investigation.transaction_id}`;
+          alert.addEventListener('click', () => loadTransactionDetail(investigation.transaction_id));
+          panel.appendChild(alert);
+        });
+        if (!investigations.length) {
+          const empty = document.createElement('p');
+          empty.className = 'mt-1 text-on-surface-variant';
+          empty.textContent = 'No open investigation alerts.';
+          panel.appendChild(empty);
+        }
+      } catch (error) {
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    async function loadTransactionDetail(transactionId) {
+      try {
+        const detail = await eagleApi(`/transactions/${encodeURIComponent(transactionId)}/detail`);
+        const tx = detail.transaction || {};
+        const prediction = detail.prediction || {};
+        const decision = prediction.decision_result || {};
+        window.selectedTransactionId = transactionId;
+        document.getElementById('insp-id').textContent = tx.reference || transactionId;
+        document.getElementById('insp-badge').textContent = tx.status || 'UNKNOWN';
+        document.getElementById('insp-amount').textContent = `₹${Number(tx.amount || 0).toLocaleString('en-IN')}`;
+        document.getElementById('insp-corridor').textContent =
+          `${tx.sender_display_name || 'Customer'} (${tx.sender_account_number || ''}) → ${tx.receiver_display_name || 'Customer'} (${tx.receiver_account_number || ''})`;
+        const signalStatus = prediction.model_versions?.signal_status || {};
+        const mlProbability = prediction.ml_result?.fraud_probability;
+        document.getElementById('insp-ml').textContent = mlProbability == null
+          ? signalStatus.ml || 'Unavailable'
+          : `${(Number(mlProbability) * 100).toPrecision(8)}% (${Number(mlProbability).toPrecision(10)} raw)`;
+        const dl = prediction.dl_result;
+        document.getElementById('insp-dl').textContent = dl?.anomaly_score == null
+          ? signalStatus.dl || 'Unavailable'
+          : `${Number(dl.anomaly_score).toFixed(4)} · ${dl.is_anomaly ? 'ANOMALY' : 'NORMAL'} (threshold ${Number(dl.threshold).toFixed(4)})`;
+        const graphScore = prediction.graph_result?.graph_risk_score;
+        document.getElementById('insp-graph').textContent = graphScore == null
+          ? signalStatus.graph || 'Unavailable'
+          : `${Number(graphScore).toFixed(1)}/100 · ${prediction.graph_result.risk_level || 'UNKNOWN'}`;
+        const behavioral = decision.behavioral_result;
+        const behaviorElement = document.getElementById('insp-behavior');
+        if (behaviorElement) {
+          behaviorElement.textContent = behavioral?.status === 'READY'
+            ? `${Number(behavioral.deviation_ratio).toFixed(1)}x median · ₹${Number(behavioral.historical_median).toLocaleString('en-IN')} · ${behavioral.baseline_sample_size} prior transfers`
+            : behavioral?.status === 'INSUFFICIENT_HISTORY'
+              ? `Insufficient history (${behavioral.baseline_sample_size}/3 prior transfers)`
+              : 'Unavailable';
+        }
+        const dlStatus = prediction.model_versions?.signal_status?.dl;
+        if (dlStatus === 'WARMING_UP') {
+          document.getElementById('insp-dl').textContent = 'Warming up';
+        }
+        let shapSection = document.getElementById('insp-shap');
+        if (!shapSection) {
+          shapSection = document.createElement('div');
+          shapSection.id = 'insp-shap';
+          shapSection.className = 'flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant';
+          document.getElementById('insp-id')?.closest('aside')?.appendChild(shapSection);
+        }
+        const shapTitle = document.createElement('p');
+        shapTitle.className = 'font-label text-label-sm text-aged-parchment uppercase';
+        shapTitle.textContent = 'XGBoost explanation';
+        const shapLoading = document.createElement('p');
+        shapLoading.className = 'font-body text-body-sm text-on-surface-variant';
+        shapLoading.textContent = 'Loading SHAP explanation...';
+        shapSection.replaceChildren(shapTitle, shapLoading);
+        try {
+          const explanation = await eagleApi(`/transactions/${encodeURIComponent(transactionId)}/explanation`);
+          const title = document.createElement('p');
+          title.className = 'font-label text-label-sm text-aged-parchment uppercase';
+          title.textContent = 'XGBoost explanation';
+          if (explanation.status === 'READY') {
+            shapSection.replaceChildren(title);
+            explanation.feature_contributions.slice(0, 5).forEach((item) => {
+              const row = document.createElement('div');
+              row.className = 'flex justify-between gap-2 text-body-sm';
+              const feature = document.createElement('span');
+              feature.className = 'text-on-surface-variant';
+              feature.textContent = item.feature;
+              const importance = document.createElement('span');
+              importance.className = 'font-mono text-on-surface';
+              importance.textContent = Number(item.importance).toFixed(4);
+              row.append(feature, importance);
+              shapSection.appendChild(row);
+            });
+          } else {
+            const unavailable = document.createElement('p');
+            unavailable.className = 'font-body text-body-sm text-on-surface-variant';
+            unavailable.textContent = `Unavailable: ${explanation.reason || 'SHAP could not calculate this prediction.'}`;
+            shapSection.replaceChildren(title, unavailable);
+          }
+        } catch (error) {
+          const title = document.createElement('p');
+          title.className = 'font-label text-label-sm text-aged-parchment uppercase';
+          title.textContent = 'XGBoost explanation';
+          const unavailable = document.createElement('p');
+          unavailable.className = 'font-body text-body-sm text-on-surface-variant';
+          unavailable.textContent = `Unavailable: ${error.message}`;
+          shapSection.replaceChildren(title, unavailable);
+        }
+
+        let evidenceSection = document.getElementById('insp-evidence');
+        if (!evidenceSection) {
+          evidenceSection = document.createElement('section');
+          evidenceSection.id = 'insp-evidence';
+          evidenceSection.className = 'flex flex-col gap-2 pt-3 border-t border-outline-variant text-body-sm';
+          document.getElementById('insp-id')?.closest('aside')?.appendChild(evidenceSection);
+        }
+        evidenceSection.replaceChildren();
+        const evidenceTitle = document.createElement('p');
+        evidenceTitle.className = 'font-label text-label-sm text-aged-parchment uppercase';
+        evidenceTitle.textContent = 'Transaction evidence';
+        evidenceSection.appendChild(evidenceTitle);
+        const decisionActor = detail.decision_actor;
+        const evidenceLines = [
+          `Transaction type: ${tx.transaction_type || 'Unavailable'}`,
+          `AI decision: ${decision.final_risk_level || tx.risk_level || 'Unavailable'}`,
+          `Risk classification: ${tx.risk_level || 'Unavailable'}`,
+          `XGBoost prediction: ${prediction.ml_result?.prediction ?? 'Unavailable'}`,
+          `Graph evidence: ${prediction.graph_result?.risk_reasons?.join(' ') || 'Unavailable'}`,
+          `Amount deviation: ${behavioral?.risk_reasons?.join(' ') || 'Unavailable'}`,
+          `Date and time: ${tx.created_at ? new Date(tx.created_at).toLocaleString() : 'Unavailable'}`,
+          `Investigator: ${decisionActor ? `${decisionActor.username} (${decisionActor.role})` : 'Not decided'}`,
+          `Decision time: ${tx.decided_at ? new Date(tx.decided_at).toLocaleString() : 'Not decided'}`,
+          `Decision reasons: ${(tx.risk_reasons || []).join(' ') || 'None recorded'}`,
+          `Investigation notes: ${detail.investigation?.notes || 'None recorded'}`
+        ];
+        evidenceLines.forEach((text) => {
+          const line = document.createElement('p');
+          line.className = 'text-on-surface-variant break-words';
+          line.textContent = text;
+          evidenceSection.appendChild(line);
+        });
+        const history = document.createElement('div');
+        history.className = 'flex flex-col gap-1 mt-1';
+        const historyTitle = document.createElement('p');
+        historyTitle.className = 'font-label text-label-sm text-aged-parchment uppercase';
+        historyTitle.textContent = 'Related account history';
+        history.appendChild(historyTitle);
+        (detail.related_history || []).forEach((item) => {
+          const row = document.createElement('p');
+          row.className = 'text-on-surface-variant';
+          row.textContent = `${item.reference} · ${item.status} · ₹${Number(item.amount).toLocaleString('en-IN')} · ${new Date(item.created_at).toLocaleString()}`;
+          history.appendChild(row);
+        });
+        if (!detail.related_history?.length) {
+          const empty = document.createElement('p');
+          empty.className = 'text-on-surface-variant';
+          empty.textContent = 'No related transactions.';
+          history.appendChild(empty);
+        }
+        evidenceSection.appendChild(history);
+
+        let explanationSection = document.getElementById('insp-decision-explanation');
+        if (!explanationSection) {
+          explanationSection = document.createElement('section');
+          explanationSection.id = 'insp-decision-explanation';
+          explanationSection.className = 'flex flex-col gap-2 pt-3 border-t border-outline-variant text-body-sm';
+          document.getElementById('insp-id')?.closest('aside')?.appendChild(explanationSection);
+        }
+        explanationSection.replaceChildren();
+        const explanationHeading = document.createElement('p');
+        explanationHeading.className = 'font-label text-label-sm text-aged-parchment uppercase';
+        explanationHeading.textContent = 'Explain this decision';
+        explanationSection.appendChild(explanationHeading);
+        try {
+          const explanationResponse = await eagleApi(
+            `/transactions/${encodeURIComponent(transactionId)}/explanation`
+          );
+          const explanation = explanationResponse.explanation;
+          if (!explanation) throw new Error('Stored decision explanation is unavailable.');
+          const simpleDetails = document.createElement('details');
+          simpleDetails.open = true;
+          simpleDetails.className = 'rounded border border-outline-variant p-2';
+          const simpleSummary = document.createElement('summary');
+          simpleSummary.className = 'cursor-pointer font-label text-aged-parchment';
+          simpleSummary.textContent = 'Simple presentation';
+          const simpleList = document.createElement('ul');
+          simpleList.className = 'mt-2 flex flex-col gap-2 text-on-surface-variant break-words';
+          Object.values(explanation.simple || {}).forEach((value) => {
+            const item = document.createElement('li');
+            item.textContent = value;
+            simpleList.appendChild(item);
+          });
+          simpleDetails.append(simpleSummary, simpleList);
+
+          const technicalDetails = document.createElement('details');
+          technicalDetails.className = 'rounded border border-outline-variant p-2';
+          const technicalSummary = document.createElement('summary');
+          technicalSummary.className = 'cursor-pointer font-label text-aged-parchment';
+          technicalSummary.textContent = 'Technical evidence';
+          const technicalOutput = document.createElement('pre');
+          technicalOutput.className = 'mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-words text-on-surface-variant';
+          technicalOutput.textContent = JSON.stringify(explanation.technical || {}, null, 2);
+          technicalDetails.append(technicalSummary, technicalOutput);
+          explanationSection.append(simpleDetails, technicalDetails);
+        } catch (error) {
+          const unavailable = document.createElement('p');
+          unavailable.className = 'text-on-surface-variant break-words';
+          unavailable.textContent = `Decision explanation unavailable: ${error.message}`;
+          explanationSection.appendChild(unavailable);
+        }
+
+        let actionPanel = document.getElementById('transaction-actions');
+        if (!actionPanel) {
+          actionPanel = document.createElement('section');
+          actionPanel.id = 'transaction-actions';
+          actionPanel.className = 'flex flex-col gap-2 pt-3 border-t border-outline-variant';
+          document.getElementById('insp-id')?.closest('aside')?.appendChild(actionPanel);
+        }
+        actionPanel.replaceChildren();
+        if (['UNDER_REVIEW', 'BLOCKED'].includes(tx.status)) {
+          const title = document.createElement('p');
+          title.className = 'font-label text-label-sm text-aged-parchment uppercase';
+          title.textContent = 'Transaction decision';
+          actionPanel.appendChild(title);
+          const decisionActions = tx.status === 'BLOCKED'
+            ? [['APPROVE', 'Release blocked transaction'], ['REJECT', 'Reject transaction']]
+            : [['APPROVE', 'Approve transaction'], ['REJECT', 'Reject transaction']];
+          decisionActions.forEach(([decisionName, label]) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'px-3 py-2 rounded border border-primary text-aged-parchment font-label text-label-sm';
+            button.textContent = label;
+            button.addEventListener('click', async () => {
+              const reason = window.prompt(`Enter a reason to ${decisionName.toLowerCase()} this transaction:`);
+              if (!reason || reason.trim().length < 3) return;
+              if (!window.confirm(`${label}? This action will be recorded in the audit history.`)) return;
+              button.disabled = true;
+              try {
+                await eagleApi(`/transactions/${encodeURIComponent(transactionId)}/decision`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ decision: decisionName, reason: reason.trim(), confirmed: true })
+                });
+                await loadTransactions();
+                await loadTransactionDetail(transactionId);
+                showEagleDialogue(decisionName === 'APPROVE' ? 'EV22' : 'EV23', 'The transaction decision was recorded.');
+              } catch (error) {
+                button.disabled = false;
+                showEagleDialogue('EV24', error.message);
+              }
+            });
+            actionPanel.appendChild(button);
+          });
+        }
+      } catch (error) {
+        const list = document.getElementById('adm-notifications');
+        if (list) {
+          list.replaceChildren();
+          const message = document.createElement('p');
+          message.className = 'text-body-sm text-error';
+          message.setAttribute('role', 'alert');
+          message.textContent = `Unable to load persisted alerts: ${error.message}`;
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'self-start rounded border border-primary px-4 py-2 text-aged-parchment';
+          retry.textContent = 'Retry';
+          retry.addEventListener('click', loadNotifications);
+          list.append(message, retry);
+        }
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    async function loadInvestigations() {
+      try {
+        const sourceControl = document.getElementById('investigation-source');
+        const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
+        const source = ['PRODUCTION', 'ALL'].includes(params.get('source'))
+          ? params.get('source')
+          : 'PRODUCTION';
+        if (source === 'PRODUCTION') params.delete('source');
+        else params.set('source', source);
+        if (sourceControl) {
+          sourceControl.value = source;
+          if (!sourceControl.dataset.serverBound) {
+            sourceControl.dataset.serverBound = 'true';
+            sourceControl.addEventListener('change', () => {
+              const nextParams = new URLSearchParams(window.location.hash.split('?')[1] || '');
+              nextParams.set('source', sourceControl.value);
+              window.history.replaceState(null, '', `#/investigations?${nextParams.toString()}`);
+              loadInvestigations();
+            });
+          }
+        }
+        const investigations = await eagleApi(
+          `/investigations?source=${encodeURIComponent(source)}`
+        );
+        const list = document.getElementById('investigation-list');
+        if (!list) return;
+        list.replaceChildren();
+        if (!investigations.length) {
+          const empty = document.createElement('p');
+          empty.className = 'text-body-sm text-on-surface-variant';
+          empty.textContent = 'No persisted investigations.';
+          list.appendChild(empty);
+        }
+        investigations.forEach((investigation) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'case-card text-left p-gutter-md rounded-lg bg-surface-container/45 border border-aged-parchment/15 hover:border-primary cursor-pointer';
+          card.dataset.investigationId = String(investigation.id);
+          card.dataset.case = `EV-${investigation.id}`;
+          card.dataset.title = `Transaction Investigation ${investigation.id}`;
+          card.dataset.summary = investigation.notes || 'Stored investigation without additional evidence.';
+          const cardHeader = document.createElement('div');
+          cardHeader.className = 'flex justify-between items-center';
+          const caseId = document.createElement('span');
+          caseId.className = 'font-mono text-mono-sm text-aged-parchment';
+          caseId.textContent = `EV-${investigation.id}`;
+          const status = document.createElement('span');
+          status.className = 'px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm';
+          status.textContent = investigation.evidence?.priority === 'HIGH'
+            ? `HIGH PRIORITY · ${investigation.status}`
+            : investigation.status;
+          cardHeader.append(caseId, status);
+          const title = document.createElement('p');
+          title.className = 'font-headline text-title-md text-on-surface mt-1';
+          title.textContent = `Transaction Investigation ${investigation.id}`;
+          const transaction = document.createElement('p');
+          transaction.className = 'font-body text-body-sm text-on-surface-variant';
+          transaction.textContent = `Transaction ${investigation.transaction_id.slice(0, 8)}`;
+          card.append(cardHeader, title, transaction);
+          card.addEventListener('click', () => {
+            document.getElementById('dossier-id').textContent = `EV-${investigation.id}`;
+            document.getElementById('dossier-title').textContent = `Transaction Investigation ${investigation.id}`;
+            document.getElementById('dossier-summary').textContent = investigation.notes || 'Stored investigation without additional evidence.';
+            document.getElementById('note-form').dataset.investigationId = String(investigation.id);
+            const caseStatus = document.getElementById('case-status');
+            if (caseStatus) caseStatus.textContent = investigation.status;
+            const caseAction = document.getElementById('case-action');
+            if (caseAction) {
+              caseAction.value = '';
+              caseAction.disabled = investigation.status === 'RESOLVED';
+            }
+            const notesList = document.getElementById('notes-list');
+            if (notesList) {
+              notesList.replaceChildren();
+              const note = document.createElement('p');
+              note.className = 'text-body-sm text-on-surface-variant';
+              note.textContent = investigation.notes || 'No investigation notes recorded.';
+              notesList.appendChild(note);
+            }
+          });
+          list.appendChild(card);
+        });
+        if (investigations.length) list.querySelector('.case-card')?.click();
+        const form = document.getElementById('note-form');
+        if (form && !form.dataset.bound) {
+          form.dataset.bound = 'true';
+          form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          const input = document.getElementById('note-input');
+          const note = input.value.trim();
+          const investigationId = form.dataset.investigationId;
+          if (!note || !investigationId) return;
+          try {
+            await eagleApi(`/investigations/${investigationId}/notes`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ note })
+            });
+            const item = document.createElement('div');
+            item.className = 'p-gutter-sm rounded bg-surface-container-low border border-outline-variant text-body-sm text-on-surface';
+            item.textContent = note;
+            document.getElementById('notes-list').appendChild(item);
+            input.value = '';
+            showEagleDialogue('EV16', 'Investigation note persisted.');
+          } catch (error) {
+            showEagleDialogue('EV24', error.message);
+          }
+          }, true);
+        }
+        const status = document.getElementById('case-action');
+        if (status && !status.dataset.bound) {
+          status.dataset.bound = 'true';
+          status.addEventListener('change', async () => {
+          const investigationId = form?.dataset.investigationId;
+          if (!investigationId || !status.value) return;
+          const reason = window.prompt('Enter the reason for this investigation decision:');
+          if (!reason || reason.trim().length < 3) {
+            status.value = '';
+            return;
+          }
+          const action = status.value;
+          if (!window.confirm(`${action === 'RESOLVE' ? 'Resolve' : 'Escalate'} this investigation?`)) {
+            status.value = '';
+            return;
+          }
+          status.disabled = true;
+          try {
+            if (action === 'RESOLVE') {
+              await eagleApi(`/investigations/${investigationId}/resolve`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ notes: reason.trim() })
+              });
+              showEagleDialogue('EV17', 'Investigation resolved.');
+            } else if (action === 'ESCALATE') {
+              await eagleApi(`/investigations/${investigationId}/escalate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ notes: reason.trim() })
+              });
+              showEagleDialogue('EV18', 'Investigation escalated.');
+            }
+            await loadInvestigations();
+          } catch (error) {
+            status.disabled = false;
+            status.value = '';
+            showEagleDialogue('EV24', error.message);
+          }
+          });
+        }
+      } catch (error) {
+        const list = document.getElementById('investigation-list');
+        if (list) {
+          list.replaceChildren();
+          const status = document.createElement('p');
+          status.className = 'text-body-sm text-error';
+          status.setAttribute('role', 'alert');
+          status.textContent = `Unable to load investigations: ${error.message}`;
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'self-start rounded border border-primary px-4 py-2 text-aged-parchment';
+          retry.textContent = 'Retry';
+          retry.addEventListener('click', loadInvestigations);
+          list.append(status, retry);
+          list.className = 'lg:col-span-5 flex flex-col gap-gutter-sm text-error';
+        }
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    async function loadRag() {
+      const feed = document.getElementById('chat-feed');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      if (!feed || !form || !input) return;
+      try {
+        const health = await eagleApi('/admin/rag/health');
+        if (health.status !== 'READY') {
+          const notice = document.createElement('div');
+          notice.className = 'p-gutter-md rounded-lg bg-warning-container border border-warning/40 max-w-2xl text-body-md text-on-warning-container';
+          notice.textContent = `RAG unavailable: ${health.reason || 'Local Ollama service is not ready.'} Case review remains available.`;
+          feed.appendChild(notice);
+        }
+      } catch (error) {
+        const notice = document.createElement('div');
+        notice.className = 'p-gutter-md rounded-lg bg-warning-container border border-warning/40 max-w-2xl text-body-md text-on-warning-container';
+        notice.textContent = `RAG health unavailable: ${error.message}`;
+        feed.appendChild(notice);
+      }
+      async function ask(question) {
+        const user = document.createElement('div');
+        user.className = 'p-gutter-md rounded-lg bg-primary-container border border-primary/40 max-w-xl self-end text-body-md text-aged-parchment';
+        user.textContent = question;
+        feed.appendChild(user);
+        try {
+          const data = await eagleApi('/admin/rag/query', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question, top_k: 5 })
+          });
+          const answer = document.createElement('div');
+          answer.className = 'p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant max-w-2xl text-body-md text-on-surface';
+          answer.textContent = data.evidence_found ? (data.answer || 'No answer was generated.') : 'Nothing useful in the archives. We will not invent a story.';
+          feed.appendChild(answer);
+          showEagleDialogue(data.evidence_found ? 'EV28' : 'EV29', data.evidence_found ? 'RAG evidence retrieved.' : 'No relevant evidence found.');
+        } catch (error) {
+          showEagleDialogue('EV27', error.message);
+        }
+      }
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const question = input.value.trim();
+        if (!question) return;
+        input.value = '';
+        await ask(question);
+      }, true);
+      document.querySelectorAll('.prompt-pill').forEach((pill) => pill.addEventListener('click', () => ask(pill.textContent.trim()), true));
+    }
+
+    async function loadGraph() {
+      try {
+        const sourceControl = document.getElementById('network-source');
+        const routeParams = new URLSearchParams(window.location.hash.split('?')[1] || '');
+        const source = ['PRODUCTION', 'ALL'].includes(routeParams.get('source'))
+          ? routeParams.get('source')
+          : 'PRODUCTION';
+        if (source === 'PRODUCTION') routeParams.delete('source');
+        else routeParams.set('source', source);
+        if (sourceControl) {
+          sourceControl.value = source;
+          if (!sourceControl.dataset.serverBound) {
+            sourceControl.dataset.serverBound = 'true';
+            sourceControl.addEventListener('change', () => {
+              const nextParams = new URLSearchParams(window.location.hash.split('?')[1] || '');
+              nextParams.set('source', sourceControl.value);
+              window.history.replaceState(null, '', `#/graph?${nextParams.toString()}`);
+              loadGraph();
+            });
+          }
+        }
+        const network = await eagleApi(`/admin/network?source=${encodeURIComponent(source)}`);
+        const nodes = network.nodes || [];
+        const edges = network.edges || [];
+        const heldTransactions = network.non_money_movement_transactions || [];
+        const svg = document.getElementById('transaction-network-svg');
+        if (!svg) return;
+        const heldList = document.getElementById('network-held-transactions');
+        if (heldList) {
+          heldList.replaceChildren();
+          if (!heldTransactions.length) {
+            const empty = document.createElement('li');
+            empty.className = 'text-body-sm text-on-surface-variant';
+            empty.textContent = 'No blocked or under-review transfer attempts for this source.';
+            heldList.appendChild(empty);
+          } else {
+            heldTransactions.forEach((transaction) => {
+              const item = document.createElement('li');
+              item.className = 'flex flex-wrap items-center justify-between gap-gutter-sm rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-gutter-xs';
+              const detail = document.createElement('span');
+              detail.className = 'text-body-sm text-on-surface';
+              detail.textContent = `${transaction.status} · ${transaction.sender_name} → ${transaction.receiver_name} · ₹${Number(transaction.amount).toLocaleString('en-IN')} · ${new Date(transaction.timestamp).toLocaleString()} · ${transaction.source}`;
+              item.appendChild(detail);
+              const link = document.createElement('a');
+              link.className = 'font-label text-label-sm text-primary hover:text-aged-parchment underline';
+              link.href = `#/transactions?source=${encodeURIComponent(source)}&q=${encodeURIComponent(transaction.reference)}`;
+              link.textContent = 'Inspect';
+              item.appendChild(link);
+              heldList.appendChild(item);
+            });
+          }
+        }
+        const namespace = 'http://www.w3.org/2000/svg';
+        svg.replaceChildren();
+        const visibleNodes = nodes.slice()
+          .sort((left, right) => Number(right.risk_score || 0) - Number(left.risk_score || 0))
+          .slice(0, 60);
+        const nodePositions = new Map();
+        visibleNodes.forEach((node, index) => {
+          const angle = (2 * Math.PI * index) / Math.max(visibleNodes.length, 1);
+          nodePositions.set(node.account_number, {
+            x: 320 + Math.cos(angle) * (visibleNodes.length === 1 ? 0 : 230),
+            y: 190 + Math.sin(angle) * (visibleNodes.length === 1 ? 0 : 135)
+          });
+        });
+        const shownAccounts = new Set(nodePositions.keys());
+        const shownEdges = edges.filter((edge) => shownAccounts.has(edge.source) && shownAccounts.has(edge.target));
+        shownEdges.forEach((edge) => {
+          const source = nodePositions.get(edge.source);
+          const target = nodePositions.get(edge.target);
+          const line = document.createElementNS(namespace, 'line');
+          line.setAttribute('x1', String(source.x));
+          line.setAttribute('y1', String(source.y));
+          line.setAttribute('x2', String(target.x));
+          line.setAttribute('y2', String(target.y));
+          line.setAttribute('stroke', '#6B6355');
+          line.setAttribute('stroke-width', String(Math.min(4, 1 + Math.log1p(Number(edge.transaction_count || 0)))));
+          const title = document.createElementNS(namespace, 'title');
+          const transactionDetails = (edge.transactions || []).map((transaction) =>
+            `₹${Number(transaction.amount).toLocaleString('en-IN')} · ${new Date(transaction.timestamp).toLocaleString()} · ${transaction.status}`
+          ).join('\n');
+          title.textContent = `${edge.source} → ${edge.target} · ${edge.transaction_count} completed transfers · ₹${Number(edge.amount || 0).toLocaleString('en-IN')}${transactionDetails ? `\n${transactionDetails}` : ''}`;
+          line.appendChild(title);
+          svg.appendChild(line);
+        });
+        visibleNodes.forEach((node) => {
+          const position = nodePositions.get(node.account_number);
+          const group = document.createElementNS(namespace, 'g');
+          group.setAttribute('tabindex', '0');
+          group.setAttribute('role', 'button');
+          group.setAttribute('aria-label', `${node.display_name || 'Customer'}, account ${node.account_number}, risk ${node.risk_level || 'unknown'}`);
+          group.setAttribute('class', 'cursor-pointer');
+          const score = Number(node.risk_score || 0);
+          const color = score >= 0.7 ? '#B94B45' : score >= 0.4 ? '#A88B5A' : '#527D7A';
+          const circle = document.createElementNS(namespace, 'circle');
+          circle.setAttribute('cx', String(position.x));
+          circle.setAttribute('cy', String(position.y));
+          circle.setAttribute('r', '15');
+          circle.setAttribute('fill', '#1E2127');
+          circle.setAttribute('stroke', color);
+          circle.setAttribute('stroke-width', '2');
+          const label = document.createElementNS(namespace, 'text');
+          label.setAttribute('x', String(position.x));
+          label.setAttribute('y', String(position.y + 4));
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('fill', '#E8E0CF');
+          label.setAttribute('font-size', '9');
+          label.setAttribute('font-family', 'monospace');
+          label.textContent = node.account_number.slice(-4);
+          const title = document.createElementNS(namespace, 'title');
+          title.textContent = `${node.display_name || 'Customer'} · ${node.account_number}`;
+          group.append(circle, label, title);
+          const selectNode = () => {
+            document.getElementById('node-name').textContent = `${node.display_name || 'Customer'} — ${node.account_number}`;
+            document.getElementById('node-risk').textContent =
+              `${node.risk_score == null ? 'Unavailable' : `${Math.round(score * 100)}%`} ${node.risk_level || 'UNKNOWN'}`;
+            const relatedEdges = edges.filter((edge) => edge.source === node.account_number || edge.target === node.account_number);
+            const volume = relatedEdges.reduce((sum, edge) => sum + Number(edge.amount || 0), 0);
+            document.getElementById('node-vol').textContent =
+              `${relatedEdges.length} linked accounts · ${relatedEdges.reduce((sum, edge) => sum + Number(edge.transaction_count || 0), 0)} transfers · ₹${volume.toLocaleString('en-IN')}`;
+            const accountInfo = document.getElementById('node-account-info');
+            if (accountInfo) {
+              accountInfo.textContent = node.balance == null
+                ? 'Account balance unavailable.'
+                : `Balance ₹${Number(node.balance).toLocaleString('en-IN')} · Reserved ₹${Number(node.reserved_balance || 0).toLocaleString('en-IN')} · ${node.account_status || 'Status unavailable'} · ${node.behaviour_profile || 'Profile unavailable'}`;
+            }
+            const profileLink = document.getElementById('node-profile-link');
+            if (profileLink) {
+              profileLink.href = `#/accounts?q=${encodeURIComponent(node.account_number)}`;
+            }
+          };
+          group.addEventListener('click', selectNode);
+          group.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              selectNode();
+            }
+          });
+          svg.appendChild(group);
+        });
+        setDashboardText('hop-status', `${nodes.length} accounts · ${edges.length} stored relationships`);
+        setDashboardText('graph-count', nodes.length
+          ? `Showing ${visibleNodes.length} accounts · ${shownEdges.length} relationships`
+          : 'No stored transfer relationships');
+        if (!visibleNodes.length) {
+          const empty = document.createElementNS(namespace, 'text');
+          empty.setAttribute('x', '320');
+          empty.setAttribute('y', '190');
+          empty.setAttribute('text-anchor', 'middle');
+          empty.setAttribute('fill', '#B8AD96');
+          empty.setAttribute('font-size', '14');
+          empty.textContent = `No completed transfer relationships are recorded for ${source}.`;
+          svg.appendChild(empty);
+        }
+      } catch (error) {
+        setDashboardText('graph-count', 'Network data unavailable');
+        setDashboardText('hop-status', 'Network data unavailable');
+        const heldList = document.getElementById('network-held-transactions');
+        if (heldList) {
+          heldList.replaceChildren();
+          const status = document.createElement('li');
+          status.className = 'text-body-sm text-error';
+          status.setAttribute('role', 'alert');
+          status.textContent = `Network data unavailable: ${error.message}`;
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'self-start rounded border border-primary px-4 py-2 text-aged-parchment';
+          retry.textContent = 'Retry';
+          retry.addEventListener('click', loadGraph);
+          heldList.append(status, retry);
+        }
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    async function loadAi() {
+      const setText = (id, value) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+      };
+      try {
+        const [health, dashboard, transactions] = await Promise.all([
+          eagleApi('/admin/model-health'),
+          eagleApi('/admin/dashboard'),
+          eagleApi('/transactions?limit=8&sort_by=created_at&sort_order=desc')
+        ]);
+        for (const [key, label] of [
+          ['xgboost', 'XGBoost'],
+          ['lstm', 'LSTM autoencoder'],
+          ['graph', 'Graph analysis']
+        ]) {
+          const model = health.models?.[key];
+          setText(`model-${key}-status`, model?.status || 'UNAVAILABLE');
+          setText(`model-${key}-artifact`, model?.artifact || `${label} status unavailable`);
+        }
+        const availableModels = Object.values(health.models || {})
+          .filter((model) => model.status === 'READY').length;
+        setText('ai-header-model-status', `${availableModels}/3 model services available`);
+        const totals = dashboard.totals || {};
+        const statuses = dashboard.transactions_by_status || {};
+        setText('ai-total-transactions', String(totals.transactions ?? 'Unavailable'));
+        setText('ai-completed-transactions', String(statuses.COMPLETED ?? 0));
+        setText('ai-review-transactions', String(statuses.UNDER_REVIEW ?? 0));
+        setText(
+          'ai-blocked-transactions',
+          String((statuses.BLOCKED || 0) + (statuses.REJECTED || 0) + (statuses.DECLINED || 0))
+        );
+        setText(
+          'ai-updated-at',
+          `Backend records updated ${new Date(dashboard.generated_at).toLocaleString()}`
+        );
+        const tbody = document.getElementById('ai-recent-transactions');
+        if (tbody) {
+          tbody.replaceChildren();
+          if (!transactions.length) {
+            const row = document.createElement('tr');
+            const cell = document.createElement('td');
+            cell.colSpan = 6;
+            cell.className = 'px-gutter-md py-6 text-center text-on-surface-variant';
+            cell.textContent = 'No production transactions recorded.';
+            row.appendChild(cell);
+            tbody.appendChild(row);
+          }
+          transactions.forEach((transaction) => {
+            const row = document.createElement('tr');
+            const sender = transaction.sender_account_number
+              ? `${transaction.sender_display_name || 'Customer'} · ${transaction.sender_account_number}`
+              : 'Virtual funding';
+            const receiver = `${transaction.receiver_display_name || 'Customer'} · ${transaction.receiver_account_number}`;
+            [
+              transaction.reference,
+              sender,
+              receiver,
+              `₹${Number(transaction.amount).toLocaleString('en-IN')}`,
+              `${transaction.status} · ${transaction.risk_level}`,
+              transaction.created_at ? new Date(transaction.created_at).toLocaleString() : 'Unavailable'
+            ].forEach((value) => {
+              const cell = document.createElement('td');
+              cell.className = 'px-gutter-md py-3 text-on-surface';
+              cell.textContent = value;
+              row.appendChild(cell);
+            });
+            tbody.appendChild(row);
+          });
+        }
+      } catch (error) {
+        for (const id of [
+          'model-xgboost-status', 'model-xgboost-artifact',
+          'model-lstm-status', 'model-lstm-artifact',
+          'model-graph-status', 'model-graph-artifact',
+          'ai-header-model-status',
+          'ai-total-transactions', 'ai-completed-transactions',
+          'ai-review-transactions', 'ai-blocked-transactions'
+        ]) setText(id, 'Unavailable');
+        setText('ai-updated-at', `Backend data unavailable: ${error.message}`);
+        const tbody = document.getElementById('ai-recent-transactions');
+        if (tbody) {
+          const row = document.createElement('tr');
+          const cell = document.createElement('td');
+          cell.colSpan = 6;
+          cell.className = 'px-gutter-md py-6 text-center text-error';
+          cell.textContent = `Unable to load stored model and transaction data: ${error.message}`;
+          row.appendChild(cell);
+          tbody.replaceChildren(row);
+        }
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    async function loadReports() {
+      try {
+        const data = await eagleApi('/admin/reports/summary');
+        const list = document.getElementById('rep-list');
+        if (list) {
+          const createReportCard = (label, heading, summary) => {
+            const card = document.createElement('div');
+            card.className = 'bg-surface-container/45 border border-aged-parchment/15 rounded-lg p-gutter-lg';
+            const eyebrow = document.createElement('span');
+            eyebrow.className = 'font-mono text-mono-sm text-primary';
+            eyebrow.textContent = label;
+            const title = document.createElement('h2');
+            title.className = 'font-headline text-title-md text-aged-parchment mt-1';
+            title.textContent = heading;
+            card.append(eyebrow, title);
+            if (summary) {
+              const detail = document.createElement('p');
+              detail.className = 'font-body text-body-sm text-on-surface-variant mt-2';
+              detail.textContent = summary;
+              card.appendChild(detail);
+            }
+            return card;
+          };
+          list.replaceChildren(
+            createReportCard(
+              'TRANSACTION REPORT',
+              `${data.transactions} transactions`,
+              `${data.approved} successful · ${data.under_review} pending review · ${data.blocked} blocked · ${data.rejected} rejected · Completed transfer value ₹${Number(data.transaction_value?.completed_transfers || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} · All transfer attempts ₹${Number(data.transaction_value?.all_transfers || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+            ),
+            createReportCard(
+              'INVESTIGATION REPORT',
+              `${data.investigations} investigations`,
+              `${data.open_investigations} open investigations`
+            )
+          );
+          const exportCard = createReportCard('EXPORT', 'Stored transactions', '');
+          const exportButton = document.createElement('button');
+          exportButton.id = 'eagle-export';
+          exportButton.type = 'button';
+          exportButton.className = 'mt-3 px-gutter-md py-2 rounded bg-primary text-on-primary';
+          exportButton.textContent = 'Download CSV';
+          exportCard.appendChild(exportButton);
+          list.appendChild(exportCard);
+          document.getElementById('eagle-export')?.addEventListener('click', exportTransactions);
+        }
+        showEagleDialogue('EV30', 'Report values loaded from stored records.');
+      } catch (error) {
+        const list = document.getElementById('rep-list');
+        if (list) list.textContent = `Unable to load persisted report data: ${error.message}`;
+        showEagleDialogue('EV31', error.message);
+      }
+    }
+
+    async function exportTransactions() {
+      try {
+        const response = await fetch('/api/v1/admin/reports/export', { headers: eagleHeaders() });
+        if (!response.ok) throw new Error('Transaction export failed.');
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'eagle-vision-transactions.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+        showEagleDialogue('EV30', 'Transaction export downloaded.');
+      } catch (error) {
+        showEagleDialogue('EV31', error.message);
+      }
+    }
+
+    async function loadHealth() {
+      try {
+        const [models, backend] = await Promise.all([
+          eagleApi('/admin/model-health'),
+          fetch('/health').then(async (response) => {
+            if (!response.ok) throw new Error(`Backend health check failed (${response.status}).`);
+            return response.json();
+          })
+        ]);
+        const list = document.getElementById('health-models');
+        if (list) {
+          list.replaceChildren();
+          Object.entries(models.models || {}).forEach(([name, model]) => {
+            const card = document.createElement('article');
+            card.className = 'bg-surface-container/45 border border-aged-parchment/15 rounded-lg p-gutter-lg';
+            const title = document.createElement('h2');
+            title.className = 'font-headline text-title-md text-aged-parchment capitalize';
+            title.textContent = name === 'lstm' ? 'LSTM Autoencoder' : name === 'graph' ? 'Graph Risk Analysis' : 'XGBoost';
+            const status = document.createElement('p');
+            status.className = `mt-2 font-label text-label-lg ${model.status === 'READY' ? 'text-success' : 'text-warning'}`;
+            status.textContent = model.status || 'UNAVAILABLE';
+            const artifact = document.createElement('p');
+            artifact.className = 'mt-1 font-mono text-mono-sm text-on-surface-variant break-all';
+            artifact.textContent = model.artifact || 'Artifact information unavailable';
+            card.append(title, status, artifact);
+            list.appendChild(card);
+          });
+          if (!Object.keys(models.models || {}).length) {
+            list.textContent = 'No model status is available.';
+          }
+        }
+        setDashboardText('drift-status', backend.status === 'ok'
+          ? 'API responded successfully and the database connectivity check passed. Model accuracy and drift evaluations are not configured.'
+          : 'Backend health check did not report an available service.');
+      } catch (error) {
+        setDashboardText('drift-status', `Health data unavailable: ${error.message}`);
+        const list = document.getElementById('health-models');
+        if (list) list.textContent = `Unable to load model artifact status: ${error.message}`;
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    async function loadAccounts() {
+      try {
+        const select = document.getElementById('account-select');
+        if (!select) return;
+        const selectParent = select.parentElement;
+        let controls = document.getElementById('account-directory-controls');
+        if (!controls) {
+          controls = document.createElement('div');
+          controls.id = 'account-directory-controls';
+          controls.className = 'account-directory-controls';
+          selectParent.insertBefore(controls, select);
+        }
+        controls.replaceChildren();
+        const search = document.createElement('input');
+        search.id = 'account-directory-search';
+        search.type = 'search';
+        search.setAttribute('aria-label', 'Search customer accounts');
+        search.placeholder = 'Search name, account number, or UPI ID';
+        search.className = 'account-directory-search';
+        const statusFilter = document.createElement('select');
+        statusFilter.id = 'account-directory-status';
+        statusFilter.setAttribute('aria-label', 'Filter by account status');
+        [['', 'All statuses'], ['ACTIVE', 'Active'], ['BLOCKED', 'Blocked'], ['UNDER_REVIEW', 'Under review'], ['PENDING_APPROVAL', 'Pending approval']].forEach(([value, label]) => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = label;
+          statusFilter.appendChild(option);
+        });
+        const typeFilter = document.createElement('select');
+        typeFilter.id = 'account-directory-type';
+        typeFilter.setAttribute('aria-label', 'Filter by account type');
+        [['', 'All types'], ['VIRTUAL', 'Virtual']].forEach(([value, label]) => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = label;
+          typeFilter.appendChild(option);
+        });
+        const accountParams = new URLSearchParams(window.location.hash.split('?')[1] || '');
+        search.value = accountParams.get('q') || '';
+        const pager = document.createElement('div');
+        pager.className = 'account-directory-pager';
+        const previous = document.createElement('button');
+        previous.type = 'button';
+        previous.textContent = 'Previous';
+        previous.className = 'account-directory-pager-button';
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.textContent = 'Next';
+        next.className = 'account-directory-pager-button';
+        pager.append(previous, next);
+        controls.append(search, statusFilter, typeFilter, select, pager);
+
+        let offset = 0;
+        const limit = 20;
+        let actionPanel = document.getElementById('account-actions');
+        if (!actionPanel) {
+          actionPanel = document.createElement('div');
+          actionPanel.id = 'account-actions';
+          actionPanel.className = 'account-action-panel';
+          document.getElementById('acc-status-pill')?.parentElement?.appendChild(actionPanel);
+        }
+        let historyPanel = document.getElementById('account-action-history');
+        if (!historyPanel) {
+          historyPanel = document.createElement('section');
+          historyPanel.id = 'account-action-history';
+          historyPanel.className = 'account-history-panel';
+          document.querySelector('#tab-overview')?.parentElement?.appendChild(historyPanel);
+        }
+        let transactionHistoryPanel = document.getElementById('account-transaction-history');
+        if (!transactionHistoryPanel) {
+          transactionHistoryPanel = document.createElement('section');
+          transactionHistoryPanel.id = 'account-transaction-history';
+          transactionHistoryPanel.className = 'account-transaction-panel';
+          document.querySelector('#tab-overview')?.parentElement?.appendChild(transactionHistoryPanel);
+        }
+        const createDetailCell = (label, value) => {
+          const cell = document.createElement('div');
+          cell.className = 'account-detail-cell';
+          const labelElement = document.createElement('span');
+          labelElement.className = 'account-detail-label';
+          labelElement.textContent = label;
+          const valueElement = document.createElement('span');
+          valueElement.className = 'account-detail-value';
+          valueElement.textContent = value === null || value === undefined || value === '' ? '—' : String(value);
+          cell.append(labelElement, valueElement);
+          return cell;
+        };
+        const createDetailGrid = (details) => {
+          const grid = document.createElement('div');
+          grid.className = 'account-record-details';
+          details.forEach(([label, value]) => grid.appendChild(createDetailCell(label, value)));
+          return grid;
+        };
+        const renderAccount = async (accountNumber) => {
+          const account = await eagleApi(`/accounts/${encodeURIComponent(accountNumber)}`);
+          const ownerName = account.owner_display_name || account.owner_username || 'Customer';
+          document.getElementById('acc-name').textContent = ownerName;
+          setDashboardText('acc-initials', ownerName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase());
+          const formattedLedger = `₹${Number(account.balance).toLocaleString('en-IN')}`;
+          const metadata = [
+            ['Account number', account.account_number],
+            ['UPI ID', account.upi_id],
+            ['Customer ID', account.user_id],
+            ['Account type', account.account_type],
+            ['Ledger balance', formattedLedger],
+            ['Risk profile', account.behaviour_profile === 'SIMULATION_CUSTOMER' ? 'Unavailable' : account.behaviour_profile],
+            ['Opened', new Date(account.created_at).toLocaleDateString()]
+          ];
+          if (account.owner_email) metadata.push(['Customer email', account.owner_email]);
+          const meta = document.getElementById('acc-meta');
+          meta.replaceChildren(...metadata.map(([label, value]) => createDetailCell(label, value)));
+          setDashboardText('acc-available-balance', `₹${Number(account.available_balance).toLocaleString('en-IN')}`);
+          setDashboardText('acc-reserved-balance', `₹${Number(account.reserved_balance).toLocaleString('en-IN')}`);
+          setDashboardText('acc-status-metric', account.status);
+          const pill = document.getElementById('acc-status-pill');
+          pill.textContent = account.status;
+          pill.dataset.status = account.status.toLowerCase();
+          actionPanel.replaceChildren();
+          const actionsByStatus = {
+            PENDING_APPROVAL: [
+              ['APPROVE', 'Approve account'],
+              ['UNDER_REVIEW', 'Place under review'],
+              ['BLOCK', 'Block account'],
+              ['FREEZE', 'Freeze account']
+            ],
+            ACTIVE: [
+              ['UNDER_REVIEW', 'Place under review'],
+              ['BLOCK', 'Block account'],
+              ['FREEZE', 'Freeze account']
+            ],
+            UNDER_REVIEW: [
+              ['APPROVE', 'Approve account'],
+              ['BLOCK', 'Block account'],
+              ['FREEZE', 'Freeze account']
+            ],
+            BLOCKED: [
+              ['UNBLOCK', 'Unblock account'],
+              ['FREEZE', 'Freeze account']
+            ],
+            FROZEN: [['UNFREEZE', 'Unfreeze account']],
+            CLOSED: []
+          };
+          const actions = account.behaviour_profile === 'SIMULATION_CUSTOMER'
+            ? []
+            : actionsByStatus[account.status] || [];
+          if (account.behaviour_profile === 'SIMULATION_CUSTOMER') {
+            const note = document.createElement('p');
+            note.className = 'account-empty-state';
+            note.textContent = 'Account controls are unavailable for this account.';
+            actionPanel.appendChild(note);
+          }
+          actions.forEach(([action, label]) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = `account-action-button account-action-${action.toLowerCase()}`;
+            button.textContent = label;
+            button.addEventListener('click', async () => {
+              const reason = window.prompt(`Enter a reason to ${label.toLowerCase()}:`);
+              if (!reason || reason.trim().length < 3) return;
+              if (!window.confirm(`${label}? The change will be recorded in account history.`)) return;
+              button.disabled = true;
+              button.textContent = 'Saving...';
+              try {
+                await eagleApi(`/accounts/${encodeURIComponent(account.account_number)}/actions`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ action, reason: reason.trim(), confirmed: true })
+                });
+                await renderAccount(account.account_number);
+              } catch (error) {
+                button.disabled = false;
+                button.textContent = label;
+                showEagleDialogue('EV24', error.message);
+              }
+            });
+            actionPanel.appendChild(button);
+          });
+          const events = await eagleApi(`/accounts/${encodeURIComponent(accountNumber)}/actions`);
+          historyPanel.replaceChildren();
+          const heading = document.createElement('h2');
+          heading.className = 'font-headline text-title-md text-aged-parchment';
+          heading.textContent = 'Account action history';
+          historyPanel.appendChild(heading);
+          const historyList = document.createElement('div');
+          historyList.className = 'account-record-list';
+          events.forEach((event) => {
+            const details = event.details || {};
+            const row = document.createElement('article');
+            row.className = 'account-record-row';
+            const rowHeading = document.createElement('div');
+            rowHeading.className = 'account-record-heading';
+            const title = document.createElement('h3');
+            title.className = 'account-record-title';
+            title.textContent = event.action.replace('ACCOUNT_', '').replace(/_/g, ' ');
+            rowHeading.appendChild(title);
+            row.append(rowHeading, createDetailGrid([
+              ['Staff member', details.actor_username || 'Staff'],
+              ['Previous status', details.previous_status],
+              ['Current status', details.new_status],
+              ['Action time', new Date(event.created_at).toLocaleString()],
+              ['Reason', details.reason]
+            ]));
+            historyList.appendChild(row);
+          });
+          if (!events.length) {
+            const empty = document.createElement('p');
+            empty.className = 'account-empty-state';
+            empty.textContent = 'No account actions recorded.';
+            historyList.appendChild(empty);
+          }
+          historyPanel.appendChild(historyList);
+          const transactions = await eagleApi(`/accounts/${encodeURIComponent(accountNumber)}/transactions?limit=20`);
+          transactionHistoryPanel.replaceChildren();
+          const transactionHeading = document.createElement('h2');
+          transactionHeading.className = 'font-headline text-title-md text-aged-parchment';
+          transactionHeading.textContent = 'Recent account transactions';
+          transactionHistoryPanel.appendChild(transactionHeading);
+          const transactionList = document.createElement('div');
+          transactionList.className = 'account-record-list';
+          transactions.forEach((transaction) => {
+            const counterparty = transaction.sender_account_number === accountNumber
+              ? `${transaction.receiver_display_name || 'Unknown Customer'} — ${transaction.receiver_account_number}`
+              : transaction.sender_account_number
+                ? `${transaction.sender_display_name || 'Unknown Customer'} — ${transaction.sender_account_number}`
+                : 'Virtual funding source';
+            const row = document.createElement('article');
+            row.className = 'account-record-row';
+            const rowHeading = document.createElement('div');
+            rowHeading.className = 'account-record-heading';
+            const reference = document.createElement('h3');
+            reference.className = 'account-record-title';
+            reference.textContent = transaction.reference;
+            const status = document.createElement('span');
+            status.className = 'account-status-pill';
+            status.textContent = transaction.status;
+            status.dataset.status = transaction.status.toLowerCase();
+            rowHeading.append(reference, status);
+            row.append(rowHeading, createDetailGrid([
+              ['Type', transaction.transaction_type],
+              ['Amount', `₹${Number(transaction.amount).toLocaleString('en-IN')}`],
+              ['Counterparty', counterparty],
+              ['Date and time', new Date(transaction.created_at).toLocaleString()]
+            ]));
+            transactionList.appendChild(row);
+          });
+          if (!transactions.length) {
+            const empty = document.createElement('p');
+            empty.className = 'account-empty-state';
+            empty.textContent = 'No account transactions recorded.';
+            transactionList.appendChild(empty);
+          }
+          transactionHistoryPanel.appendChild(transactionList);
+        };
+        let searchTimer = null;
+        const loadPage = async () => {
+          select.replaceChildren();
+          const loading = document.createElement('option');
+          loading.value = '';
+          loading.textContent = 'Loading customer accounts...';
+          select.appendChild(loading);
+          const params = new URLSearchParams({
+            limit: String(limit),
+            offset: String(offset)
+          });
+          if (search.value.trim()) params.set('query', search.value.trim());
+          if (statusFilter.value) params.set('status', statusFilter.value);
+          if (typeFilter.value) params.set('account_type', typeFilter.value);
+          try {
+            const accounts = await eagleApi(`/accounts?${params.toString()}`);
+            select.replaceChildren();
+            if (!accounts.length) {
+              const empty = document.createElement('option');
+              empty.value = '';
+              empty.textContent = 'No accounts found';
+              select.appendChild(empty);
+              document.getElementById('acc-name').textContent = 'No matching account';
+              document.getElementById('acc-meta').textContent = 'Try a different search or filter.';
+              const statusPill = document.getElementById('acc-status-pill');
+              statusPill.textContent = 'No account';
+              statusPill.dataset.status = '';
+              setDashboardText('acc-available-balance', '—');
+              setDashboardText('acc-reserved-balance', '—');
+              setDashboardText('acc-status-metric', '—');
+              actionPanel.replaceChildren();
+              historyPanel.replaceChildren();
+              const historyHeading = document.createElement('h2');
+              historyHeading.className = 'font-headline text-title-md text-aged-parchment';
+              historyHeading.textContent = 'Account action history';
+              const historyEmpty = document.createElement('p');
+              historyEmpty.className = 'account-empty-state';
+              historyEmpty.textContent = 'No account is selected.';
+              historyPanel.append(historyHeading, historyEmpty);
+              transactionHistoryPanel.replaceChildren();
+              const transactionHeading = document.createElement('h2');
+              transactionHeading.className = 'font-headline text-title-md text-aged-parchment';
+              transactionHeading.textContent = 'Recent account transactions';
+              const transactionEmpty = document.createElement('p');
+              transactionEmpty.className = 'account-empty-state';
+              transactionEmpty.textContent = 'No account is selected.';
+              transactionHistoryPanel.append(transactionHeading, transactionEmpty);
+              previous.disabled = offset === 0;
+              next.disabled = true;
+              return;
+            }
+            accounts.forEach((account) => {
+              const option = document.createElement('option');
+              option.value = account.account_number;
+              option.textContent = `${account.owner_display_name || account.owner_username || 'Unknown Customer'} — ${account.account_number}`;
+              select.appendChild(option);
+            });
+            const requestedAccount = accountParams.get('q');
+            select.value = accounts.some((account) => account.account_number === requestedAccount)
+              ? requestedAccount
+              : accounts[0].account_number;
+            previous.disabled = offset === 0;
+            next.disabled = accounts.length < limit;
+            await renderAccount(select.value);
+          } catch (error) {
+            select.replaceChildren();
+            const failed = document.createElement('option');
+            failed.value = '';
+            failed.textContent = 'Unable to load accounts';
+            select.appendChild(failed);
+            showEagleDialogue('EV27', error.message);
+          }
+        };
+        search.addEventListener('input', () => {
+          window.clearTimeout(searchTimer);
+          searchTimer = window.setTimeout(() => {
+            offset = 0;
+            loadPage();
+          }, 300);
+        });
+        statusFilter.addEventListener('change', () => {
+          offset = 0;
+          loadPage();
+        });
+        typeFilter.addEventListener('change', () => {
+          offset = 0;
+          loadPage();
+        });
+        previous.addEventListener('click', () => {
+          offset = Math.max(0, offset - limit);
+          loadPage();
+        });
+        next.addEventListener('click', () => {
+          offset += limit;
+          loadPage();
+        });
+        select.addEventListener('change', () => {
+          renderAccount(select.value).catch((error) => showEagleDialogue('EV27', error.message));
+        });
+        await loadPage();
+      } catch (error) {
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    async function loadNotifications() {
+      try {
+        const investigations = await eagleApi('/investigations');
+        const open = investigations.filter((item) => item.status === 'OPEN' || item.status === 'ESCALATED');
+        const list = document.getElementById('adm-notifications');
+        if (list) {
+          list.replaceChildren();
+          if (open.length) {
+            open.forEach((item) => {
+              const row = document.createElement('div');
+              row.className = 'notif-row p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex justify-between text-body-sm';
+              const text = document.createElement('span');
+              text.textContent = `Investigation EV-${item.id} · Transaction ${item.transaction_id.slice(0, 8)}`;
+              const status = document.createElement('span');
+              status.className = 'font-mono text-on-error-container';
+              status.textContent = item.evidence?.priority === 'HIGH'
+                ? 'HIGH PRIORITY · OPEN'
+                : 'OPEN';
+              row.append(text, status);
+              list.appendChild(row);
+            });
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'notif-row p-gutter-sm rounded bg-surface-container-low border border-outline-variant text-body-sm';
+            empty.textContent = 'No open investigation alerts.';
+            list.appendChild(empty);
+          }
+        }
+      } catch (error) {
+        showEagleDialogue('EV27', error.message);
+      }
+    }
+
+    let activeRenderId = 0;
+    let transactionPollTimer = null;
+
+    function normalizeViewportClasses(container) {
+      container.querySelectorAll('[data-stitch-vh]').forEach((element) => {
+        const mapping = element.getAttribute('data-stitch-vh') || '';
+        const separator = mapping.indexOf('===');
+        if (separator <= 0) return;
+        const sourceClass = mapping.slice(0, separator);
+        const replacementClass = mapping.slice(separator + 3);
+        if (!sourceClass || !replacementClass) return;
+        if (element.classList.contains(sourceClass)) {
+          element.classList.replace(sourceClass, replacementClass);
+        }
+        element.removeAttribute('data-stitch-vh');
+      });
+    }
+
+    async     function renderEagleRouteState(app, message, isError = false) {
+      const state = document.createElement('section');
+      state.className = 'min-h-screen flex flex-col items-center justify-center gap-4 p-6 text-center bg-surface text-on-surface';
+      const status = document.createElement('p');
+      status.className = isError ? 'text-error' : 'text-on-surface-variant';
+      status.setAttribute('role', isError ? 'alert' : 'status');
+      status.textContent = message;
+      state.appendChild(status);
+      if (isError) {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'rounded bg-primary px-5 py-3 text-on-primary';
+        retry.textContent = 'Retry';
+        retry.addEventListener('click', renderRoute);
+        const signIn = document.createElement('a');
+        signIn.href = '#/login';
+        signIn.className = 'rounded border border-outline px-5 py-3 text-aged-parchment';
+        signIn.textContent = 'Go to sign in';
+        state.append(retry, signIn);
+      }
+      app.replaceChildren(state);
+    }
+
+    async function renderRoute() {
+      const route = routeName();
+      const renderId = ++activeRenderId;
+      const app = document.getElementById('eagle-vision-app');
+      app.dataset.route = route;
+      if (!['landing', 'login'].includes(route) && !sessionStorage.getItem('eagle-vision.access-token')) {
+        stopEagleLiveEvents();
+        renderEagleRouteState(app, 'Sign in is required. Redirecting to the investigator sign-in page.');
+        window.location.hash = '/login';
+        return;
+      }
+      if (route === 'landing' || route === 'login') {
+        stopEagleLiveEvents();
+      }
+      const compactViewport = route === 'landing' || route === 'login';
+      document.documentElement.style.overflow = compactViewport ? 'hidden' : '';
+      document.body.style.height = compactViewport ? '100dvh' : '';
+      document.body.style.overflow = compactViewport ? 'hidden' : '';
+      app.style.height = compactViewport ? '100dvh' : '';
+      app.style.minHeight = compactViewport ? '0' : '';
+      app.style.overflow = compactViewport ? 'hidden' : '';
+      renderEagleRouteState(
+        app,
+        ['landing', 'login'].includes(route) ? 'Loading Eagle Vision AI...' : 'Verifying investigator access...'
+      );
+      try {
+        if (!['landing', 'login'].includes(route)) {
+          const profile = await eagleApi('/auth/me');
+          if (renderId !== activeRenderId) return;
+          if (!profileResponseRole(profile)) {
+            sessionStorage.removeItem('eagle-vision.access-token');
+            stopEagleLiveEvents();
+            renderEagleRouteState(app, 'Investigator access is required. Redirecting to sign in.');
+            window.location.hash = '/login';
+            return;
+          }
+        }
+        const response = await fetch('./' + eagleRoutes[route] + '/code.html', { cache: 'no-store' });
+        if (renderId !== activeRenderId) return;
+        if (!response.ok) throw new Error('Eagle Vision page could not be loaded.');
+        const text = await response.text();
+        const parsed = new DOMParser().parseFromString(text, 'text/html');
+        normalizeViewportClasses(parsed.body);
+
+        document.querySelectorAll('[data-eagle-route-head]').forEach((node) => node.remove());
+        parsed.head.childNodes.forEach((node) => {
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          if (node.tagName === 'TITLE' || node.tagName === 'META') return;
+          if (node.tagName === 'SCRIPT' && node.src) return;
+          const copied = document.importNode(node, true);
+          copied.setAttribute('data-eagle-route-head', route);
+          document.head.appendChild(copied);
+        });
+
+        app.replaceChildren(...Array.from(parsed.body.childNodes).map((node) => document.importNode(node, true)));
+        rewriteLinks(app, route);
+        executeScripts(app);
+        document.title = 'Eagle Vision AI - ' + route.charAt(0).toUpperCase() + route.slice(1);
+        window.scrollTo(0, 0);
+        if (route === 'login') installLogin();
+        if (route === 'dashboard') {
+          loadDashboard();
+        }
+        if (route === 'transactions') {
+          window.selectedTransactionId = null;
+          loadTransactions();
+        }
+        if (route === 'investigations') loadInvestigations();
+        if (route === 'rag') loadRag();
+        if (route === 'graph') loadGraph();
+        if (route === 'ai') loadAi();
+        if (route === 'reports') loadReports();
+        if (route === 'health') loadHealth();
+        if (route === 'accounts') loadAccounts();
+        if (route === 'notifications') loadNotifications();
+        if (route !== 'login' && route !== 'landing') startEagleLiveEvents();
+        if (transactionPollTimer) clearInterval(transactionPollTimer);
+        transactionPollTimer = null;
+        if (route === 'dashboard' || route === 'transactions' || route === 'investigations' || route === 'notifications') {
+          transactionPollTimer = setInterval(() => {
+            if (routeName() === 'transactions') loadTransactions();
+            if (routeName() === 'investigations') loadInvestigations();
+            if (routeName() === 'notifications') loadNotifications();
+          }, 10000);
+        }
+      } catch (error) {
+        if (renderId !== activeRenderId) return;
+        renderEagleRouteState(app, `Eagle Vision could not load this page: ${error.message}`, true);
+      }
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+    if (!window.location.hash) window.location.replace('#/landing');
+    else renderRoute();
+  </script>
+</body>
+</html>

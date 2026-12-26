@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vice Banks</title>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'neon-pink': '#FF2E93',
+            'neon-cyan': '#00E5FF',
+            'sunset-gold': '#FFB703',
+            success: '#00E676',
+            'light-primary': '#B40063',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#E1037D',
+            'light-on-primary-container': '#FFFBFF',
+            'light-secondary': '#006875',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#00E3FD',
+            'light-on-secondary-container': '#00616D',
+            'light-tertiary': '#7A5500',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#996C00',
+            'light-on-tertiary-container': '#FFFBFF',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-background': '#FDF7FF',
+            'light-on-background': '#1D1830',
+            'light-surface': '#FDF7FF',
+            'light-surface-container-low': '#F7F1FF',
+            'light-surface-container': '#F2EBFF',
+            'light-surface-container-high': '#ECE4FF',
+            'light-surface-container-highest': '#E7DEFF',
+            'light-on-surface': '#1D1830',
+            'light-on-surface-variant': '#5A3F48',
+            'light-outline': '#8E6F78',
+            'light-outline-variant': '#E2BDC7',
+            'dark-primary': '#FFB0C9',
+            'dark-on-primary': '#640034',
+            'dark-primary-container': '#FF4799',
+            'dark-on-primary-container': '#4C0026',
+            'dark-secondary': '#BDF4FF',
+            'dark-on-secondary': '#00363D',
+            'dark-secondary-container': '#00E3FD',
+            'dark-on-secondary-container': '#00616D',
+            'dark-tertiary': '#FFBA27',
+            'dark-on-tertiary': '#422C00',
+            'dark-tertiary-container': '#BD8700',
+            'dark-on-tertiary-container': '#302000',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-background': '#151028',
+            'dark-on-background': '#E7DEFF',
+            'dark-surface': '#151028',
+            'dark-surface-container-lowest': '#0F0A22',
+            'dark-surface-container-low': '#1D1830',
+            'dark-surface-container': '#211C35',
+            'dark-surface-container-high': '#2C2640',
+            'dark-surface-container-highest': '#36314B',
+            'dark-on-surface': '#E7DEFF',
+            'dark-on-surface-variant': '#E2BDC7',
+            'dark-outline': '#A98891',
+            'dark-outline-variant': '#5A3F48'
+          },
+          borderRadius: { sm: '6px', DEFAULT: '12px', md: '16px', lg: '24px', xl: '32px', full: '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', section: '64px', 'page-margin': '24px' },
+          fontFamily: {
+            display: ['"Alatsi"', 'sans-serif'],
+            headline: ['"Alatsi"', 'sans-serif'],
+            title: ['"Instrument Sans"', 'sans-serif'],
+            body: ['"Instrument Sans"', 'sans-serif'],
+            label: ['"Instrument Sans"', 'sans-serif'],
+            mono: ['"Red Hat Mono"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '400' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+            'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+            'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }]
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '450ms',
+            'card-tilt': '250ms'
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'card-tilt': '0ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+            'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)'
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+    #vice-banks-app {
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+    #vice-banks-app[data-route="landing"] {
+      height: 100vh;
+      height: 100svh;
+      min-height: 0;
+      overflow: hidden;
+    }
+    #vice-banks-app[data-route="landing"] #hero {
+      height: 100vh;
+      height: 100svh;
+      min-height: 100vh !important;
+      min-height: 100svh !important;
+      box-sizing: border-box;
+      padding-bottom: clamp(5rem, 12vh, 7rem);
+    }
+    #vice-banks-app[data-route="landing"] #hero img[alt="Vice Banks Financial Corp. Emblem"] {
+      width: min(24rem, 42svh, 82vw) !important;
+      height: auto !important;
+      max-height: 42svh;
+      object-fit: contain;
+    }
+    #vice-banks-app[data-route="landing"] #hero .guy-enter {
+      left: -1vw;
+    }
+    #vice-banks-app[data-route="landing"] #hero .logo-zoom-enter,
+    #vice-banks-app[data-route="landing"] #hero .cta-stagger-enter {
+      position: relative;
+      top: clamp(1.25rem, 4vh, 2.5rem);
+    }
+    @media (min-width: 768px) {
+      #vice-banks-app[data-route="landing"] #hero .guy-enter img {
+        width: min(24vw, 20rem) !important;
+      }
+    }
+    @media (max-width: 767px) {
+      #vice-banks-app[data-route="landing"] #hero .guy-enter img {
+        width: min(24vw, 9rem) !important;
+      }
+      #vice-banks-app[data-route="landing"] #hero img[alt="Vice Banks Financial Corp. Emblem"] {
+        width: min(76vw, 42svh) !important;
+        max-height: 42svh;
+      }
+    }
+    @media (max-height: 700px) {
+      #vice-banks-app[data-route="landing"] #hero {
+        padding-bottom: 4rem;
+      }
+      #vice-banks-app[data-route="landing"] #hero img[alt="Vice Banks Financial Corp. Emblem"] {
+        width: min(24rem, 42svh, 76vw) !important;
+        max-height: 42svh;
+      }
+    }
+    #vice-banks-app[data-route="auth"] {
+      height: 100vh;
+      height: 100svh;
+      min-height: 0;
+      overflow: hidden;
+    }
+    #vice-banks-app[data-route="auth"] > main {
+      height: 100vh;
+      height: 100svh;
+      min-height: 100vh !important;
+      min-height: 100svh !important;
+      box-sizing: border-box;
+      padding: 0.5rem 1.5rem 6.75rem;
+    }
+    @media (max-height: 900px) {
+      #vice-banks-app[data-route="auth"] #authCard {
+        gap: 1rem;
+        padding: 1rem;
+      }
+      #vice-banks-app[data-route="auth"] #authCard img {
+        width: 4rem;
+        height: 4rem;
+      }
+      #vice-banks-app[data-route="auth"] #authCard form { gap: 0.75rem; }
+      #vice-banks-app[data-route="auth"] #authCard form input { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+      #vice-banks-app[data-route="auth"] #authCard button[type="submit"] { margin-top: 0; padding-top: 0.625rem; padding-bottom: 0.625rem; }
+      #vice-banks-app[data-route="auth"] #authCard.has-error {
+        gap: 0.75rem;
+        padding: 0.75rem;
+      }
+      #vice-banks-app[data-route="auth"] #authCard.has-error img {
+        width: 3rem;
+        height: 3rem;
+      }
+      #vice-banks-app[data-route="auth"] #authCard #authMessage:not(.hidden) {
+        margin: 0;
+        padding: 0.375rem 0.5rem;
+        font-size: 0.75rem;
+        line-height: 1rem;
+      }
+      #vice-banks-app[data-route="auth"] #authCard.is-signup {
+        gap: 0.75rem;
+        padding: 0.875rem;
+      }
+      #vice-banks-app[data-route="auth"] #authCard.is-signup img {
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+    }
+    @media (max-height: 820px) {
+      #vice-banks-app[data-route="auth"] #authCard {
+        gap: 0.75rem;
+        padding: 0.75rem;
+      }
+      #vice-banks-app[data-route="auth"] #authCard img {
+        width: 3rem;
+        height: 3rem;
+      }
+      #vice-banks-app[data-route="auth"] #authCard form { gap: 0.5rem; }
+      #vice-banks-app[data-route="auth"] #authCard form input { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+      #vice-banks-app[data-route="auth"] #authCard button[type="submit"] { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    }
+    #vice-banks-app[data-route]:not([data-route="landing"]):not([data-route="auth"]) {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #5A3F48 transparent;
+    }
+    #vice-banks-app[data-route]:not([data-route="landing"]):not([data-route="auth"]) > [data-stitch-vh] > main {
+      gap: clamp(1rem, 1.4vw, 1.25rem);
+      padding: clamp(1rem, 1.7vw, 1.5rem);
+    }
+    #vice-banks-app[data-route]:not([data-route="landing"]):not([data-route="auth"])::-webkit-scrollbar {
+      width: 6px;
+    }
+    #vice-banks-app[data-route]:not([data-route="landing"]):not([data-route="auth"])::-webkit-scrollbar-thumb {
+      background: #5A3F48;
+      border-radius: 9999px;
+    }
+    #vice-banks-app .recent-transaction-list {
+      max-height: 17rem;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #5A3F48 transparent;
+    }
+    #vice-banks-app .recent-transaction-list > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #vice-banks-app .recent-transaction-list:focus-visible {
+      outline: 2px solid #00E5FF;
+      outline-offset: 3px;
+    }
+    #vice-banks-app .recent-transaction-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    #vice-banks-app .recent-transaction-list::-webkit-scrollbar-thumb {
+      background: #5A3F48;
+      border-radius: 9999px;
+    }
+    @media (max-width: 640px) {
+      #vice-banks-app .recent-transaction-list {
+        max-height: 15rem;
+      }
+    }
+    #vice-banks-app[data-route]:not([data-route="landing"]):not([data-route="auth"]) > [data-stitch-vh] {
+      min-height: 100dvh !important;
+    }
+    #vice-banks-app > .vice-route-state {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: #151028;
+      color: #E7DEFF;
+      font-family: "Instrument Sans", sans-serif;
+      text-align: center;
+    }
+    #vice-banks-app > .vice-route-state button,
+    #vice-banks-app > .vice-route-state a {
+      min-height: 44px;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 9999px;
+      color: #BDF4FF;
+    }
+    #vice-banks-app form button[type="submit"] {
+      width: auto !important;
+      max-width: 280px;
+      min-height: 44px;
+      align-self: flex-start;
+    }
+    #vice-banks-app {
+      overflow-x: hidden;
+    }
+    @media (max-width: 640px) {
+      #vice-banks-app form button[type="submit"] {
+        width: 100% !important;
+        max-width: none;
+        align-self: stretch;
+      }
+    }
+    #vice-banks-app button,
+    #vice-banks-app a {
+      -webkit-tap-highlight-color: transparent;
+    }
+    #vice-banks-app button {
+      font-weight: 600;
+      transition: box-shadow 180ms ease, filter 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    #vice-banks-app button[class~="bg-dark-primary-container"],
+    #vice-banks-app a[class~="bg-dark-primary-container"] {
+      background: #FF4799 !important;
+      border: 1px solid rgba(255, 46, 147, 0.7);
+      box-shadow: 0 4px 14px rgba(255, 46, 147, 0.18);
+      color: #4C0026 !important;
+    }
+    #vice-banks-app button[class*="border-neon-pink"]:not([class~="bg-dark-primary-container"]) {
+      background-color: rgba(255, 46, 147, 0.14);
+      border-color: rgba(255, 46, 147, 0.5);
+      color: #FFB0C9;
+    }
+    #vice-banks-app button[class*="border-neon-cyan"]:not([class~="bg-dark-primary-container"]) {
+      background-color: rgba(0, 229, 255, 0.12);
+      border-color: rgba(0, 229, 255, 0.48);
+      color: #BDF4FF;
+    }
+    #vice-banks-app input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #vice-banks-app select,
+    #vice-banks-app textarea {
+      color: #E7DEFF !important;
+      caret-color: #00E5FF;
+      background-color: #0F0A22 !important;
+      border-color: rgba(90, 63, 72, 0.9) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+    #vice-banks-app input::placeholder,
+    #vice-banks-app textarea::placeholder {
+      color: #B7A8C8 !important;
+      opacity: 1;
+    }
+    #vice-banks-app select option {
+      background: #211C35;
+      color: #E7DEFF;
+    }
+    #vice-banks-app input[type="checkbox"],
+    #vice-banks-app input[type="radio"] {
+      accent-color: #FF2E93;
+    }
+    #vice-banks-app [class~="bg-dark-surface-container/75"] {
+      background-color: rgba(33, 28, 53, 0.75) !important;
+    }
+    #vice-banks-app[data-route="auth"] #authCard {
+      background-color: rgba(15, 10, 34, 0.55) !important;
+    }
+    #vice-banks-app button:not([class*="h-8"]):not([class*="h-10"]):not([class*="py-1"]) {
+      min-height: 2.75rem;
+    }
+    #vice-banks-app button:not(:disabled):hover,
+    #vice-banks-app a[class~="bg-dark-primary-container"]:hover {
+      filter: brightness(1.12);
+    }
+    #vice-banks-app button:disabled {
+      cursor: not-allowed;
+      filter: saturate(0.55);
+      opacity: 0.62;
+    }
+    #vice-banks-app button:focus-visible,
+    #vice-banks-app a:focus-visible,
+    #vice-banks-app input:focus-visible,
+    #vice-banks-app select:focus-visible,
+    #vice-banks-app textarea:focus-visible {
+      outline: 2px solid #00E5FF;
+      outline-offset: 3px;
+    }
+    @media (max-height: 680px) {
+      #vice-banks-app[data-route="auth"] > main {
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+    }
+    #vice-banks-loader {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #151028;
+      color: #E7DEFF;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    #viceBanksDialogueOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 10, 34, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+    #viceBanksDialogueOverlay.open { display: flex; }
+    #viceBanksDialogueOverlay .vb-popup-frame {
+      width: min(980px, calc(100vw - 48px));
+      max-height: calc(100svh - 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #viceBanksDialogueOverlay .vb-popup-frame > div:first-child {
+      margin-right: 0 !important;
+    }
+    @media (max-width: 640px) {
+      #viceBanksDialogueOverlay {
+        padding: 12px;
+      }
+      #viceBanksDialogueOverlay .vb-popup-frame {
+        width: min(440px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      #viceBanksDialogueOverlay .vb-popup-frame > div:first-child {
+        flex: 0 0 auto !important;
+        margin: 0 !important;
+      }
+      #viceBanksDialogueOverlay .vb-popup-frame > div:first-child img {
+        width: 100px !important;
+        max-height: 18dvh !important;
+      }
+      #viceBanksDialogueOverlay .vb-popup-frame > div:last-child {
+        width: 100% !important;
+        max-height: none !important;
+        box-sizing: border-box;
+        overflow: visible !important;
+        padding: clamp(1rem, 4vw, 1.25rem) !important;
+        border-radius: 18px !important;
+      }
+      #viceBanksDialogueOverlay .vb-popup-frame > div:last-child > p:nth-of-type(2) {
+        font-size: clamp(1rem, 4vw, 1.125rem) !important;
+        line-height: 1.45 !important;
+      }
+      #viceBanksDialogueOverlay .vb-popup-frame > div:last-child > div:last-child {
+        flex-wrap: wrap;
+      }
+      #viceBanksDialogueOverlay .vb-popup-frame > div:last-child button {
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="vice-banks-app" class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-neon-pink selection:text-dark-on-primary-container">
+    <div id="vice-banks-loader">Loading Vice Banks...</div>
+  </main>
+
+  <script>
+    window.VICE_BANKS_API_BASE_URL = '/api/v1';
+
+    const routes = {
+      landing: 'vice_banks_animated_3d_landing_page',
+      welcome: 'vice_banks_sign_in_sign_up',
+      auth: 'vice_banks_sign_in_sign_up',
+      dashboard: 'vice_banks_dashboard',
+      transfer: 'vice_banks_transfer_money',
+      deposit: 'vice_banks_transfer_money',
+      transactions: 'vice_banks_transactions',
+      account: 'vice_banks_account_details',
+      profile: 'vice_banks_profile',
+      notifications: 'vice_banks_notifications',
+      security: 'vice_banks_security',
+      support: 'vice_banks_help_support'
+    };
+
+    function routeName() {
+      const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+      return routes[hash] ? hash : 'landing';
+    }
+
+    let viceEventController = null;
+    let viceEventPollTimer = null;
+    const storedViceEventSequence = Number(sessionStorage.getItem('vb.event-sequence') || 0);
+    let viceEventSequence = Number.isSafeInteger(storedViceEventSequence) && storedViceEventSequence >= 0
+      ? storedViceEventSequence
+      : 0;
+    sessionStorage.setItem('vb.event-sequence', String(viceEventSequence));
+    const viceDeliveredEventIds = new Set(
+      JSON.parse(sessionStorage.getItem('vb.delivered-event-ids') || '[]')
+    );
+
+    function rememberViceEvent(eventId) {
+      if (!eventId || viceDeliveredEventIds.has(eventId)) return false;
+      viceDeliveredEventIds.add(eventId);
+      const values = Array.from(viceDeliveredEventIds).slice(-200);
+      sessionStorage.setItem('vb.delivered-event-ids', JSON.stringify(values));
+      return true;
+    }
+
+    function handleViceAccountEvent(event) {
+      let data = {};
+      try {
+        data = JSON.parse(event.data);
+      } catch (_error) {
+        return;
+      }
+      const sequenceId = Number(data.sequence_id);
+      if (Number.isSafeInteger(sequenceId) && sequenceId >= 0) {
+        viceEventSequence = Math.max(viceEventSequence, sequenceId);
+        sessionStorage.setItem('vb.event-sequence', String(viceEventSequence));
+      }
+      if (!rememberViceEvent(data.event_id)) return;
+      const type = data.event_type;
+      if (type === 'deposit.completed') {
+        window.dispatchEvent(new CustomEvent('vice-banks:deposit-completed', {
+          detail: data.payload
+        }));
+        return;
+      }
+      if (type.startsWith('transaction.')) {
+        window.dispatchEvent(new CustomEvent('vice-banks:transaction-update', {
+          detail: data.payload
+        }));
+        return;
+      }
+      if (type === 'account.blocked') {
+        showViceBanksDialogue('VB24', 'Account Restricted');
+      } else if (type === 'account.frozen') {
+        showViceBanksDialogue('VB25', 'Account Temporarily Frozen');
+      } else if (type === 'account.unblocked') {
+        showViceBanksDialogue('VB26', 'Account Access Restored');
+      } else if (type === 'account.unfrozen') {
+        showViceBanksDialogue('VB27', 'Account Unfrozen');
+      }
+      if (type.startsWith('account.')) {
+        window.dispatchEvent(new CustomEvent('vice-banks:account-status', {
+          detail: data.payload
+        }));
+      }
+    }
+
+    async function reconcileViceEvents(token, signal) {
+      try {
+        const response = await fetch(
+          `/api/v1/events/recent?since_id=${viceEventSequence}&limit=500`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+            signal
+          }
+        );
+        if (!response.ok) throw new Error(`Event reconciliation failed (${response.status}).`);
+        const events = await response.json();
+        events.forEach((event) => handleViceAccountEvent({
+          data: JSON.stringify(event)
+        }));
+        window.dispatchEvent(new CustomEvent('vice-banks:event-reconciled'));
+      } catch (_error) {
+        if (signal.aborted) return;
+        window.dispatchEvent(new CustomEvent('vice-banks:event-reconciliation-error', {
+          detail: { message: _error.message || 'Live event reconciliation failed.' }
+        }));
+        reconcileViceNotifications(signal);
+      }
+    }
+
+    async function reconcileViceNotifications(signal) {
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      if (!token) return;
+      try {
+        const response = await fetch('/api/v1/notifications/me', {
+          headers: { Authorization: `Bearer ${token}` },
+          signal
+        });
+        if (!response.ok) return;
+        const notifications = await response.json();
+        updateViceNotificationBadge(notifications);
+        for (const notification of notifications) {
+          if (notification.is_read) continue;
+          const eventType = notification.payload?.event_type;
+          if (!eventType?.startsWith('account.')) continue;
+          const syntheticId = `notification:${notification.id}`;
+          if (!rememberViceEvent(syntheticId)) continue;
+          if (eventType === 'account.blocked') showViceBanksDialogue('VB24', 'Account Restricted');
+          else if (eventType === 'account.frozen') showViceBanksDialogue('VB25', 'Account Temporarily Frozen');
+          else if (eventType === 'account.unblocked') showViceBanksDialogue('VB26', 'Account Access Restored');
+          else if (eventType === 'account.unfrozen') showViceBanksDialogue('VB27', 'Account Unfrozen');
+          break;
+        }
+      } catch (_error) {
+        if (signal && signal.aborted) return;
+        // Reconciliation will retry with the polling interval.
+      }
+    }
+
+    function updateViceNotificationBadge(notifications) {
+      const badge = document.getElementById('navUnreadBadge');
+      if (!badge) return;
+      const unreadCount = notifications.filter((notification) => !notification.is_read).length;
+      badge.textContent = unreadCount ? String(unreadCount) : '';
+      badge.classList.toggle('hidden', unreadCount === 0);
+    }
+
+    async function startViceLiveEvents() {
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      if (!token) return;
+      if (viceEventController) viceEventController.abort();
+      const controller = new AbortController();
+      viceEventController = controller;
+      if (!viceEventPollTimer) {
+        viceEventPollTimer = setInterval(
+          () => reconcileViceNotifications(
+            viceEventController ? viceEventController.signal : undefined
+          ),
+          15000
+        );
+      }
+      reconcileViceNotifications(controller.signal);
+      reconcileViceEvents(token, controller.signal);
+      let retryDelay = 1000;
+      while (!controller.signal.aborted) {
+        try {
+          const response = await fetch(
+            `/api/v1/events/stream?since_id=${viceEventSequence}`,
+            {
+              headers: { Authorization: `Bearer ${token}` },
+              signal: controller.signal
+            }
+          );
+          if (response.status === 401) {
+            sessionStorage.removeItem('eagle-vision.access-token');
+            window.location.hash = '/auth';
+            return;
+          }
+          if (!response.ok || !response.body) {
+            throw new Error(`Event stream unavailable (${response.status}).`);
+          }
+          retryDelay = 1000;
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+          while (!controller.signal.aborted) {
+            const chunk = await reader.read();
+            if (chunk.done) throw new Error('Event stream ended.');
+            buffer += decoder.decode(chunk.value, { stream: true });
+            let boundary = buffer.indexOf('\n\n');
+            while (boundary >= 0) {
+              const frame = buffer.slice(0, boundary);
+              buffer = buffer.slice(boundary + 2);
+              const dataLines = frame.split(/\r?\n/)
+                .filter((line) => line.startsWith('data:'))
+                .map((line) => line.slice(5).trim());
+              if (dataLines.length) {
+                handleViceAccountEvent({ data: dataLines.join('\n') });
+              }
+              boundary = buffer.indexOf('\n\n');
+            }
+          }
+        } catch (_error) {
+          if (controller.signal.aborted) return;
+          await reconcileViceEvents(token, controller.signal);
+          await new Promise((resolve) => setTimeout(resolve, retryDelay));
+          retryDelay = Math.min(retryDelay * 2, 30000);
+        }
+      }
+    }
+
+    window.addEventListener('vice-banks:retry-events', startViceLiveEvents);
+
+    function stopViceLiveEvents() {
+      if (viceEventController) {
+        viceEventController.abort();
+        viceEventController = null;
+      }
+      if (viceEventPollTimer) {
+        clearInterval(viceEventPollTimer);
+        viceEventPollTimer = null;
+      }
+    }
+
+    let activeRenderId = 0;
+
+    function renderViceRouteState(app, message, isError = false) {
+      const state = document.createElement('section');
+      state.className = 'vice-route-state';
+      const status = document.createElement('p');
+      status.setAttribute('role', isError ? 'alert' : 'status');
+      status.textContent = message;
+      state.appendChild(status);
+      if (isError) {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'Retry';
+        retry.addEventListener('click', renderRoute);
+        const signIn = document.createElement('a');
+        signIn.href = '#/auth';
+        signIn.textContent = 'Go to sign in';
+        state.append(retry, signIn);
+      }
+      app.replaceChildren(state);
+    }
+
+    function rewriteLinks(container, folder) {
+      container.querySelectorAll('[src]').forEach((element) => {
+        const value = element.getAttribute('src');
+        if (value && value.startsWith('images/')) {
+          element.setAttribute('src', './' + folder + '/' + value);
+        }
+      });
+
+      container.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        const match = href.match(/ViceBanks(Welcome|Landing|Auth|Dashboard|Transfer|Transactions|Account|Profile|Notifications|Security|Support)\.html/i);
+        if (!match) return;
+        const name = match[1].toLowerCase();
+        const alias = name === 'welcome' || name === 'auth' ? 'auth'
+          : name === 'landing' ? 'landing'
+          : name;
+        const queryIndex = href.indexOf('?');
+        const query = queryIndex >= 0 ? href.slice(queryIndex) : '';
+        link.setAttribute('href', '#/' + alias + query.replace('?', '?'));
+      });
+
+      container.querySelectorAll('a').forEach((link) => {
+        if (link.textContent.toLowerCase().includes('logout')) {
+          link.addEventListener('click', () => {
+            sessionStorage.removeItem('eagle-vision.access-token');
+            sessionStorage.removeItem('vb_authed');
+            sessionStorage.removeItem('vb_user');
+            if (window.showViceBanksDialogue) window.showViceBanksDialogue('VB05', 'Logout successful.');
+          });
+        }
+      });
+    }
+
+    function executeScripts(container) {
+      const inlineHandlerFunctions = new Set();
+      container.querySelectorAll('*').forEach((element) => {
+        Array.from(element.attributes).forEach((attribute) => {
+          if (!attribute.name.startsWith('on')) return;
+          const calls = attribute.value.matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g);
+          for (const call of calls) inlineHandlerFunctions.add(call[1]);
+        });
+      });
+
+      const scripts = Array.from(container.querySelectorAll('script'));
+      scripts.forEach((oldScript) => {
+        const newScript = document.createElement('script');
+        Array.from(oldScript.attributes).forEach((attribute) => {
+          newScript.setAttribute(attribute.name, attribute.value);
+        });
+        const source = oldScript.textContent;
+        const exposedFunctions = Array.from(inlineHandlerFunctions)
+          .filter((name) => new RegExp(`\\b(?:async\\s+)?function\\s+${name}\\s*\\(`).test(source))
+          .map((name) => `window.${name} = ${name};`)
+          .join('\n');
+        newScript.textContent = `(() => {\n${source}\n${exposedFunctions}\n})();`;
+        oldScript.replaceWith(newScript);
+      });
+    }
+
+    async function renderRoute() {
+      const renderId = ++activeRenderId;
+      const name = routeName();
+      const folder = routes[name];
+      const app = document.getElementById('vice-banks-app');
+      app.dataset.route = name;
+      const isPublicRoute = ['landing', 'auth', 'welcome'].includes(name);
+      const token = sessionStorage.getItem('eagle-vision.access-token');
+      if (!isPublicRoute && !token) {
+        stopViceLiveEvents();
+        renderViceRouteState(app, 'Sign in is required. Redirecting to the Vice Banks sign-in page.');
+        window.location.hash = '/auth';
+        return;
+      }
+      renderViceRouteState(app, isPublicRoute ? 'Loading Vice Banks...' : 'Verifying your Vice Banks account...');
+      const fixedViewport = name === 'landing';
+      document.documentElement.style.overflow = fixedViewport ? 'hidden' : '';
+      document.body.style.overflow = fixedViewport ? 'hidden' : '';
+      app.style.height = fixedViewport ? '100vh' : '';
+      app.style.overflow = fixedViewport ? 'hidden' : '';
+
+      try {
+        if (!isPublicRoute) {
+          const authResponse = await fetch('/api/v1/auth/me', {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (renderId !== activeRenderId) return;
+          if (authResponse.status === 401) {
+            sessionStorage.removeItem('eagle-vision.access-token');
+            sessionStorage.removeItem('vb_authed');
+            stopViceLiveEvents();
+            renderViceRouteState(app, 'Your session has expired. Redirecting to sign in.');
+            window.location.hash = '/auth';
+            return;
+          }
+          if (!authResponse.ok) {
+            throw new Error(`Account verification failed (${authResponse.status}).`);
+          }
+          await authResponse.json();
+        }
+        const response = await fetch('./' + folder + '/code.html', { cache: 'no-store' });
+        if (renderId !== activeRenderId) return;
+        if (!response.ok) throw new Error('Page could not be loaded');
+        const text = await response.text();
+        if (renderId !== activeRenderId) return;
+        const parsed = new DOMParser().parseFromString(text, 'text/html');
+        const body = parsed.body;
+        const styles = parsed.querySelectorAll('head style');
+
+        styles.forEach((style) => {
+          const styleId = 'vice-route-style-' + name;
+          let existing = document.getElementById(styleId);
+          if (!existing) {
+            existing = document.createElement('style');
+            existing.id = styleId;
+            document.head.appendChild(existing);
+          }
+          existing.textContent = style.textContent;
+        });
+
+        app.replaceChildren(...Array.from(body.childNodes).map((node) => document.importNode(node, true)));
+        rewriteLinks(app, folder);
+        executeScripts(app);
+        document.title = 'Vice Banks - ' + name.charAt(0).toUpperCase() + name.slice(1);
+        window.scrollTo(0, 0);
+        if (
+          name === 'landing'
+          || name === 'auth'
+          || name === 'welcome'
+          || !sessionStorage.getItem('eagle-vision.access-token')
+        ) {
+          stopViceLiveEvents();
+        } else {
+          startViceLiveEvents();
+        }
+      } catch (error) {
+        if (renderId !== activeRenderId) return;
+        renderViceRouteState(app, `Vice Banks could not load this page: ${error.message}`, true);
+      }
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+    if (!window.location.hash) window.location.replace('#/landing');
+    else renderRoute();
+  </script>
+  <div id="viceBanksDialogueOverlay" hidden>
+    <section class="vb-popup-frame" role="dialog" aria-modal="true" aria-labelledby="viceBanksDialogueTitle">
+      <div style="position:relative; flex:0 0 auto; display:flex; align-items:flex-end; justify-content:center; margin-right:-38px; z-index:2;">
+        <img src="./Gemini_Generated_Image_d85e3d3b319f829a.png" alt="Vice Banks character"
+          fetchpriority="low" decoding="async"
+          style="width:min(390px,38vw); max-height:calc(100svh - 48px); height:auto; object-fit:contain; object-position:bottom; pointer-events:none; filter:drop-shadow(0 24px 28px rgba(0,0,0,.55));">
+      </div>
+      <div style="position:relative; z-index:3; width:min(560px,52vw); max-height:calc(100svh - 48px); overflow-y:auto; background:rgba(29,24,48,.96); border:2px solid rgba(0,229,255,.58); border-radius:24px; padding:24px; box-shadow:0 24px 64px rgba(0,0,0,.65); backdrop-filter:blur(18px);">
+        <p id="viceBanksDialogueTitle" style="margin:0; color:#00E5FF; font-family:'Instrument Sans',sans-serif; font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;">Vice Banks</p>
+        <p id="viceBanksDialogueText" style="margin:12px 0 0; color:#E7DEFF; font-family:'Alatsi','Instrument Sans',sans-serif; font-size:20px; line-height:1.55;"></p>
+        <p id="viceBanksDialogueStatus" style="margin:10px 0 0; color:#BDF4FF; font-family:'Instrument Sans',sans-serif; font-size:13px;"></p>
+        <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:8px;">
+          <button id="viceBanksDialogueCancel" type="button" onclick="hideViceBanksDialogue()" hidden style="padding:10px 18px; border-radius:999px; border:1px solid #5A3F48; background:#2C2640; color:#E7DEFF; font-family:'Instrument Sans',sans-serif; cursor:pointer;">Illai</button>
+          <button id="viceBanksDialogueConfirm" type="button" hidden style="padding:10px 18px; border-radius:999px; border:0; background:#FF4799; color:#4C0026; font-family:'Instrument Sans',sans-serif; font-weight:700; cursor:pointer;">Confirm pannunga</button>
+          <button id="viceBanksDialogueClose" type="button" onclick="hideViceBanksDialogue()" style="padding:10px 18px; border-radius:999px; border:0; background:#FF4799; color:#4C0026; font-family:'Instrument Sans',sans-serif; font-weight:700; cursor:pointer;">Sari</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    window.ViceBanksDialogues = Object.freeze({
+      VB01: "Aah... account open aayiduchu. Inime namma aalunga list-la neengalum oruthar.",
+      VB02: "Enna... peru sollumbodhe problem varudhaa? Details-a correct pannittu vaanga.",
+      VB03: "Vandhuteengala... sari, unga idathula ukkaarunga.",
+      VB04: "Password ungalukku theriyala... aana account mattum ungalukku venuma?",
+      VB05: "Kelambureengala... sari. Namma kadai ingaye dhaan irukkum.",
+      VB06: "Aah... aal maarala, profile mattum maarirukku. Nalla irukku.",
+      VB07: "Security strong-ah irukku. Ippo namma pakkam yaarum vara mudiyaadhu.",
+      VB08: "Kaasu anuppuradhu easy. Thirumba vaanguradhu dhaan kashtam. Confirm pannunga.",
+      VB09: "Account-a paarunga. Kaasu vara vendiya edathula kaathu varudhu.",
+      VB10: "Indha address yaaru kuduthadhu? Address-e namma kitta pesama irukku.",
+      VB11: "Request poiduchu. Panam innum pogala. Rendum onnu illa, purinjukonga.",
+      VB12: "Aah... namma pakkam pachai kodi kaattitaanga. Poyittu vaanga.",
+      VB13: "Unga transfer verification-la irukku. Status update inga theriyum.",
+      VB14: "Transfer complete aagala. Held amount release aayiduchu. Help venumna support-kitta pesunga.",
+      VB15: "Nadakkala... adhukkaaga ulagam ninnudaadhu. Innoru vaati try pannunga.",
+      VB16: "Oru vaati anuppuna panam pogum. Rendu vaati anuppuna panamum pogum. Aana yen rendu vaati?",
+      VB17: "Oru seidhi vandhirukku. Namma aalunga anuppirukkaanga pola. Poi paarunga.",
+      VB18: "Yaaro namma account pakkam konjam adhigama nadamaaduraanga. Gavanippom.",
+      VB19: "Idhu chinna vishayam illa. Account security-na namma mariyaadhai.",
+      VB20: "Ippo account konjam amaidhiya irukkattum. Support-kitta pesittu mudivu pannalaam.",
+      VB21: "Neram mudinjiduchu. Namma aalunga kooda ivlo neram wait panna maattaanga.",
+      VB22: "Paathachu. Ippo adutha velaiya paarunga.",
+      VB23: "Vishayam vandhu serndhuduchu. Namma aalunga gavanichuppaanga."
+      ,
+      VB24: "Account has been restricted following a security review.",
+      VB25: "Your account has been temporarily frozen.",
+      VB26: "Your account is active again.",
+      VB27: "Your account freeze has been lifted.",
+      VB28: "தம்பி... இந்த account-க்கு transfer-ஆ? Once Moorthi Anna account aa block Pannita , Transfer ku oru nimisham kooda Yosikka koodathu, Because you only 60 seconds not to transfer"
+    });
+
+    window.showViceBanksDialogue = function (id, statusText) {
+      const key = String(id);
+      if (!window.ViceBanksDialogues[key]) return;
+      if (window._viceBanksDialogueKey === key) return;
+      window._viceBanksDialogueKey = key;
+      const overlay = document.getElementById('viceBanksDialogueOverlay');
+      document.getElementById('viceBanksDialogueText').textContent = window.ViceBanksDialogues[key];
+      document.getElementById('viceBanksDialogueStatus').textContent = statusText || '';
+      overlay.hidden = false;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.hideViceBanksDialogue = function () {
+      const overlay = document.getElementById('viceBanksDialogueOverlay');
+      overlay.hidden = true;
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      window._viceBanksDialogueKey = null;
+      document.getElementById('viceBanksDialogueConfirm').hidden = true;
+      document.getElementById('viceBanksDialogueCancel').hidden = true;
+      document.getElementById('viceBanksDialogueClose').hidden = false;
+    };
+
+    window.confirmViceBanksDialogue = function (id, onConfirm, statusText) {
+      window.showViceBanksDialogue(id, statusText);
+      document.getElementById('viceBanksDialogueConfirm').hidden = false;
+      document.getElementById('viceBanksDialogueCancel').hidden = false;
+      document.getElementById('viceBanksDialogueClose').hidden = true;
+      const confirmButton = document.getElementById('viceBanksDialogueConfirm');
+      confirmButton.onclick = function () {
+        hideViceBanksDialogue();
+        onConfirm();
+      };
+    };
+  </script>
+</body>
+</html>

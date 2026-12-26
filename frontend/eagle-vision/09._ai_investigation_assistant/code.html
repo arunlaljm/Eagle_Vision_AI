@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG Intelligence Assistant — Eagle Vision AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#08090B',
+        'deep-charcoal': '#101113',
+        'aged-parchment': '#D6C7A5',
+        'antique-bronze': '#A88B5A',
+        'muted-teal': '#527D7A',
+        'ivory': '#E8E0CF',
+        'alert-red': '#B94B45',
+        'success-green': '#6E987B',
+        'surface': '#08090B',
+        'on-surface': '#E8E0CF',
+        'on-surface-variant': '#B8AD96',
+        'surface-container-low': '#101113',
+        'surface-container': '#16181C',
+        'surface-container-high': '#1E2127',
+        'surface-container-highest': '#262A31',
+        'primary': '#A88B5A',
+        'on-primary': '#08090B',
+        'primary-container': '#2D2518',
+        'on-primary-container': '#E8E0CF',
+        'secondary': '#527D7A',
+        'on-secondary': '#020203',
+        'secondary-container': '#162625',
+        'on-secondary-container': '#BEEBE7',
+        'outline': '#3A352C',
+        'outline-variant': '#25231F',
+        'error': '#B94B45',
+        'on-error': '#F1F2F2',
+        'error-container': '#2E1514',
+        'on-error-container': '#F2B8B5',
+        'success': '#6E987B',
+        'on-success': '#08090B',
+        'success-container': '#16241B',
+        'on-success-container': '#B9DEC4',
+        'warning': '#C6A773',
+        'on-warning': '#08090B',
+        'warning-container': '#2B2416',
+        'on-warning-container': '#F0DEC0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', '"Playfair"', 'serif'],
+        'headline': ['"Cinzel"', '"Playfair"', 'serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .ac-logo { font-family: "AssassinCustom", "Cinzel", serif; text-transform: uppercase; letter-spacing: 0.15em; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    #app-sidebar, #app-topbar {
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+    }
+    [class*="bg-surface-container"] {
+      backdrop-filter: blur(14px) saturate(125%);
+      -webkit-backdrop-filter: blur(14px) saturate(125%);
+      box-shadow: inset 0 1px 0 0 rgba(214, 199, 165, 0.08), 0 8px 32px 0 rgba(0, 0, 0, 0.34);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] w-full flex bg-surface overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <img src="images/image_1.png" alt class="w-full h-full object-cover object-center opacity-35">
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/75 via-surface/65 to-surface/85"></div>
+    </div>
+
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-60 bg-surface-container-low/40 border-r border-aged-parchment/15 flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-md py-gutter-lg flex flex-col items-center text-center border-b border-outline relative">
+          <button id="btn-sidebar-close" type="button" aria-label="Close navigation" class="lg:hidden absolute top-3 right-3 text-on-surface-variant hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+          <a href="../executive-dashboard/ExecutiveDashboard.html" class="flex flex-col items-center gap-gutter-xs">
+            <img src="images/image_2.png" alt="Eagle Vision AI" class="w-16 h-16 object-contain">
+            <span class="font-headline text-title-md text-aged-parchment tracking-widest uppercase">EAGLE VISION</span>
+            <span class="font-mono text-mono-sm text-primary tracking-widest uppercase">AI</span>
+          </a>
+        </div>
+        <nav aria-label="Primary Navigation" class="py-gutter-sm flex flex-col gap-0.5 overflow-y-auto">
+          <a href="../executive-dashboard/ExecutiveDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span class="font-label text-label-lg">Overview</span></a>
+          <a href="../live-transactions/LiveTransactions.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span><span class="font-label text-label-lg">Live Monitoring</span></a>
+          <a href="../live-transactions/LiveTransactions.html?status=UNDER_REVIEW" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span><span class="font-label text-label-lg">Fraud Alerts</span></span></a>
+          <a href="../investigation-center/InvestigationCenter.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_managed</span><span class="font-label text-label-lg">Investigation Centre</span></a>
+          <a href="../account-intelligence/AccountIntelligence.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">person_search</span><span class="font-label text-label-lg">Account Intelligence</span></a>
+          <a href="../network-graph/NetworkGraph.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span><span class="font-label text-label-lg">Network Graph</span></a>
+          <a href="../ai-fraud-detection/AiFraudDetection.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">radar</span><span class="font-label text-label-lg">AI Scanner</span></a>
+          <a href="../ai-assistant/AiAssistant.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 bg-primary-container/80 text-aged-parchment border-l-2 border-primary"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">psychology</span><span class="font-label text-label-lg">RAG Intelligence</span></a>
+          <a href="../reports-analytics/ReportsAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span><span class="font-label text-label-lg">Reports</span></a>
+          <a href="../model-health/ModelHealth.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">query_stats</span><span class="font-label text-label-lg">Model Performance</span></a>
+          <a href="../system-admin/SystemAdmin.html?tab=notifications" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span><span class="font-label text-label-lg">Notifications</span></span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-sm border-t border-outline">
+        <a href="../investigator-login/InvestigatorLogin.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-aged-parchment"><span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span><span class="font-label text-label-lg">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="relative z-10 flex-1 flex flex-col min-w-0">
+      <header id="app-topbar" class="sticky top-0 z-30 h-16 px-gutter-lg bg-surface-container-low/40 border-b border-aged-parchment/15 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="btn-mobile-menu" type="button" aria-label="Open navigation" class="lg:hidden p-gutter-xs rounded border border-outline text-on-surface cursor-pointer"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+          <span class="font-headline text-title-md text-aged-parchment">RAG Intelligence Assistant</span>
+        </div>
+        <button id="btn-clear-chat" type="button" class="px-gutter-sm py-1.5 rounded border border-outline bg-surface-container text-label-sm font-label text-on-surface-variant hover:border-primary cursor-pointer">Clear Session</button>
+      </header>
+
+      <main class="flex-1 flex flex-col gap-gutter-md p-gutter-lg max-w-[1120px] w-full mx-auto">
+        <section id="chat-feed" class="flex-1 bg-surface-container/45 border border-aged-parchment/15 rounded-lg p-gutter-lg flex flex-col gap-gutter-md min-h-[380px]">
+          <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant max-w-2xl">
+            <p class="font-mono text-mono-sm text-primary mb-1">EAGLE VISION RAG // ENCLAVE CORE</p>
+            <p class="font-body text-body-md text-on-surface">Ask about production accounts, transfers, or persisted investigations. Responses are based on evidence available to the local retrieval service.</p>
+          </div>
+        </section>
+
+        <form id="chat-form" class="flex gap-gutter-sm bg-surface-container/45 border border-aged-parchment/15 rounded-lg p-gutter-sm">
+          <input id="chat-input" type="text" placeholder="Ask Eagle Vision AI about any account, TX ID, or anomaly..." class="flex-1 bg-surface-container-low border border-outline rounded px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="submit" class="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-aged-parchment cursor-pointer">Send</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => sidebar.classList.remove('-translate-x-full'));
+      document.getElementById('btn-sidebar-close').addEventListener('click', () => sidebar.classList.add('-translate-x-full'));
+
+      const feed = document.getElementById('chat-feed');
+      document.getElementById('btn-clear-chat').addEventListener('click', () => {
+        feed.replaceChildren();
+        const status = document.createElement('p');
+        status.className = 'text-body-sm text-on-surface-variant';
+        status.textContent = 'Conversation cleared. Ask a question to query available evidence.';
+        feed.appendChild(status);
+      });
+    })();
+  </script>
+
+
+</body></html>

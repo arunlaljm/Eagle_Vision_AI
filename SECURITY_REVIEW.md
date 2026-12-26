@@ -1,0 +1,36 @@
+# Security Review
+
+## Overall assessment
+
+Authentication uses Argon2 password hashing, signed JWTs with a minimum secret-length check, current-user database checks, and route-level role dependencies. The configured JWT secret passes the configured length check; configured CORS has six local origins and no wildcard. These are sound foundations.
+
+The system is nevertheless not safe for a shared workstation or production deployment. The most serious issue is local artifact/database credential tampering: ordinary authenticated OS users can modify files that are deserialized or trusted by the service.
+
+No credential values, token values, personal account identifiers, or secret contents are shown below.
+
+## Detailed findings
+
+| ID | File path | Current implementation | Identified problem | Severity | Recommended solution |
+|---|---|---|---|---|---|
+| SE-01 | `saved_models/xgboost_pipeline.pkl`; `backend/saved_models/lstm_autoencoder_real.pth`; `backend/app/services/transaction_ai_service.py`; `backend/ai_engine/**/predict*.py` | Model files are loaded by `joblib.load()` and `torch.load()`. Windows ACLs grant `Authenticated Users` Modify rights to those files. | A local authenticated user can replace trusted serialized artifacts. Pickle-compatible loads can lead to arbitrary code execution; altered models can also subvert fraud decisions. | Critical | Restrict artifact directories to the service identity and administrators; verify signed/hashes manifests; prefer safe loading modes/formats where feasible. |
+| SE-02 | `backend/storage/eagle_vision.db`; `backend/storage/simulated_customer_credentials.csv` | Windows ACLs grant `Authenticated Users` Modify rights; the CSV has a plaintext `password` column and currently contains nine rows. | Users can alter balances, audit data, accounts, and simulations; plaintext credentials are readable by standard local users. | Critical | Remove plaintext credential storage, rotate affected demo credentials, restrict DB/storage ACLs, and separate service data from user-writable project folders. |
+| SE-03 | `backend/app/api/auth.py`; `backend/app/main.py` | Login and registration are public with no rate-limiting, lockout, CAPTCHA, IP/device protection, or abuse telemetry. | Credential stuffing, password guessing, and registration/resource abuse are unmitigated. | High | Add rate limits and progressive backoff at a trusted edge, audit failed attempts, and implement account recovery/MFA appropriate to the simulation's exposure. |
+| SE-04 | `frontend/vice_banks/vice_banks_sign_in_sign_up/code.html` | The sign-in page pre-populates and displays a fixed password-like demo value in HTML. | Publicly visible default credentials normalize unsafe password reuse and may be mistaken for a valid account secret. | High | Remove visible/default passwords; make all demo access explicitly provisioned, disposable, and server-controlled. |
+| SE-05 | `backend/app/api/accounts.py` | Any authenticated user can call recipient lookup and receive another active account's account number, UPI ID, username, and display name. | This is an account/identity enumeration and privacy exposure, amplified by predictable UPI handles. | High | Return minimum confirmation data only after a transfer intent; rate-limit lookup; use privacy-preserving payee verification. |
+| SE-06 | `frontend/vice_banks/index.html`; all standalone HTML pages | Tailwind CDN and Google Fonts are loaded remotely; no CSP, SRI, security headers, or self-hosted assets policy is configured. | Third-party supply-chain/privacy exposure and an unnecessarily permissive browser execution surface. | High | Bundle/self-host assets, add CSP and standard security headers, use SRI where external resources are unavoidable, and test CSP in CI. |
+| SE-07 | `frontend/vice_banks/vice_banks_sign_in_sign_up/code.html`; other Vice pages | The bearer token is stored in `sessionStorage`. | Any successful same-origin XSS can exfiltrate a live token; no token rotation/revocation/session inventory exists. | Medium | First eliminate XSS sinks with CSP; then choose an explicit session strategy, short expiry/refresh, revocation/session tracking, and logout-all controls. |
+| SE-08 | `backend/app/main.py`; `backend/app/core/config.py`; `backend/.env` | CORS supports local development origins and automatic schema creation is currently enabled. | Development configuration can be deployed accidentally; startup mutates persistence without migration review. | High | Use separate environment profiles, production startup checks, `AUTO_CREATE_SCHEMA=false`, and a deployment-only migration step. |
+| SE-09 | `backend/app/models/audit_log.py`; `backend/app/services/*.py`; SQLite storage | Audit rows exist for key actions, but live DB and audit files are writable by ordinary local users. | Audit evidence is mutable and incomplete for security events (login failures, token issuance, model/artifact changes). | High | Send append-only audit events to protected storage; include authentication, authorization, model/version, and administrative actions. |
+| SE-10 | `backend/app/api/transactions.py`; `investigations.py`; `admin.py` | Staff authorization is checked server-side and token roles are not trusted over the current DB user record. | This is good, but no fine-grained permissions, dual control, justification policy, or override workflow protects sensitive decisions. | Medium | Introduce capability/permission policies, dual approval for exceptional actions, and immutable case decision rationale. |
+| SE-11 | `backend/requirements.txt` | Dependencies are unpinned; there is no lockfile, SBOM, vulnerability scan, or CI enforcement. | Builds are non-reproducible and supply-chain updates are uncontrolled. | High | Pin/lock dependencies, generate an SBOM, scan dependencies in CI, and maintain update/review policy. |
+| SE-12 | `backend/app/main.py`; `frontend/vice_banks/index.html` | No HTTP security-header middleware or transport/deployment policy is present. | HTTPS enforcement, HSTS, clickjacking protection, MIME sniffing prevention, referrer policy, and cache directives are absent. | High | Configure headers and TLS at a reverse proxy/application layer; test them as deployment controls. |
+| SE-13 | `backend/app/services/customer_ecosystem_service.py` | Simulation accounts and passwords can be generated during admin simulation start. | An admin endpoint creates credentials and writes them in plaintext as a side effect; this materially expands the impact of an admin token. | High | Separate restricted demo provisioning from live simulation control and avoid password generation/storage in runtime web requests. |
+
+## Authentication and authorization checks observed
+
+- Password composition/length validation and Argon2 hashing are implemented.
+- JWTs require a configured secret of at least 32 characters and have a 30-minute default lifetime.
+- Each protected request resolves the user from the database and rejects inactive accounts; authorization uses current DB role, not the JWT role claim alone.
+- Customer account access is owner-checked; staff operations have role checks; master-admin actions require an additional persisted flag.
+
+These strengths do not compensate for filesystem trust, absent abuse protection, and the lack of deployment hardening.

@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vice Banks — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'neon-pink': '#FF2E93',
+        'neon-cyan': '#00E5FF',
+        'sunset-gold': '#FFB703',
+        'success': '#00E676',
+        'light-primary': '#B40063',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E1037D',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006875',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#00E3FD',
+        'light-on-secondary-container': '#00616D',
+        'light-tertiary': '#7A5500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#996C00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FDF7FF',
+        'light-on-background': '#1D1830',
+        'light-surface': '#FDF7FF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F2EBFF',
+        'light-surface-container-high': '#ECE4FF',
+        'light-surface-container-highest': '#E7DEFF',
+        'light-on-surface': '#1D1830',
+        'light-on-surface-variant': '#5A3F48',
+        'light-outline': '#8E6F78',
+        'light-outline-variant': '#E2BDC7',
+        'dark-primary': '#FFB0C9',
+        'dark-on-primary': '#640034',
+        'dark-primary-container': '#FF4799',
+        'dark-on-primary-container': '#4C0026',
+        'dark-secondary': '#BDF4FF',
+        'dark-on-secondary': '#00363D',
+        'dark-secondary-container': '#00E3FD',
+        'dark-on-secondary-container': '#00616D',
+        'dark-tertiary': '#FFBA27',
+        'dark-on-tertiary': '#422C00',
+        'dark-tertiary-container': '#BD8700',
+        'dark-on-tertiary-container': '#302000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#151028',
+        'dark-on-background': '#E7DEFF',
+        'dark-surface': '#151028',
+        'dark-surface-container-lowest': '#0F0A22',
+        'dark-surface-container-low': '#1D1830',
+        'dark-surface-container': '#211C35',
+        'dark-surface-container-high': '#2C2640',
+        'dark-surface-container-highest': '#36314B',
+        'dark-on-surface': '#E7DEFF',
+        'dark-on-surface-variant': '#E2BDC7',
+        'dark-outline': '#A98891',
+        'dark-outline-variant': '#5A3F48',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '450ms',
+        'card-tilt': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-tilt': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    @keyframes bgLiveMotion {
+      0% { transform: scale(1.03) translate3d(0px, 0px, 0); }
+      50% { transform: scale(1.09) translate3d(-10px, -6px, 0); }
+      100% { transform: scale(1.03) translate3d(0px, 0px, 0); }
+    }
+    .bg-live-scene {
+      animation: bgLiveMotion 36s ease-in-out infinite;
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-live-scene, .tilt-card { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-neon-pink selection:text-dark-on-primary-container overflow-x-hidden relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- FULL-SCREEN LANDING-STYLE ANIMATED BACKGROUND -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+    <img id="dashParallaxBg" src="images/image_1.png" alt="Vice City neon skyline backdrop" class="bg-live-scene w-full h-full object-cover object-center opacity-75 transition-transform duration-card-tilt will-change-transform">
+    <canvas id="synthBgCanvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+    <div class="absolute inset-0 bg-dark-surface/40"></div>
+  </div>
+
+  <!-- AUTH GATE OVERLAY (Shown if unauthenticated) -->
+  <div id="authGate" hidden class="fixed inset-0 z-50 bg-dark-surface-container-lowest/95 backdrop-blur-md flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-md rounded-xl bg-dark-surface-container border border-neon-pink/60 p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+      <img src="images/image_2.png" alt="Vice Banks Logo" class="w-24 h-24 object-contain">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Sign In Required</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Your Vice Banks Dashboard is protected. Please sign in or create an account first.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-gutter-sm w-full">
+        <a href="../vice-banks-auth/ViceBanksAuth.html?mode=signin" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg">
+          <span data-design-text-token="label-lg">Go to Sign In</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button type="button" onclick="unlockDemoDashboard()" class="px-5 py-3 rounded-full bg-dark-surface-container-high border border-neon-cyan text-dark-secondary font-label text-label-md">
+          <span data-design-text-token="label-md">Preview</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN DASHBOARD SHELL -->
+  <div id="dashboardApp" class="relative z-10 min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-dark-surface-container-lowest/75 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-dark-outline-variant/70 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Emblem -->
+        <a href="../vice-banks-landing/ViceBanksLanding.html" class="flex items-center gap-gutter-sm">
+          <img src="images/image_2.png" alt="Vice Banks Logo" class="w-12 h-12 object-contain">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-neon-pink leading-none">Vice</span>
+            <span data-design-text-token="title-md" class="font-display text-title-md text-neon-cyan leading-none">Banks</span>
+          </div>
+        </a>
+
+        <!-- 9-Item Sidebar Navigation -->
+        <nav aria-label="Dashboard Navigation" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
+          <a href="../vice-banks-dashboard/ViceBanksDashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md bg-dark-surface-container-high border border-neon-pink/50 text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md text-dark-on-surface" aria-hidden="true">home</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../vice-banks-transfer/ViceBanksTransfer.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-md">Transfer Money</span>
+          </a>
+          <a href="../vice-banks-transactions/ViceBanksTransactions.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-md">Transactions</span>
+          </a>
+          <a href="../vice-banks-account/ViceBanksAccount.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="label-md">Account Details</span>
+          </a>
+          <a href="../vice-banks-profile/ViceBanksProfile.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile</span>
+          </a>
+          <a href="../vice-banks-notifications/ViceBanksNotifications.html" class="flex items-center justify-between px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-md">Notifications</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+          <a href="../vice-banks-security/ViceBanksSecurity.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md">Security</span>
+          </a>
+          <a href="../vice-banks-support/ViceBanksSupport.html" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-md">Help &amp; Support</span>
+          </a>
+          <a href="../vice-banks-landing/ViceBanksLanding.html" onclick="clearAuthSession()" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-neon-pink font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Logout</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Tagline -->
+      <div class="hidden lg:flex flex-col pt-gutter-md border-t border-dark-outline-variant/50">
+        <p data-design-text-token="label-md" class="font-display text-label-md text-neon-cyan leading-snug">
+          Vice Banks
+        </p>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant leading-snug">
+          — Your Money, Your City, Your Rules.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main id="overview" class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md max-w-7xl w-full mx-auto">
+
+      <!-- HERO SKYLINE BANNER -->
+      <section id="profile" class="relative rounded-xl overflow-hidden border border-dark-outline-variant min-h-[210px] flex flex-col justify-between p-gutter-lg">
+        <img src="images/image_3.png" alt="Vice City neon sunset skyline with helicopter and sports car" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest/95 via-dark-surface-container-lowest/80 to-dark-surface/35"></div>
+
+        <!-- Top-Right User Pill -->
+        <div class="relative z-10 flex justify-end">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-dark-surface-container-lowest/85 border border-dark-outline-variant backdrop-blur-md">
+            <div class="w-7 h-7 rounded-full bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center font-label text-label-sm">AC</div>
+            <span id="userGreetingName" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Alex Carter</span>
+            <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+
+        <!-- Left Greeting -->
+        <div class="relative z-10 flex flex-col gap-1 max-w-lg pt-gutter-sm">
+          <p data-design-text-token="title-md" class="font-body text-title-md text-dark-on-surface">Welcome back,</p>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface leading-tight">
+            Alex Carter!
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">
+            Experience the next generation of banking
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 KPI CARDS ROW -->
+      <section id="kpis" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <article class="tilt-card p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-cyan/40 flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-dark-surface-container-high border border-neon-cyan/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Available Balance</p>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-dark-on-surface tabular-nums">$12,450.75</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success tabular-nums">↑ +2.5%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tilt-card p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-cyan/40 flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-dark-surface-container-high border border-neon-cyan/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">call_received</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Total Incoming</p>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-dark-on-surface tabular-nums">$8,230.00</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success tabular-nums">↑ +12.8%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tilt-card p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-pink/40 flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-dark-surface-container-high border border-neon-pink/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-pink text-headline-md" aria-hidden="true">call_made</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Total Outgoing</p>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-dark-on-surface tabular-nums">$6,780.25</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success tabular-nums">↑ +8.1%</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tilt-card p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-neon-cyan/40 flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-dark-surface-container-high border border-neon-cyan/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant truncate">Account Status</p>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-dark-on-surface">Active</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- MIDDLE 3-COLUMN ROW: ACCOUNT ACTIVITY + QUICK ACTIONS + RECENT TRANSACTIONS -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <!-- Account Activity Area Chart -->
+        <article class="lg:col-span-5 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">equalizer</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Account Activity</h2>
+            </div>
+            <div class="flex items-center gap-1" role="group" aria-label="Timeframe">
+              <button type="button" onclick="setRange(this, &#39;$9,840&#39;)" class="range-btn px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface">1D</button>
+              <button type="button" onclick="setRange(this, &#39;$14,230&#39;)" class="range-btn px-2.5 py-1 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">1W</button>
+              <button type="button" onclick="setRange(this, &#39;$18,920&#39;)" class="range-btn px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface">1M</button>
+              <button type="button" onclick="setRange(this, &#39;$24,110&#39;)" class="range-btn px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface">3M</button>
+              <button type="button" onclick="setRange(this, &#39;$62,400&#39;)" class="range-btn px-2.5 py-1 rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface">1Y</button>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div id="chartPeakLabel" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-highest border border-neon-cyan/50 font-mono text-label-sm text-dark-on-surface tabular-nums mb-2">
+              $14,230
+            </div>
+            <svg viewBox="0 0 420 140" class="w-full h-36 overflow-visible" aria-label="Weekly account activity graph">
+              <defs>
+                <linearGradient id="activityStroke" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF2E93"></stop>
+                  <stop offset="55%" stop-color="#FF2E93"></stop>
+                  <stop offset="70%" stop-color="#00E5FF"></stop>
+                  <stop offset="100%" stop-color="#00E5FF"></stop>
+                </linearGradient>
+                <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.32"></stop>
+                  <stop offset="100%" stop-color="#151028" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M10,105 C45,92 65,78 90,74 C115,70 130,52 155,58 C180,64 205,76 230,68 C255,60 275,38 300,42 C325,46 345,56 375,44 C395,36 405,46 415,44 L415,132 L10,132 Z" fill="url(#activityFill)"></path>
+              <path d="M10,105 C45,92 65,78 90,74 C115,70 130,52 155,58 C180,64 205,76 230,68 C255,60 275,38 300,42 C325,46 345,56 375,44 C395,36 405,46 415,44" fill="none" stroke="url(#activityStroke)" stroke-width="3" stroke-linecap="round"></path>
+              <circle cx="290" cy="42" r="5" fill="#FF2E93" stroke="#151028" stroke-width="2"></circle>
+            </svg>
+            <div class="grid grid-cols-7 text-center font-label text-label-sm text-dark-on-surface-variant pt-1">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Quick Actions 2x2 Grid -->
+        <article id="quick-actions" class="lg:col-span-3 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-neon-pink text-title-md" aria-hidden="true">bolt</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Quick Actions</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm flex-1">
+            <a href="../vice-banks-transfer/ViceBanksTransfer.html" class="p-gutter-md rounded-md bg-dark-surface-container-high border border-neon-pink/40 hover:border-neon-pink flex flex-col items-center justify-center gap-2 text-center transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-neon-pink text-headline-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Send Money</span>
+            </a>
+            <a href="../vice-banks-transfer/ViceBanksTransfer.html" class="p-gutter-md rounded-md bg-dark-surface-container-high border border-neon-cyan/40 hover:border-neon-cyan flex flex-col items-center justify-center gap-2 text-center transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Request Money</span>
+            </a>
+            <a href="../vice-banks-transactions/ViceBanksTransactions.html" class="p-gutter-md rounded-md bg-dark-surface-container-high border border-neon-pink/40 hover:border-neon-pink flex flex-col items-center justify-center gap-2 text-center transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-neon-pink text-headline-md" aria-hidden="true">list_alt</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">View Transactions</span>
+            </a>
+            <a href="../vice-banks-profile/ViceBanksProfile.html" class="p-gutter-md rounded-md bg-dark-surface-container-high border border-neon-cyan/40 hover:border-neon-cyan flex flex-col items-center justify-center gap-2 text-center transition-transform duration-state-change hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Update Profile</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Recent Transactions -->
+        <article id="transactions" class="lg:col-span-4 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Recent Transactions</h2>
+            <a href="../vice-banks-transactions/ViceBanksTransactions.html" data-design-text-token="label-sm" class="font-label text-label-sm text-neon-pink hover:underline">View All →</a>
+          </div>
+
+          <div class="flex flex-col divide-y divide-dark-outline-variant/40">
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-neon-cyan/40 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">south_west</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface truncate">Money Received</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Today, 2:45 PM</p>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums shrink-0">+ $1,250.00</span>
+            </div>
+
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-neon-pink/40 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-neon-pink text-title-md" aria-hidden="true">north_east</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface truncate">Money Sent</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Today, 1:20 PM</p>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums shrink-0">- $500.00</span>
+            </div>
+
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-neon-cyan/40 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">south_west</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface truncate">Money Received</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Yesterday, 6:30 PM</p>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums shrink-0">+ $2,000.00</span>
+            </div>
+
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-dark-surface-container-high border border-neon-pink/40 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-neon-pink text-title-md" aria-hidden="true">north_east</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface truncate">Money Sent</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Yesterday, 4:15 PM</p>
+                </div>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums shrink-0">- $750.00</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- BOTTOM 3-COLUMN ROW: PROMO BANNER + BANKING INSIGHTS + SECURITY CENTER -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <!-- Vice Banks Promo Banner -->
+        <article id="promo" class="lg:col-span-4 relative rounded-lg overflow-hidden border border-dark-outline-variant p-gutter-lg flex flex-col justify-between min-h-[140px]">
+          <img src="images/image_4.png" alt="Vice City night skyline" class="absolute inset-0 w-full h-full object-cover object-center opacity-50">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest/90 via-dark-surface/65 to-dark-surface-container-lowest/85"></div>
+          <div class="relative z-10 flex items-end justify-between gap-4 h-full">
+            <div>
+              <p data-design-text-token="headline-md" class="font-display text-headline-md text-neon-pink leading-none">Vice Banks</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface mt-1">Bank Smart. Live Better.</p>
+            </div>
+            <a href="../vice-banks-landing/ViceBanksLanding.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-md shrink-0 hover:scale-105 transition-transform">
+              <span data-design-text-token="label-md">Explore More</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Banking Insights -->
+        <article id="insights" class="lg:col-span-4 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-sunset-gold text-title-md" aria-hidden="true">lightbulb</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Banking Insights</h2>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+              Your spending is <span class="text-neon-pink font-semibold">12% lower</span> than last month!
+            </p>
+            <span class="material-symbols-outlined text-neon-cyan text-display-md shrink-0" aria-hidden="true">trending_up</span>
+          </div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+            Keep up the great financial habits!
+          </p>
+        </article>
+
+        <!-- Security Center -->
+        <article id="security" class="lg:col-span-4 p-gutter-md rounded-lg bg-dark-surface-container/75 backdrop-blur-xl border border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-neon-cyan text-title-md" aria-hidden="true">verified_user</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Security Center</h2>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface mt-1">Your account is secure</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Last login: Today, 2:30 PM</p>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-dark-surface-container-high border-2 border-neon-cyan flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">lock</span>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Hydrate user greeting and keep dashboard revealed by default
+    function checkAuth() {
+      let showGate = false;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('locked') === '1' && params.get('auth') !== '1' && sessionStorage.getItem('vb_authed') !== '1') {
+          showGate = true;
+        }
+        const savedName = sessionStorage.getItem('vb_user');
+        if (savedName) {
+          document.getElementById('userGreetingName').textContent = savedName;
+        }
+      } catch (err) {}
+
+      const gate = document.getElementById('authGate');
+      if (gate) {
+        gate.hidden = !showGate;
+      }
+    }
+
+    function unlockDemoDashboard() {
+      try { sessionStorage.setItem('vb_authed', '1'); } catch (err) {}
+      document.getElementById('authGate').hidden = true;
+    }
+
+    function clearAuthSession() {
+      try { sessionStorage.removeItem('vb_authed'); } catch (err) {}
+    }
+
+    // Timeframe toggle for Account Activity chart
+    function setRange(btn, peakText) {
+      document.querySelectorAll('.range-btn').forEach((b) => {
+        b.classList.remove('bg-dark-primary-container', 'text-dark-on-primary-container');
+        b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+      });
+      btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+      btn.classList.add('bg-dark-primary-container', 'text-dark-on-primary-container');
+      document.getElementById('chartPeakLabel').textContent = peakText;
+    }
+
+    // 3D Card Tilt
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Live Dynamic 3D Neon Grid & Falling Snow Particles (matching Landing & Auth)
+    (function initLiveCanvas() {
+      const canvas = document.getElementById('synthBgCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, offset = 0, tick = 0;
+
+      const snowColors = [
+        'rgba(0, 229, 255, 0.7)',
+        'rgba(255, 46, 147, 0.68)',
+        'rgba(255, 183, 3, 0.62)',
+        'rgba(231, 222, 255, 0.65)'
+      ];
+      const particles = Array.from({ length: 85 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.6 + Math.random() * 1.1,
+        speed: 0.00025 + Math.random() * 0.00045,
+        drift: (Math.random() - 0.5) * 0.00018,
+        phase: Math.random() * Math.PI * 2,
+        hue: snowColors[i % snowColors.length]
+      }));
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || window.innerWidth;
+        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        const horizon = h * 0.56;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0, 229, 255, 0.24)';
+        ctx.lineWidth = 1;
+
+        const cols = 16;
+        for (let i = -cols; i <= cols; i++) {
+          const xTop = w * 0.5 + i * (w * 0.025);
+          const xBot = w * 0.5 + i * (w * 0.12);
+          ctx.beginPath();
+          ctx.moveTo(xTop, horizon);
+          ctx.lineTo(xBot, h);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(255, 46, 147, 0.28)';
+        const rows = 10;
+        for (let r = 0; r < rows; r++) {
+          const t = ((r / rows) + offset) % 1;
+          const y = horizon + Math.pow(t, 1.85) * (h - horizon);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        tick += 0.015;
+        for (const p of particles) {
+          if (!prefersReduced) {
+            p.y += p.speed;
+            p.x += p.drift + Math.sin(tick + p.phase) * 0.00012;
+            if (p.y > 1) { p.y = 0; p.x = Math.random(); }
+            if (p.x < 0) p.x = 1;
+            if (p.x > 1) p.x = 0;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.hue;
+          ctx.fill();
+        }
+
+        if (!prefersReduced) {
+          offset = (offset + 0.0012) % 1;
+          requestAnimationFrame(draw);
+        }
+      }
+      draw();
+    })();
+
+    const dashBg = document.getElementById('dashParallaxBg');
+    document.addEventListener('pointermove', (e) => {
+      if (!dashBg) return;
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      dashBg.style.transform = `scale(1.06) translate3d(${(nx * -12).toFixed(1)}px, ${(ny * -8).toFixed(1)}px, 0)`;
+    });
+
+    checkAuth();
+  </script>
+
+
+</body></html>

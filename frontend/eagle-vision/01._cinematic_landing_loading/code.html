@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eagle Vision AI — See The Hidden. Expose The Fraud.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#08090B',
+        'deep-charcoal': '#101113',
+        'aged-parchment': '#D6C7A5',
+        'antique-bronze': '#A88B5A',
+        'muted-teal': '#527D7A',
+        'ivory': '#E8E0CF',
+        'alert-red': '#B94B45',
+        'success-green': '#6E987B',
+        'surface': '#08090B',
+        'on-surface': '#E8E0CF',
+        'on-surface-variant': '#B8AD96',
+        'surface-container-low': '#101113',
+        'surface-container': '#16181C',
+        'surface-container-high': '#1E2127',
+        'surface-container-highest': '#262A31',
+        'primary': '#A88B5A',
+        'on-primary': '#08090B',
+        'primary-container': '#2D2518',
+        'on-primary-container': '#E8E0CF',
+        'secondary': '#527D7A',
+        'on-secondary': '#020203',
+        'secondary-container': '#162625',
+        'on-secondary-container': '#BEEBE7',
+        'outline': '#3A352C',
+        'outline-variant': '#25231F',
+        'error': '#B94B45',
+        'on-error': '#F1F2F2',
+        'error-container': '#2E1514',
+        'on-error-container': '#F2B8B5',
+        'success': '#6E987B',
+        'on-success': '#08090B',
+        'success-container': '#16241B',
+        'on-success-container': '#B9DEC4',
+        'warning': '#C6A773',
+        'on-warning': '#08090B',
+        'warning-container': '#2B2416',
+        'on-warning-container': '#F0DEC0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', '"Playfair"', 'serif'],
+        'headline': ['"Cinzel"', '"Playfair"', 'serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .ac-logo { font-family: "AssassinCustom", "Cinzel", serif; text-transform: uppercase; letter-spacing: 0.15em; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulse-subtle { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+    .anim-spin-slow { animation: spin-slow 28s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-spin-reverse { animation: spin-reverse 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-pulse-subtle { animation: pulse-subtle 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-spin-slow, .anim-spin-reverse, .anim-pulse-subtle { animation: none !important; }
+    }
+    .reduced-motion .anim-spin-slow, .reduced-motion .anim-spin-reverse, .reduced-motion .anim-pulse-subtle { animation: none !important; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    #landing-root { height: 100%; min-height: 0; justify-content: stretch; }
+    #landing-root > img, #particle-canvas { display: none; }
+    #landing-root > header > div:last-child { display: none; }
+    #landing-root > footer { padding-top: 8px; padding-bottom: 8px; }
+    #landing-root > footer > div:last-child { display: none; }
+    #landing-root > main { min-height: 0; padding-top: 12px; padding-bottom: 12px; }
+    #stage-reveal { gap: 12px; }
+    #insignia-frame { width: clamp(112px, 30vh, 220px); height: clamp(112px, 30vh, 220px); }
+    #brand-logo { width: clamp(84px, 23vh, 156px); }
+    @media (max-height: 520px) {
+      #landing-root > header { padding-top: 8px; padding-bottom: 8px; }
+      #landing-root > footer { display: none; }
+      #landing-root > main { padding-top: 4px; padding-bottom: 4px; }
+      #stage-reveal { gap: 6px; }
+      #insignia-frame { width: clamp(84px, 24vh, 120px); height: clamp(84px, 24vh, 120px); }
+      #brand-logo { width: clamp(64px, 18vh, 92px); }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="landing-root" class="relative min-h-[1024px] w-full overflow-hidden flex flex-col justify-between bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Historical Renaissance Bank Building Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <img src="images/image_1.png" alt class="w-full h-full object-cover object-center opacity-35">
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/85 via-surface/55 to-surface/90"></div>
+    </div>
+
+    <!-- Blended Ezio Side Compositions (Desktop / Tablet) -->
+    <img src="images/image_2.png" alt aria-hidden="true" class="hidden md:block absolute bottom-0 left-0 h-[798px] max-h-[820px] w-auto object-contain pointer-events-none select-none opacity-65 mix-blend-lighten [mask-image:linear-gradient(to_right,black_35%,transparent_95%)]" data-stitch-vh="h-[798px]===h-[78vh]">
+    <img src="images/image_3.png" alt aria-hidden="true" class="hidden md:block absolute bottom-0 right-0 h-[798px] max-h-[820px] w-auto object-contain pointer-events-none select-none opacity-65 mix-blend-lighten [mask-image:linear-gradient(to_left,black_35%,transparent_95%)]" data-stitch-vh="h-[798px]===h-[78vh]">
+
+    <!-- Ambient Particle & Cartographic Grid Canvas -->
+    <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" aria-hidden="true"></canvas>
+
+    <!-- Subtle Historical Cartographic Radial Overlay -->
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(168,139,90,0.08)_0%,rgba(8,9,11,0.78)_68%)]" aria-hidden="true"></div>
+
+    <!-- Top Utility Controls -->
+    <header class="relative z-20 flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface/80">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="mono-sm">
+          INVESTIGATOR WORKSPACE
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <button id="btn-sound-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline bg-surface-container-low text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors duration-state-change cursor-pointer">
+          <span id="sound-icon" class="material-symbols-outlined text-title-sm" aria-hidden="true">volume_off</span>
+          <span id="sound-label" class="font-label text-label-sm" data-design-text-token="label-sm">Audio: Muted</span>
+        </button>
+
+        <button id="btn-motion-toggle" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline bg-surface-container-low text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">motion_photos_paused</span>
+          <span id="motion-label" class="font-label text-label-sm" data-design-text-token="label-sm">Reduced Motion</span>
+        </button>
+
+      </div>
+    </header>
+
+    <!-- Center Cinematic Stage -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-gutter-lg py-gutter-xl text-center">
+      <!-- Phase 1: Engraved Insignia & Supplied PNG Logo Assembly -->
+      <section id="stage-reveal" class="flex flex-col items-center gap-gutter-lg max-w-2xl">
+        <div id="insignia-frame" class="relative flex items-center justify-center w-72 h-72 sm:w-96 sm:h-96">
+          <!-- Engraved Outer Compass Ring (SVG) -->
+          <svg class="absolute inset-0 w-full h-full anim-spin-slow text-primary/40" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+            <circle cx="120" cy="120" r="114" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 6"></circle>
+            <circle cx="120" cy="120" r="98" stroke="currentColor" stroke-width="1"></circle>
+            <path d="M120 4 L120 18 M120 222 L120 236 M4 120 L18 120 M222 120 L236 120" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+          <svg class="absolute inset-3 w-[calc(100%-24px)] h-[calc(100%-24px)] anim-spin-reverse text-secondary/45" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <polygon points="100,8 192,100 100,192 8,100" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 5"></polygon>
+            <circle cx="100" cy="100" r="76" stroke="currentColor" stroke-width="0.75"></circle>
+          </svg>
+
+          <!-- Original Supplied PNG Logo (Never redrawn, recolored, or distorted) -->
+          <img id="brand-logo" src="images/image_4.png" alt="Eagle Vision AI Official Insignia" class="relative z-10 w-64 sm:w-72 h-auto object-contain transition-all duration-surface-enter opacity-100 scale-100">
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="h-px w-10 bg-primary/60" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-aged-parchment uppercase tracking-widest" data-design-text-token="mono-sm">
+              FRAUD INVESTIGATION &amp; TRANSACTION INTELLIGENCE
+            </span>
+            <span class="h-px w-10 bg-primary/60" aria-hidden="true"></span>
+          </div>
+
+          <h1 class="ac-logo font-display text-display-lg-mobile sm:text-display-lg text-aged-parchment" data-design-text-token="display-lg">
+            EAGLE VISION AI
+          </h1>
+
+          <p class="font-label text-label-lg text-on-surface tracking-widest uppercase" data-design-text-token="label-lg">
+            Review activity. Investigate risk. Protect accounts.
+          </p>
+        </div>
+
+        <a id="btn-post-init-login" href="../investigator-login/InvestigatorLogin.html" class="mt-gutter-sm inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm bg-primary text-on-primary rounded border border-primary hover:bg-aged-parchment transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">login</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign in to investigator console</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Parchment Telemetry Bar -->
+    <footer class="relative z-20 flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low/90">
+      <div class="flex items-center gap-gutter-md">
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+          AUTHORIZED STAFF ACCESS
+        </span>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <span class="font-mono text-mono-sm text-aged-parchment tabular-nums" data-design-text-token="mono-sm">
+          VIRTUAL BANKING &amp; INVESTIGATION WORKSPACE
+        </span>
+        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+          Sign in to access database-backed tools
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById('landing-root');
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      const btnSound = document.getElementById('btn-sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+      const btnMotion = document.getElementById('btn-motion-toggle');
+      const motionLabel = document.getElementById('motion-label');
+
+      let reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let audioCtx = null;
+      let gainNode = null;
+      let isAudioPlaying = false;
+
+      if (reducedMotion) {
+        root.classList.add('reduced-motion');
+        btnMotion.setAttribute('aria-pressed', 'true');
+        motionLabel.textContent = 'Motion: Reduced';
+      }
+
+      // Subtle Ambient Drone (Muted by default)
+      function toggleAudio() {
+        if (!isAudioPlaying) {
+          try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) {
+              audioCtx = new AudioContext();
+              const osc1 = audioCtx.createOscillator();
+              const osc2 = audioCtx.createOscillator();
+              const filter = audioCtx.createBiquadFilter();
+              gainNode = audioCtx.createGain();
+              osc1.type = 'sine';
+              osc1.frequency.value = 55;
+              osc2.type = 'triangle';
+              osc2.frequency.value = 82.41;
+              filter.type = 'lowpass';
+              filter.frequency.value = 180;
+              gainNode.gain.value = 0.04;
+              osc1.connect(filter);
+              osc2.connect(filter);
+              filter.connect(gainNode);
+              gainNode.connect(audioCtx.destination);
+              osc1.start();
+              osc2.start();
+            } else if (audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+            isAudioPlaying = true;
+            btnSound.setAttribute('aria-pressed', 'true');
+            soundIcon.textContent = 'volume_up';
+            soundLabel.textContent = 'Audio: Active';
+          } catch (e) {
+            soundLabel.textContent = 'Audio Unavailable';
+          }
+        } else {
+          if (audioCtx && audioCtx.state === 'running') {
+            audioCtx.suspend();
+          }
+          isAudioPlaying = false;
+          btnSound.setAttribute('aria-pressed', 'false');
+          soundIcon.textContent = 'volume_off';
+          soundLabel.textContent = 'Audio: Muted';
+        }
+      }
+
+      btnSound.addEventListener('click', toggleAudio);
+
+      btnMotion.addEventListener('click', function () {
+        reducedMotion = !reducedMotion;
+        root.classList.toggle('reduced-motion', reducedMotion);
+        btnMotion.setAttribute('aria-pressed', String(reducedMotion));
+        motionLabel.textContent = reducedMotion ? 'Motion: Reduced' : 'Reduced Motion';
+      });
+
+      // Feather-inspired Particle Canvas
+      let particles = [];
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < 48; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -0.15 - Math.random() * 0.35,
+          size: 1 + Math.random() * 2,
+          alpha: 0.15 + Math.random() * 0.45
+        });
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let p of particles) {
+          if (!reducedMotion) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+            if (p.x < -10) p.x = canvas.width + 10;
+            if (p.x > canvas.width + 10) p.x = -10;
+          }
+          ctx.fillStyle = 'rgba(214, 199, 165, ' + p.alpha + ')';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+    })();
+  </script>
+
+
+</body></html>
